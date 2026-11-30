@@ -26,7 +26,7 @@ const DEFAULT_DAY: Day = { open: false, start: "09:00", end: "19:00", hasBreak: 
 type Row = { dayOfWeek: number; startTime: string; endTime: string; breakStart: string | null; breakEnd: string | null };
 
 const timeInput =
-    "min-h-11 w-full border border-[var(--brand-surface)] bg-[var(--brand-paper)] px-2 text-[var(--brand-ink)] outline-none focus:border-[var(--brand-ink)]";
+    "min-h-11 w-full border border-(--brand-surface) bg-(--brand-paper) px-2 text-(--brand-ink) outline-none focus:border-(--brand-ink)";
 
 // Horario semanal del barbero: cada día con sus propias horas y, si quiere, un descanso
 export default function AvailabilityModal() {
@@ -173,10 +173,10 @@ export default function AvailabilityModal() {
             {isOpen && (
                 <BrandDialog title={t("title")} subtitle={t("subtitle")} closeLabel={t("buttons.cancel")} onClose={() => !saving && setIsOpen(false)}>
                     {week === null ? (
-                        <p className="text-[var(--brand-muted)]">{t("loading")}</p>
+                        <p className="text-(--brand-muted)">{t("loading")}</p>
                     ) : (
                         <>
-                            <ul className="max-h-[60svh] divide-y divide-[var(--brand-surface)] overflow-y-auto overflow-x-hidden pr-3">
+                            <ul className="max-h-[60svh] divide-y divide-(--brand-surface) overflow-y-auto overflow-x-hidden pr-3">
                                 {WEEK.map(({ key, value }) => {
                                     const day = week[value];
 
@@ -192,12 +192,12 @@ export default function AvailabilityModal() {
                                                     />
                                                     {t(`daysLong.${key}`)}
                                                 </label>
-                                                {!day.open && <span className="shrink-0 text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("closed")}</span>}
+                                                {!day.open && <span className="shrink-0 text-(length:--step-small) text-(--brand-muted)">{t("closed")}</span>}
                                                 {day.open && (
                                                     <button
                                                         type="button"
                                                         onClick={() => copyToOpenDays(value)}
-                                                        className="min-h-11 shrink-0 text-right text-[length:var(--step-small)] font-semibold underline underline-offset-4"
+                                                        className="min-h-11 shrink-0 text-right text-(length:--step-small) font-semibold underline underline-offset-4"
                                                     >
                                                         {t("copyToOthers")}
                                                     </button>
@@ -207,11 +207,11 @@ export default function AvailabilityModal() {
                                             {day.open && (
                                                 <div className="mt-2 space-y-2 pl-8">
                                                     <div className="grid grid-cols-2 gap-2">
-                                                        <label className="text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                                                        <label className="text-(length:--step-small) text-(--brand-muted)">
                                                             {t("labels.shiftStart")}
                                                             <input type="time" step={1800} value={day.start} onChange={(e) => update(value, { start: e.target.value })} className={timeInput} />
                                                         </label>
-                                                        <label className="text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                                                        <label className="text-(length:--step-small) text-(--brand-muted)">
                                                             {t("labels.shiftEnd")}
                                                             <input type="time" step={1800} value={day.end} onChange={(e) => update(value, { end: e.target.value })} className={timeInput} />
                                                         </label>
@@ -219,18 +219,18 @@ export default function AvailabilityModal() {
 
                                                     {day.hasBreak ? (
                                                         <div className="grid grid-cols-2 gap-2">
-                                                            <label className="text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                                                            <label className="text-(length:--step-small) text-(--brand-muted)">
                                                                 {t("labels.breakStart")}
                                                                 <input type="time" step={1800} value={day.breakStart} onChange={(e) => update(value, { breakStart: e.target.value })} className={timeInput} />
                                                             </label>
-                                                            <label className="text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                                                            <label className="text-(length:--step-small) text-(--brand-muted)">
                                                                 {t("labels.breakEnd")}
                                                                 <input type="time" step={1800} value={day.breakEnd} onChange={(e) => update(value, { breakEnd: e.target.value })} className={timeInput} />
                                                             </label>
                                                             <button
                                                                 type="button"
                                                                 onClick={() => update(value, { hasBreak: false })}
-                                                                className="col-span-2 min-h-11 text-left text-[length:var(--step-small)] font-semibold underline underline-offset-4"
+                                                                className="col-span-2 min-h-11 text-left text-(length:--step-small) font-semibold underline underline-offset-4"
                                                             >
                                                                 {t("removeBreak")}
                                                             </button>
@@ -239,7 +239,7 @@ export default function AvailabilityModal() {
                                                         <button
                                                             type="button"
                                                             onClick={() => update(value, { hasBreak: true })}
-                                                            className="min-h-11 text-[length:var(--step-small)] font-semibold underline underline-offset-4"
+                                                            className="min-h-11 text-(length:--step-small) font-semibold underline underline-offset-4"
                                                         >
                                                             {t("addBreak")}
                                                         </button>

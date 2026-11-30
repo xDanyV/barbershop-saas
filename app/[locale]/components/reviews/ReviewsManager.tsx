@@ -167,12 +167,12 @@ export default function ReviewsManager({ owner = false }: Props) {
                                     {review.service}
                                     {owner && review.barber ? `, ${t("with", { barber: review.barber })}` : ""}
                                 </p>
-                                {review.comment && <p className="mt-2 whitespace-pre-line break-words text-gray-900">{review.comment}</p>}
+                                {review.comment && <p className="mt-2 whitespace-pre-line wrap-break-word text-gray-900">{review.comment}</p>}
 
                                 {review.reply && replying !== review.id && (
                                     <div className="mt-3 border-l-2 border-[#e8603a] pl-3">
                                         <p className="text-sm font-semibold text-gray-900">{t("yourReply")}</p>
-                                        <p className="mt-0.5 whitespace-pre-line break-words text-sm text-gray-700">{review.reply}</p>
+                                        <p className="mt-0.5 whitespace-pre-line wrap-break-word text-sm text-gray-700">{review.reply}</p>
                                     </div>
                                 )}
 

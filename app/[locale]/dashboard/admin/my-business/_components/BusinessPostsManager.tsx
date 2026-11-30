@@ -139,10 +139,10 @@ export default function BusinessPostsManager() {
                 <ul className="mt-6 divide-y divide-gray-100 border-y border-gray-100">
                     {posts.map((post) => (
                         <li key={post.id} className="flex flex-col gap-4 py-4 sm:flex-row">
-                            {post.imageUrl && <img src={post.imageUrl} alt="" className="aspect-[4/3] w-full shrink-0 object-cover sm:w-40" />}
+                            {post.imageUrl && <img src={post.imageUrl} alt="" className="aspect-4/3 w-full shrink-0 object-cover sm:w-40" />}
                             <div className="min-w-0 flex-1">
                                 <p className="text-sm text-gray-500">{dateLabel(post.createdAt)}</p>
-                                <p className="mt-1 whitespace-pre-line break-words text-gray-900">{post.content}</p>
+                                <p className="mt-1 whitespace-pre-line wrap-break-word text-gray-900">{post.content}</p>
                             </div>
                             <div className="shrink-0 self-start">
                                 <button type="button" onClick={() => setDeleting(post)} className={dangerLink}>
@@ -176,9 +176,9 @@ export default function BusinessPostsManager() {
                             {imageUrl ? (
                                 <div className="mt-2">
                                     {/* Altura limitada: una foto vertical no empuja los botones fuera de la pantalla */}
-                                    <img src={imageUrl} alt="" className="max-h-56 w-full border border-gray-200 bg-[#f1f3f2] object-contain" />
+                                    <img src={imageUrl} alt="" className="max-h-56 w-full border border-gray-200 bg-gray-50 object-contain" />
                                     <div className="mt-2 flex gap-2">
-                                        <label className={`${secondaryButton} cursor-pointer has-[:disabled]:opacity-50`}>
+                                        <label className={`${secondaryButton} cursor-pointer has-disabled:opacity-50`}>
                                             <input type="file" accept="image/*" className="sr-only" disabled={image.uploading || saving} onChange={pick} />
                                             {image.uploading ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <UploadCloud size={16} aria-hidden="true" />}
                                             {image.uploading ? t("uploading") : t("changeImage")}
@@ -189,7 +189,7 @@ export default function BusinessPostsManager() {
                                     </div>
                                 </div>
                             ) : (
-                                <label className="mt-2 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-gray-300 bg-[#f1f3f2] px-4 text-center transition-colors hover:border-gray-900 has-[:disabled]:opacity-50">
+                                <label className="mt-2 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-gray-300 bg-gray-50 px-4 text-center transition-colors hover:border-gray-900 has-disabled:opacity-50">
                                     <input type="file" accept="image/*" className="sr-only" disabled={image.uploading || saving} onChange={pick} />
                                     {image.uploading ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <UploadCloud size={20} aria-hidden="true" />}
                                     <span className="font-semibold">{image.uploading ? t("uploading") : t("addImage")}</span>
@@ -199,7 +199,7 @@ export default function BusinessPostsManager() {
                         </div>
 
                         {/* Fijo abajo de la ventana: con una foto alta el botón sigue a la vista */}
-                        <div className="sticky bottom-0 -mx-5 border-t border-[var(--brand-surface)] bg-[var(--brand-paper)] px-5 py-3 sm:-mx-8 sm:px-8">
+                        <div className="sticky bottom-0 -mx-5 border-t border-(--brand-surface) bg-(--brand-paper) px-5 py-3 sm:-mx-8 sm:px-8">
                             <button type="submit" disabled={saving || image.uploading || content.trim().length < 3} className={`${brandPrimaryButton} gap-2`}>
                                 {saving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
                                 {saving ? t("publishing") : t("publish")}

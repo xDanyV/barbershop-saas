@@ -20,15 +20,15 @@ export default function BusinessPosts({ posts }: Props) {
         <>
             <ul className="mt-8 grid gap-6 md:grid-cols-2">
                 {posts.map((post) => (
-                    <li key={post.id} className="border-t-2 border-[var(--brand-ink)] pt-4">
-                        <p className="tabular text-[length:var(--step-small)] text-[var(--brand-muted)]">{formatDate(new Date(post.createdAt), locale)}</p>
+                    <li key={post.id} className="border-t-2 border-(--brand-ink) pt-4">
+                        <p className="tabular text-(length:--step-small) text-(--brand-muted)">{formatDate(new Date(post.createdAt), locale)}</p>
 
                         {post.imageUrl && (
                             <button
                                 type="button"
                                 onClick={() => setOpen(post)}
                                 aria-label={t("openImage")}
-                                className="group mt-3 block aspect-[4/3] w-full overflow-hidden bg-[var(--brand-surface)]"
+                                className="group mt-3 block aspect-4/3 w-full overflow-hidden bg-(--brand-surface)"
                             >
                                 <img
                                     src={post.imageUrl}

@@ -25,7 +25,7 @@ export default function BusinessGallery({ gallery }: Props) {
                             type="button"
                             onClick={() => setOpenIndex(index)}
                             aria-label={t("open", { name: item.caption || t("imageAlt") })}
-                            className="group block aspect-square w-full overflow-hidden bg-[var(--brand-surface)]"
+                            className="group block aspect-square w-full overflow-hidden bg-(--brand-surface)"
                         >
                             <img
                                 src={item.imageUrl}

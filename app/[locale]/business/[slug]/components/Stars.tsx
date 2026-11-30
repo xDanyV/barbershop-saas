@@ -9,7 +9,7 @@ export default function Stars({ value, size = 16, label }: { value: number; size
                     key={n}
                     size={size}
                     aria-hidden="true"
-                    className={n <= Math.round(value) ? "fill-[var(--brand-accent,#e8603a)] text-[var(--brand-accent,#e8603a)]" : "text-[#c9d2d4]"}
+                    className={n <= Math.round(value) ? "fill-(--brand-accent,#e8603a) text-(--brand-accent,#e8603a)" : "text-[#c9d2d4]"}
                 />
             ))}
         </span>

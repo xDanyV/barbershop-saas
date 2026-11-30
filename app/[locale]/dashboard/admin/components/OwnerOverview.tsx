@@ -30,7 +30,7 @@ const STEP_LINKS: Record<"profile" | "services" | "hours", string> = {
 };
 
 const actionClass =
-    "inline-flex min-h-11 shrink-0 items-center border border-[var(--brand-surface)] px-4 text-[length:var(--step-small)] font-semibold transition-colors hover:border-[var(--brand-ink)]";
+    "inline-flex min-h-11 shrink-0 items-center border border-(--brand-surface) px-4 text-(length:--step-small) font-semibold transition-colors hover:border-(--brand-ink)";
 
 export default function OwnerOverview() {
     const t = useTranslations("OwnerOverview");
@@ -99,24 +99,24 @@ export default function OwnerOverview() {
             {completed < steps.length && (
                 <div className="mb-8 p-5 sm:p-6" style={{ background: "var(--brand-paper)" }}>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <h2 className="brand-display text-[length:var(--step-head)]">{t("setup.title")}</h2>
+                        <h2 className="brand-display text-(length:--step-head)">{t("setup.title")}</h2>
                         <p className="tabular font-semibold">{t("setup.progress", { done: completed, total: steps.length })}</p>
                     </div>
-                    <p className="mt-2 max-w-[60ch] text-[var(--brand-muted)]">{t("setup.subtitle")}</p>
+                    <p className="mt-2 max-w-[60ch] text-(--brand-muted)">{t("setup.subtitle")}</p>
 
-                    <ol className="mt-5 divide-y divide-[var(--brand-surface)]">
+                    <ol className="mt-5 divide-y divide-(--brand-surface)">
                         {steps.map((step) => (
                             <li key={step.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                                 <div className="flex min-w-0 gap-3">
                                     <span className="mt-1 shrink-0">
-                                        {step.done ? <Check size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" className="text-[var(--brand-muted)]" />}
+                                        {step.done ? <Check size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" className="text-(--brand-muted)" />}
                                     </span>
                                     <div className="min-w-0">
-                                        <h3 className={`font-semibold ${step.done ? "text-[var(--brand-muted)]" : ""}`}>
+                                        <h3 className={`font-semibold ${step.done ? "text-(--brand-muted)" : ""}`}>
                                             {t(`setup.steps.${step.id}.title`)}
                                             {step.done && <span className="sr-only"> ({t("setup.done")})</span>}
                                         </h3>
-                                        {!step.done && <p className="mt-0.5 text-[var(--brand-muted)]">{t(`setup.steps.${step.id}.text`)}</p>}
+                                        {!step.done && <p className="mt-0.5 text-(--brand-muted)">{t(`setup.steps.${step.id}.text`)}</p>}
                                     </div>
                                 </div>
 
@@ -136,7 +136,7 @@ export default function OwnerOverview() {
                 </div>
             )}
 
-            <h2 className="brand-display text-[length:var(--step-head)]">{t("title")}</h2>
+            <h2 className="brand-display text-(length:--step-head)">{t("title")}</h2>
 
             <dl className="mt-5 grid gap-3 sm:grid-cols-2">
                 {activity.map((stat) => (
@@ -144,7 +144,7 @@ export default function OwnerOverview() {
                 ))}
             </dl>
 
-            <h3 className="mt-8 text-[length:var(--step-lead)] font-semibold">{t("monthTitle")}</h3>
+            <h3 className="mt-8 text-(length:--step-lead) font-semibold">{t("monthTitle")}</h3>
 
             <dl className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {results.map((stat) => (
@@ -152,7 +152,7 @@ export default function OwnerOverview() {
                 ))}
             </dl>
 
-            <p className="mt-3 max-w-[70ch] text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("incomeNote")}</p>
+            <p className="mt-3 max-w-[70ch] text-(length:--step-small) text-(--brand-muted)">{t("incomeNote")}</p>
 
             <div className="mt-8 grid gap-3 lg:grid-cols-2">
                 <RankedList title={t("topServices")} items={metrics.topServices} empty={t("noData")} />
@@ -165,9 +165,9 @@ export default function OwnerOverview() {
 function StatTile({ label, value, note }: { label: string; value: string | number; note: string }) {
     return (
         <div className="min-w-0 p-4" style={{ background: "var(--brand-paper)" }}>
-            <dt className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{label}</dt>
-            <dd className="tabular mt-1 text-[length:var(--step-head)] font-semibold leading-tight">{value}</dd>
-            <dd className="mt-1 text-[length:var(--step-small)] text-[var(--brand-muted)]">{note}</dd>
+            <dt className="text-(length:--step-small) text-(--brand-muted)">{label}</dt>
+            <dd className="tabular mt-1 text-(length:--step-head) font-semibold leading-tight">{value}</dd>
+            <dd className="mt-1 text-(length:--step-small) text-(--brand-muted)">{note}</dd>
         </div>
     );
 }
@@ -181,18 +181,18 @@ function RankedList({ title, items, empty, fallback }: { title: string; items: R
             <h3 className="font-semibold">{title}</h3>
 
             {items.length === 0 ? (
-                <p className="mt-2 text-[var(--brand-muted)]">{empty}</p>
+                <p className="mt-2 text-(--brand-muted)">{empty}</p>
             ) : (
                 <ul className="mt-3 space-y-3">
                     {items.map((item) => (
                         <li key={item.key}>
-                            <div className="flex items-baseline justify-between gap-4 text-[length:var(--step-small)]">
+                            <div className="flex items-baseline justify-between gap-4 text-(length:--step-small)">
                                 <span className="truncate">{item.label ?? fallback}</span>
                                 <span className="tabular shrink-0 font-semibold">{item.count}</span>
                             </div>
                             <div
                                 aria-hidden="true"
-                                className="mt-1 h-1.5 rounded-r bg-[var(--brand-ink)]"
+                                className="mt-1 h-1.5 rounded-r bg-(--brand-ink)"
                                 style={{ width: `${Math.max(2, (item.count / max) * 100)}%` }}
                             />
                         </li>

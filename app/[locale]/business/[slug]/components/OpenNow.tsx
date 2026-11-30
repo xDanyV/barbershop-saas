@@ -51,7 +51,7 @@ export default function OpenNow({ hours, timezone }: Props) {
 
     return (
         <p className="mt-5 flex min-h-6 items-center gap-2 font-semibold">
-            <span className={`h-2.5 w-2.5 shrink-0 ${state.open ? "bg-[#2f7d5b]" : "bg-[var(--brand-accent)]"}`} aria-hidden="true" />
+            <span className={`h-2.5 w-2.5 shrink-0 ${state.open ? "bg-[#2f7d5b]" : "bg-(--brand-accent)"}`} aria-hidden="true" />
             {state.label}
         </p>
     );

@@ -63,7 +63,7 @@ export default function RateDialog({ appointmentId, service, business, initialRa
                         {[1, 2, 3, 4, 5].map((n) => (
                             <label key={n} className="cursor-pointer" onMouseEnter={() => setHover(n)}>
                                 <input type="radio" name="rating" value={n} checked={rating === n} onChange={() => setRating(n)} className="peer sr-only" />
-                                <span className="flex h-12 w-12 items-center justify-center peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--brand-ink)]">
+                                <span className="flex h-12 w-12 items-center justify-center peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--brand-ink)">
                                     <Star
                                         size={32}
                                         aria-hidden="true"
@@ -74,7 +74,7 @@ export default function RateDialog({ appointmentId, service, business, initialRa
                             </label>
                         ))}
                     </div>
-                    <p className="mt-1 min-h-6 text-[length:var(--step-small)] text-[var(--brand-muted)]" aria-live="polite">
+                    <p className="mt-1 min-h-6 text-(length:--step-small) text-(--brand-muted)" aria-live="polite">
                         {shown ? t(`level${shown}`) : ""}
                     </p>
                 </fieldset>
@@ -87,10 +87,10 @@ export default function RateDialog({ appointmentId, service, business, initialRa
                         rows={3}
                         maxLength={500}
                         placeholder={t("commentPlaceholder")}
-                        className="mt-2 block w-full resize-y border border-[var(--brand-surface)] bg-[var(--brand-paper)] px-4 py-3 font-normal outline-none focus:border-[var(--brand-ink)]"
+                        className="mt-2 block w-full resize-y border border-(--brand-surface) bg-(--brand-paper) px-4 py-3 font-normal outline-none focus:border-(--brand-ink)"
                     />
                 </label>
-                <p className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("public")}</p>
+                <p className="text-(length:--step-small) text-(--brand-muted)">{t("public")}</p>
 
                 <button type="submit" disabled={!rating || saving} className={brandPrimaryButton}>
                     {saving ? t("sending") : t("send")}

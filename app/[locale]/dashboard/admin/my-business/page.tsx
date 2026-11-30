@@ -182,15 +182,15 @@ export default function MyBusinessPage() {
                                 {t("share.label")}
                                 <ChevronDown size={16} aria-hidden="true" />
                             </MenuButton>
-                            <MenuItems anchor="bottom end" className="z-50 mt-1 w-56 border border-[#dbe0de] bg-white py-1 text-sm text-[#0f2733] outline-none">
+                            <MenuItems anchor="bottom end" className="z-50 mt-1 w-56 border border-gray-200 bg-white py-1 text-sm text-[#0f2733] outline-none">
                                 <MenuItem>
-                                    <button type="button" onClick={copyLink} className="flex min-h-11 w-full items-center gap-3 px-4 text-left data-[focus]:bg-[#f1f3f2]">
+                                    <button type="button" onClick={copyLink} className="flex min-h-11 w-full items-center gap-3 px-4 text-left data-focus:bg-gray-50">
                                         <Copy size={18} aria-hidden="true" />
                                         {t("share.copy")}
                                     </button>
                                 </MenuItem>
                                 <MenuItem>
-                                    <button type="button" onClick={() => setShowQr(true)} className="flex min-h-11 w-full items-center gap-3 px-4 text-left data-[focus]:bg-[#f1f3f2]">
+                                    <button type="button" onClick={() => setShowQr(true)} className="flex min-h-11 w-full items-center gap-3 px-4 text-left data-focus:bg-gray-50">
                                         <QrCode size={18} aria-hidden="true" />
                                         {t("share.qr")}
                                     </button>
@@ -216,7 +216,7 @@ export default function MyBusinessPage() {
             {showQr && (
                 <BrandDialog title={t("share.qrTitle")} subtitle={t("share.qrText", { name: business.name })} closeLabel={t("close")} onClose={() => setShowQr(false)}>
                     <div className="flex flex-col items-center gap-5">
-                        <div className="border border-[var(--brand-surface)] bg-white p-3">
+                        <div className="border border-(--brand-surface) bg-white p-3">
                             <QRCodeCanvas id="business-qr-code" value={publicUrl} size={220} level="Q" marginSize={2} />
                         </div>
                         <button type="button" onClick={downloadQr} className={`${brandPrimaryButton} gap-2`}>

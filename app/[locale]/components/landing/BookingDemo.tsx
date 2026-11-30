@@ -37,13 +37,13 @@ export default function BookingDemo() {
     const service = SERVICES.find((s) => s.id === serviceId)!;
 
     return (
-        <div data-ui className="w-full max-w-[400px] rounded-2xl bg-[var(--brand-paper)] p-5 text-[var(--brand-ink)] sm:p-6">
+        <div data-ui className="w-full max-w-100 rounded-2xl bg-(--brand-paper) p-5 text-(--brand-ink) sm:p-6">
             <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                     <p className="text-[1.0625rem] font-semibold leading-snug">{t("shop")}</p>
-                    <p className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("area")}</p>
+                    <p className="text-(length:--step-small) text-(--brand-muted)">{t("area")}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-[var(--brand-surface)] px-2.5 py-1 text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                <span className="shrink-0 rounded-full bg-(--brand-surface) px-2.5 py-1 text-(length:--step-small) text-(--brand-muted)">
                     {t("label")}
                 </span>
             </div>
@@ -51,21 +51,21 @@ export default function BookingDemo() {
             {/* Los tres estados ocupan la misma celda: el alto no salta y se cruzan con un fundido suave */}
             <div className="mt-6 grid">
             <Pane active={mode === "setup"}>
-                    <p className="text-[length:var(--step-small)] font-semibold text-[var(--brand-muted)]">{t("setupTitle")}</p>
+                    <p className="text-(length:--step-small) font-semibold text-(--brand-muted)">{t("setupTitle")}</p>
                     <ul className="mt-3 space-y-2">
                         {(["services", "hours", "rest", "team"] as const).map((key) => (
-                            <li key={key} className="rounded-xl bg-[var(--brand-bg)] px-4 py-3 text-[0.9375rem]">
+                            <li key={key} className="rounded-xl bg-(--brand-bg) px-4 py-3 text-[0.9375rem]">
                                 {t(`setupItems.${key}`)}
                             </li>
                         ))}
                     </ul>
-                    <p className="mt-4 truncate text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                    <p className="mt-4 truncate text-(length:--step-small) text-(--brand-muted)">
                         /es/business/barberia-calle-segunda
                     </p>
             </Pane>
 
             <Pane active={mode === "book"}>
-                    <p className="text-[length:var(--step-small)] font-semibold text-[var(--brand-muted)]">{t("chooseDay")}</p>
+                    <p className="text-(length:--step-small) font-semibold text-(--brand-muted)">{t("chooseDay")}</p>
                     <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label={t("chooseDay")}>
                         {DAYS.map((d) => (
                             <button
@@ -78,8 +78,8 @@ export default function BookingDemo() {
                                     setTime(null);
                                 }}
                                 className={`min-h-11 rounded-xl px-2 text-[0.9375rem] transition-[background-color,transform] duration-150 active:scale-[0.97] ${day === d
-                                    ? "bg-[var(--brand-ink)] text-[var(--brand-paper)]"
-                                    : "bg-[var(--brand-bg)] hover:bg-[var(--brand-surface)]"
+                                    ? "bg-(--brand-ink) text-(--brand-paper)"
+                                    : "bg-(--brand-bg) hover:bg-(--brand-surface)"
                                     }`}
                             >
                                 {t(`days.${d}`)}
@@ -87,7 +87,7 @@ export default function BookingDemo() {
                         ))}
                     </div>
 
-                    <p className="mt-5 text-[length:var(--step-small)] font-semibold text-[var(--brand-muted)]">{t("chooseTime")}</p>
+                    <p className="mt-5 text-(length:--step-small) font-semibold text-(--brand-muted)">{t("chooseTime")}</p>
                     <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label={t("chooseTime")}>
                         {TIMES.map((slot) => {
                             const taken = TAKEN[day].includes(slot);
@@ -102,10 +102,10 @@ export default function BookingDemo() {
                                     disabled={taken}
                                     onClick={() => setTime(slot)}
                                     className={`tabular min-h-11 rounded-xl px-1 text-[0.875rem] transition-[background-color,transform] duration-150 active:scale-[0.97] disabled:cursor-not-allowed ${selected
-                                        ? "bg-[var(--brand-accent)] text-[var(--brand-ink)]"
+                                        ? "bg-(--brand-accent) text-(--brand-ink)"
                                         : taken
-                                            ? "bg-[var(--brand-bg)] text-[var(--brand-muted)] line-through"
-                                            : "bg-[var(--brand-bg)] hover:bg-[var(--brand-surface)]"
+                                            ? "bg-(--brand-bg) text-(--brand-muted) line-through"
+                                            : "bg-(--brand-bg) hover:bg-(--brand-surface)"
                                         }`}
                                 >
                                     {taken ? <span className="sr-only">{t("taken")} </span> : null}
@@ -115,7 +115,7 @@ export default function BookingDemo() {
                         })}
                     </div>
 
-                    <p className="mt-5 text-[length:var(--step-small)] font-semibold text-[var(--brand-muted)]">{t("chooseService")}</p>
+                    <p className="mt-5 text-(length:--step-small) font-semibold text-(--brand-muted)">{t("chooseService")}</p>
                     <div className="mt-2 space-y-2" role="radiogroup" aria-label={t("chooseService")}>
                         {SERVICES.map((s) => (
                             <button
@@ -125,12 +125,12 @@ export default function BookingDemo() {
                                 aria-checked={serviceId === s.id}
                                 onClick={() => setServiceId(s.id)}
                                 className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-4 text-left text-[0.9375rem] transition-colors duration-150 ${serviceId === s.id
-                                    ? "bg-[var(--brand-surface)] font-semibold"
-                                    : "bg-[var(--brand-bg)] hover:bg-[var(--brand-surface)]"
+                                    ? "bg-(--brand-surface) font-semibold"
+                                    : "bg-(--brand-bg) hover:bg-(--brand-surface)"
                                     }`}
                             >
                                 <span>{t(`services.${s.id}`)}</span>
-                                <span className="tabular shrink-0 text-[var(--brand-muted)]">
+                                <span className="tabular shrink-0 text-(--brand-muted)">
                                     ${s.price} · {t("minutes", { minutes: s.minutes })}
                                 </span>
                             </button>
@@ -141,28 +141,28 @@ export default function BookingDemo() {
                         type="button"
                         disabled={!time}
                         onClick={() => setMode("confirmed")}
-                        className="mt-5 min-h-12 w-full bg-[var(--brand-ink)] px-5 font-semibold text-[var(--brand-paper)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.99] disabled:opacity-40"
+                        className="mt-5 min-h-12 w-full bg-(--brand-ink) px-5 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.99] disabled:opacity-40"
                     >
                         {time ? `${t("confirm")} · ${time}` : t("pickFirst")}
                     </button>
             </Pane>
 
             <Pane active={mode === "confirmed"}>
-                    <div className="rounded-xl bg-[var(--brand-sand)] p-5">
-                        <p className="text-[length:var(--step-small)] font-semibold">{t("confirmedTitle")}</p>
+                    <div className="rounded-xl bg-(--brand-sand) p-5">
+                        <p className="text-(length:--step-small) font-semibold">{t("confirmedTitle")}</p>
                         <p className="tabular mt-2 text-[2rem] leading-none tracking-tight">{time ?? "11:00 AM"}</p>
                         <p className="mt-2 text-[0.9375rem]">
                             {t(`days.${day}`)} · {t("confirmedWith", { service: t(`services.${service.id}`) })}
                         </p>
-                        <p className="tabular mt-1 text-[0.9375rem] text-[var(--brand-muted)]">
+                        <p className="tabular mt-1 text-[0.9375rem] text-(--brand-muted)">
                             ${service.price} MXN · {t("minutes", { minutes: service.minutes })}
                         </p>
                     </div>
 
                     <div className="mt-5">
                         <div className="flex items-baseline justify-between gap-3">
-                            <p className="text-[length:var(--step-small)] font-semibold">{t("ownerTitle")}</p>
-                            <p className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("ownerNote")}</p>
+                            <p className="text-(length:--step-small) font-semibold">{t("ownerTitle")}</p>
+                            <p className="text-(length:--step-small) text-(--brand-muted)">{t("ownerNote")}</p>
                         </div>
                         <ul className="mt-2 space-y-1.5">
                             {[...AGENDA, { time: time ?? "11:00 AM", client: t("you"), service: service.id, isNew: true }]
@@ -171,8 +171,8 @@ export default function BookingDemo() {
                                     <li
                                         key={`${row.time}-${row.client}`}
                                         className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-[0.875rem] ${"isNew" in row
-                                            ? "bg-[var(--brand-accent)] text-[var(--brand-ink)]"
-                                            : "bg-[var(--brand-bg)]"
+                                            ? "bg-(--brand-accent) text-(--brand-ink)"
+                                            : "bg-(--brand-bg)"
                                             }`}
                                     >
                                         <span className="tabular w-20 shrink-0">{row.time}</span>
@@ -189,7 +189,7 @@ export default function BookingDemo() {
                             setTime(null);
                             setMode("book");
                         }}
-                        className="mt-5 min-h-11 w-full bg-[var(--brand-bg)] px-5 font-semibold transition-colors duration-150 hover:bg-[var(--brand-surface)]"
+                        className="mt-5 min-h-11 w-full bg-(--brand-bg) px-5 font-semibold transition-colors duration-150 hover:bg-(--brand-surface)"
                     >
                         {t("again")}
                     </button>

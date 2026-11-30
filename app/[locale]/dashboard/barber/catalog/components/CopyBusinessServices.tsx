@@ -56,7 +56,7 @@ export default function CopyBusinessServices({ onCopied }: { onCopied: () => voi
             <ul className="mt-4 divide-y divide-gray-100 border-y border-gray-100">
                 {services.map((service) => (
                     <li key={service.name} className="flex items-baseline justify-between gap-4 py-2.5">
-                        <span className="min-w-0 break-words font-medium text-gray-900">{service.name}</span>
+                        <span className="min-w-0 wrap-break-word font-medium text-gray-900">{service.name}</span>
                         <span className="shrink-0 text-sm tabular-nums text-gray-600">
                             {formatPriceFromCents(service.priceCents)} · {t("minutes", { minutes: service.duration })}
                         </span>

@@ -87,7 +87,7 @@ export default function BarberSetupNotice() {
                 {steps.map(({ key, done, icon: Icon, action }, index) => (
                     <li key={key} className={`flex flex-col gap-3 border p-4 sm:flex-row sm:items-center ${done ? "border-emerald-200 bg-emerald-50" : "border-gray-200"}`}>
                         <span
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center ${done ? "bg-emerald-600 text-white" : "bg-[#f1f3f2] text-gray-900"}`}
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center ${done ? "bg-emerald-600 text-white" : "bg-gray-50 text-gray-900"}`}
                             aria-hidden="true"
                         >
                             {done ? <Check size={20} /> : <Icon size={20} />}

@@ -47,7 +47,7 @@ export default function Lightbox({ items, index, onChange, onClose }: Props) {
         "absolute top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-[rgba(15,39,51,0.7)] text-white transition-colors hover:bg-[#0f2733]";
 
     return (
-        <div role="dialog" aria-modal="true" aria-label={item.alt} className="fixed inset-0 z-[90] flex flex-col bg-[rgba(10,26,34,0.94)]" onClick={onClose}>
+        <div role="dialog" aria-modal="true" aria-label={item.alt} className="fixed inset-0 z-90 flex flex-col bg-[rgba(10,26,34,0.94)]" onClick={onClose}>
             <div className="flex justify-end p-2">
                 <button type="button" onClick={onClose} aria-label={t("close")} className="flex h-12 w-12 items-center justify-center text-white">
                     <X size={24} />

@@ -71,7 +71,7 @@ export default function BusinessProfileForm({ form, saving, onSubmit, onUpdateFi
     };
 
     const imageButton = (field: ImageField, uploading: boolean, hasImage: boolean) => (
-        <label className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-gray-900 px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50`}>
+        <label className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-gray-900 px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 has-disabled:pointer-events-none has-disabled:opacity-50`}>
             <input type="file" accept="image/*" className="sr-only" disabled={busy} onChange={(event) => pick(field, event)} />
             {uploading ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <UploadCloud size={16} aria-hidden="true" />}
             {uploading ? t("images.uploading") : t(`images.${field === "logoUrl" ? "logo" : "cover"}${hasImage ? "Change" : "Add"}`)}
@@ -159,7 +159,7 @@ export default function BusinessProfileForm({ form, saving, onSubmit, onUpdateFi
                             </div>
                             <p className="text-sm text-gray-600">{t("images.logoHint")}</p>
                             <div className="mt-3 flex items-center gap-3">
-                                <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border border-gray-200 bg-[#f1f3f2] text-gray-400">
+                                <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border border-gray-200 bg-gray-50 text-gray-400">
                                     {form.logoUrl ? <img src={form.logoUrl} alt={t("images.logoAlt")} className="h-full w-full object-cover" /> : <ImageIcon size={22} aria-hidden="true" />}
                                 </span>
                                 <div className="flex-1 [&>label]:w-full">{imageButton("logoUrl", logo.uploading, Boolean(form.logoUrl))}</div>
@@ -177,7 +177,7 @@ export default function BusinessProfileForm({ form, saving, onSubmit, onUpdateFi
                                 )}
                             </div>
                             <p className="text-sm text-gray-600">{t("images.coverHint")}</p>
-                            <div className="mt-3 flex aspect-[16/9] items-center justify-center overflow-hidden border border-gray-200 bg-[#f1f3f2] text-gray-400">
+                            <div className="mt-3 flex aspect-video items-center justify-center overflow-hidden border border-gray-200 bg-gray-50 text-gray-400">
                                 {form.coverUrl ? <img src={form.coverUrl} alt={t("images.coverAlt")} className="h-full w-full object-cover" /> : <ImageIcon size={26} aria-hidden="true" />}
                             </div>
                             <div className="mt-3 [&>label]:w-full">{imageButton("coverUrl", cover.uploading, Boolean(form.coverUrl))}</div>

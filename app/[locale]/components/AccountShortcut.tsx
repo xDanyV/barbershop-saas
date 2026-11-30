@@ -29,7 +29,7 @@ export default function AccountShortcut({ className = "" }: { className?: string
         <a
             href={`/${locale}${session.homePath}`}
             aria-label={label}
-            className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2 text-[length:var(--step-small)] font-semibold text-[var(--brand-ink)] transition-colors hover:text-[var(--brand-muted)] ${className}`}
+            className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2 text-(length:--step-small) font-semibold text-(--brand-ink) transition-colors hover:text-(--brand-muted) ${className}`}
         >
             <Icon size={18} aria-hidden="true" />
             <span className="hidden sm:inline">{label}</span>

@@ -33,7 +33,7 @@ export default async function LegalPage({ kind, locale }: { kind: LegalKind; loc
         <div className={`brand ${brandFontClasses} min-h-svh`}>
             <header className="flex items-center justify-between px-5 py-5 sm:px-8 lg:px-14">
                 <Link href="/" aria-label={t("back")}>
-                    <BrandMark iconClassName="h-9 w-9 bg-[var(--brand-ink)] text-[var(--brand-paper)]" iconSize={18} />
+                    <BrandMark iconClassName="h-9 w-9 bg-(--brand-ink) text-(--brand-paper)" iconSize={18} />
                 </Link>
                 <div className="flex items-center gap-3">
                     <LocaleSwitch />
@@ -47,11 +47,11 @@ export default async function LegalPage({ kind, locale }: { kind: LegalKind; loc
                 {/* Índice: en escritorio queda fijo a la izquierda mientras se lee */}
                 <nav aria-label={t("contents")} className="hidden lg:block">
                     <div className="sticky top-10">
-                        <p className="text-[length:var(--step-small)] font-semibold">{t("contents")}</p>
-                        <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-[var(--brand-muted)]">
+                        <p className="text-(length:--step-small) font-semibold">{t("contents")}</p>
+                        <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-(--brand-muted)">
                             {doc.sections.map((section) => (
                                 <li key={section.id}>
-                                    <a href={`#${section.id}`} className="hover:text-[var(--brand-ink)] hover:underline">
+                                    <a href={`#${section.id}`} className="hover:text-(--brand-ink) hover:underline">
                                         {section.heading}
                                     </a>
                                 </li>
@@ -61,16 +61,16 @@ export default async function LegalPage({ kind, locale }: { kind: LegalKind; loc
                 </nav>
 
                 <article className="max-w-[68ch]">
-                    <h1 className="brand-display text-[length:clamp(2rem,1.5rem+2.4vw,3.5rem)]">{doc.title}</h1>
-                    <p className="mt-3 text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("updated", { date: updated })}</p>
+                    <h1 className="brand-display text-[clamp(2rem,1.5rem+2.4vw,3.5rem)]">{doc.title}</h1>
+                    <p className="mt-3 text-(length:--step-small) text-(--brand-muted)">{t("updated", { date: updated })}</p>
 
                     {!isLegalInfoComplete() && (
-                        <p role="note" className="mt-8 bg-[var(--brand-sand)] px-5 py-4 text-[0.9375rem]">
+                        <p role="note" className="mt-8 bg-(--brand-sand) px-5 py-4 text-[0.9375rem]">
                             {t("draft")}
                         </p>
                     )}
 
-                    <p className="mt-8 text-[length:var(--step-lead)] leading-snug">{fill(doc.intro)}</p>
+                    <p className="mt-8 text-(length:--step-lead) leading-snug">{fill(doc.intro)}</p>
 
                     {doc.sections.map((section) => (
                         <section key={section.id} id={section.id} className="mt-14 scroll-mt-8">

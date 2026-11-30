@@ -135,9 +135,9 @@ export default function BusinessGalleryManager() {
                 <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
                     {items.map((item) => (
                         <li key={item.id} className="group relative">
-                            <img src={item.imageUrl} alt={item.caption || t("photoAlt")} className="aspect-square w-full bg-[#f1f3f2] object-cover" />
+                            <img src={item.imageUrl} alt={item.caption || t("photoAlt")} className="aspect-square w-full bg-gray-50 object-cover" />
                             <div className="flex items-start justify-between gap-2 pt-2">
-                                <p className="min-w-0 break-words text-sm text-gray-700">{item.caption}</p>
+                                <p className="min-w-0 wrap-break-word text-sm text-gray-700">{item.caption}</p>
                                 <button
                                     type="button"
                                     onClick={() => setDeleting(item)}
@@ -158,15 +158,15 @@ export default function BusinessGalleryManager() {
                         {imageUrl ? (
                             <div>
                                 {/* Altura limitada: una foto vertical no empuja los botones fuera de la pantalla */}
-                                <img src={imageUrl} alt="" className="max-h-56 w-full border border-gray-200 bg-[#f1f3f2] object-contain" />
-                                <label className={`${secondaryButton} mt-2 cursor-pointer has-[:disabled]:opacity-50`}>
+                                <img src={imageUrl} alt="" className="max-h-56 w-full border border-gray-200 bg-gray-50 object-contain" />
+                                <label className={`${secondaryButton} mt-2 cursor-pointer has-disabled:opacity-50`}>
                                     <input type="file" accept="image/*" className="sr-only" disabled={image.uploading || saving} onChange={pick} />
                                     {image.uploading ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <UploadCloud size={16} aria-hidden="true" />}
                                     {image.uploading ? t("uploading") : t("changeImage")}
                                 </label>
                             </div>
                         ) : (
-                            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-gray-300 bg-[#f1f3f2] px-4 text-center transition-colors hover:border-gray-900 has-[:disabled]:opacity-50">
+                            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-gray-300 bg-gray-50 px-4 text-center transition-colors hover:border-gray-900 has-disabled:opacity-50">
                                 <input type="file" accept="image/*" className="sr-only" disabled={image.uploading || saving} onChange={pick} />
                                 {image.uploading ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <UploadCloud size={20} aria-hidden="true" />}
                                 <span className="font-semibold">{image.uploading ? t("uploading") : t("pickImage")}</span>
@@ -180,7 +180,7 @@ export default function BusinessGalleryManager() {
                         </label>
 
                         {/* Fijo abajo de la ventana: con una foto alta el botón sigue a la vista */}
-                        <div className="sticky bottom-0 -mx-5 border-t border-[var(--brand-surface)] bg-[var(--brand-paper)] px-5 py-3 sm:-mx-8 sm:px-8">
+                        <div className="sticky bottom-0 -mx-5 border-t border-(--brand-surface) bg-(--brand-paper) px-5 py-3 sm:-mx-8 sm:px-8">
                             <button type="submit" disabled={saving || image.uploading || !imageUrl} className={`${brandPrimaryButton} gap-2`}>
                                 {saving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
                                 {saving ? t("adding") : t("add")}

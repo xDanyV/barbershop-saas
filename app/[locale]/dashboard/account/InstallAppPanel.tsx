@@ -54,19 +54,19 @@ export default function InstallAppPanel({ className }: { className?: string }) {
 
     return (
         <section className={className}>
-            <h2 className="text-[length:var(--step-lead)] font-semibold">{t("title")}</h2>
+            <h2 className="text-(length:--step-lead) font-semibold">{t("title")}</h2>
             <p className="mt-2 max-w-[60ch]">{t("text")}</p>
 
             {installEvent ? (
                 <button
                     type="button"
                     onClick={install}
-                    className="mt-6 inline-flex min-h-12 items-center bg-[var(--brand-ink)] px-6 font-semibold text-[var(--brand-paper)] transition-opacity hover:opacity-90"
+                    className="mt-6 inline-flex min-h-12 items-center bg-(--brand-ink) px-6 font-semibold text-(--brand-paper) transition-opacity hover:opacity-90"
                 >
                     {t("button")}
                 </button>
             ) : (
-                <p className="mt-4 max-w-[60ch] text-[var(--brand-muted)]">{platform === "ios" ? t("ios") : t("manual")}</p>
+                <p className="mt-4 max-w-[60ch] text-(--brand-muted)">{platform === "ios" ? t("ios") : t("manual")}</p>
             )}
         </section>
     );

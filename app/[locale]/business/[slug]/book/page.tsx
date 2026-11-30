@@ -40,9 +40,9 @@ const single = (value: string | string[] | undefined) => (typeof value === "stri
 function Notice({ title, text, theme, children }: { title: string; text: string; theme?: CSSProperties; children?: ReactNode }) {
     return (
         <main className={`brand ${brandFontClasses} flex min-h-screen items-center justify-center px-4 py-10`} style={theme}>
-            <div className="w-full max-w-md bg-[var(--brand-paper)] p-6 sm:p-8">
-                <h1 className="brand-display text-[length:var(--step-head)]">{title}</h1>
-                <p className="mt-3 text-[var(--brand-muted)]">{text}</p>
+            <div className="w-full max-w-md bg-(--brand-paper) p-6 sm:p-8">
+                <h1 className="brand-display text-(length:--step-head)">{title}</h1>
+                <p className="mt-3 text-(--brand-muted)">{text}</p>
                 {children && <div className="mt-6 flex flex-col gap-3">{children}</div>}
             </div>
         </main>
@@ -50,8 +50,8 @@ function Notice({ title, text, theme, children }: { title: string; text: string;
 }
 
 const primaryLink =
-    "inline-flex min-h-12 items-center justify-center bg-[var(--brand-primary)] px-6 font-semibold text-[var(--brand-on-primary)] transition-opacity hover:opacity-90";
-const secondaryLink = "inline-flex min-h-12 items-center justify-center border border-[var(--brand-ink)] px-6 font-semibold";
+    "inline-flex min-h-12 items-center justify-center bg-(--brand-primary) px-6 font-semibold text-(--brand-on-primary) transition-opacity hover:opacity-90";
+const secondaryLink = "inline-flex min-h-12 items-center justify-center border border-(--brand-ink) px-6 font-semibold";
 
 export default async function BusinessBookPage({ params, searchParams }: BookPageProps) {
     const { locale, slug } = await params;

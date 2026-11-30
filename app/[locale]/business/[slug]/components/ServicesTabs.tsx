@@ -30,7 +30,7 @@ export default function ServicesTabs({ tabs, label }: { tabs: ServiceTab[]; labe
     return (
         <div>
             {tabs.length > 1 && (
-                <div role="tablist" aria-label={label} className="scroll-strip -mx-4 mb-2 flex gap-1 overflow-x-auto border-b border-[var(--brand-surface)] px-4 md:mx-0 md:px-0">
+                <div role="tablist" aria-label={label} className="scroll-strip -mx-4 mb-2 flex gap-1 overflow-x-auto border-b border-(--brand-surface) px-4 md:mx-0 md:px-0">
                     {tabs.map((tab) => {
                         const selected = tab.id === current.id;
 
@@ -43,10 +43,10 @@ export default function ServicesTabs({ tabs, label }: { tabs: ServiceTab[]; labe
                                 aria-selected={selected}
                                 aria-controls="services-panel"
                                 onClick={() => setActive(tab.id)}
-                                className={`relative min-h-11 shrink-0 whitespace-nowrap px-3 font-semibold transition-colors md:px-4 ${selected ? "text-[var(--brand-ink)]" : "text-[var(--brand-muted)] hover:text-[var(--brand-ink)]"}`}
+                                className={`relative min-h-11 shrink-0 whitespace-nowrap px-3 font-semibold transition-colors md:px-4 ${selected ? "text-(--brand-ink)" : "text-(--brand-muted) hover:text-(--brand-ink)"}`}
                             >
                                 {tab.label}
-                                {selected && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--brand-accent)]" />}
+                                {selected && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-(--brand-accent)" />}
                             </button>
                         );
                     })}
@@ -57,14 +57,14 @@ export default function ServicesTabs({ tabs, label }: { tabs: ServiceTab[]; labe
                 id="services-panel"
                 role={tabs.length > 1 ? "tabpanel" : undefined}
                 aria-labelledby={tabs.length > 1 ? `services-tab-${current.id}` : undefined}
-                className="divide-y divide-[var(--brand-surface)] border-y border-[var(--brand-surface)]"
+                className="divide-y divide-(--brand-surface) border-y border-(--brand-surface)"
             >
                 {current.rows.map((row) => {
                     const content = (
                         <>
                             <span className="min-w-0 flex-1">
                                 <span className="block font-semibold">{row.name}</span>
-                                <span className="mt-1 block text-[length:var(--step-small)] text-[var(--brand-muted)]">{row.meta}</span>
+                                <span className="mt-1 block text-(length:--step-small) text-(--brand-muted)">{row.meta}</span>
                             </span>
                             <span className="tabular shrink-0 text-right font-semibold">{row.price}</span>
                         </>
@@ -76,12 +76,12 @@ export default function ServicesTabs({ tabs, label }: { tabs: ServiceTab[]; labe
                                 <Link
                                     href={row.href}
                                     aria-label={row.ariaLabel}
-                                    className="group flex min-h-16 items-center gap-4 py-4 transition-colors hover:bg-[var(--brand-bg)] md:px-3"
+                                    className="group flex min-h-16 items-center gap-4 py-4 transition-colors hover:bg-(--brand-bg) md:px-3"
                                 >
                                     {content}
                                     <ArrowRight
                                         size={18}
-                                        className="shrink-0 text-[var(--brand-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--brand-ink)]"
+                                        className="shrink-0 text-(--brand-muted) transition-transform group-hover:translate-x-1 group-hover:text-(--brand-ink)"
                                         aria-hidden="true"
                                     />
                                 </Link>

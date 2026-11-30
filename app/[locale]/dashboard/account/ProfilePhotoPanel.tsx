@@ -82,13 +82,13 @@ export default function ProfilePhotoPanel({ initialUrl, name, className = "" }: 
 
     return (
         <section aria-labelledby="photo-title" className={className}>
-            <h2 id="photo-title" className="text-[length:var(--step-lead)] font-semibold">
+            <h2 id="photo-title" className="text-(length:--step-lead) font-semibold">
                 {t("title")}
             </h2>
-            <p className="mt-1 text-[var(--brand-muted)]">{t("text")}</p>
+            <p className="mt-1 text-(--brand-muted)">{t("text")}</p>
 
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden bg-[var(--brand-sand)]">
+                <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden bg-(--brand-sand)">
                     {url && !broken ? (
                         <img src={url} alt={t("alt", { name })} onError={() => setBroken(true)} className="h-full w-full object-cover" />
                     ) : (
@@ -99,7 +99,7 @@ export default function ProfilePhotoPanel({ initialUrl, name, className = "" }: 
                 </span>
 
                 <div className="flex flex-wrap gap-2">
-                    <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 bg-[var(--brand-ink)] px-4 font-semibold text-[var(--brand-paper)] transition-opacity hover:opacity-90 has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50">
+                    <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 bg-(--brand-ink) px-4 font-semibold text-(--brand-paper) transition-opacity hover:opacity-90 has-disabled:pointer-events-none has-disabled:opacity-50">
                         <input type="file" accept="image/*" className="sr-only" disabled={working !== null} onChange={pick} />
                         {working === "upload" ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Camera size={18} aria-hidden="true" />}
                         {working === "upload" ? t("uploading") : url ? t("change") : t("add")}
@@ -117,7 +117,7 @@ export default function ProfilePhotoPanel({ initialUrl, name, className = "" }: 
                     )}
                 </div>
             </div>
-            <p className="mt-3 text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("hint", { mb: MAX_MB })}</p>
+            <p className="mt-3 text-(length:--step-small) text-(--brand-muted)">{t("hint", { mb: MAX_MB })}</p>
         </section>
     );
 }

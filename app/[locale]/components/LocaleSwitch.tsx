@@ -25,7 +25,7 @@ export default function LocaleSwitch({ tone = "light", className = "" }: Props) 
     };
 
     const colors =
-        tone === "dark" ? "text-[#a9b7bc] hover:text-white" : "text-[var(--brand-muted,#4a5a61)] hover:text-[var(--brand-ink,#0f2733)]";
+        tone === "dark" ? "text-[#a9b7bc] hover:text-white" : "text-(--brand-muted,#4a5a61) hover:text-(--brand-ink,#0f2733)";
 
     return (
         <button

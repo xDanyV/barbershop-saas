@@ -116,9 +116,9 @@ export default function RescheduleDialog({
             <p className="mt-6 font-semibold">{t("times")}</p>
 
             {loading ? (
-                <p className="mt-2 text-[var(--brand-muted)]">{t("loading")}</p>
+                <p className="mt-2 text-(--brand-muted)">{t("loading")}</p>
             ) : slots.length === 0 ? (
-                <p className="mt-2 text-[var(--brand-muted)]">{t("empty")}</p>
+                <p className="mt-2 text-(--brand-muted)">{t("empty")}</p>
             ) : (
                 <div className="mt-3 grid max-h-64 grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4">
                     {slots.map((slot) => (
@@ -127,10 +127,10 @@ export default function RescheduleDialog({
                             type="button"
                             aria-pressed={selected === slot.start}
                             onClick={() => setSelected(slot.start)}
-                            className={`tabular min-h-12 border text-[length:var(--step-small)] font-semibold transition-colors ${
+                            className={`tabular min-h-12 border text-(length:--step-small) font-semibold transition-colors ${
                                 selected === slot.start
-                                    ? "border-[var(--brand-ink)] bg-[var(--brand-ink)] text-[var(--brand-paper)]"
-                                    : "border-[var(--brand-surface)] bg-[var(--brand-paper)] hover:border-[var(--brand-ink)]"
+                                    ? "border-(--brand-ink) bg-(--brand-ink) text-(--brand-paper)"
+                                    : "border-(--brand-surface) bg-(--brand-paper) hover:border-(--brand-ink)"
                             }`}
                         >
                             {slot.label}
@@ -140,7 +140,7 @@ export default function RescheduleDialog({
             )}
 
             {needsConfirmation && (
-                <p className="mt-4 text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("needsConfirmation")}</p>
+                <p className="mt-4 text-(length:--step-small) text-(--brand-muted)">{t("needsConfirmation")}</p>
             )}
 
             <button type="button" onClick={save} disabled={!selected || saving} className={`mt-6 ${brandPrimaryButton}`}>

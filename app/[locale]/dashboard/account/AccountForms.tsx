@@ -13,9 +13,9 @@ type Props = {
 };
 
 const inputClass =
-    "mt-2 block min-h-12 w-full border border-[var(--brand-surface)] bg-[var(--brand-paper)] px-4 text-[var(--brand-ink)] outline-none transition-colors focus:border-[var(--brand-ink)] disabled:bg-[var(--brand-surface)] disabled:text-[var(--brand-muted)]";
+    "mt-2 block min-h-12 w-full border border-(--brand-surface) bg-(--brand-paper) px-4 text-(--brand-ink) outline-none transition-colors focus:border-(--brand-ink) disabled:bg-(--brand-surface) disabled:text-(--brand-muted)";
 const primaryButton =
-    "inline-flex min-h-12 items-center bg-[var(--brand-ink)] px-6 font-semibold text-[var(--brand-paper)] transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px disabled:opacity-50";
+    "inline-flex min-h-12 items-center bg-(--brand-ink) px-6 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px disabled:opacity-50";
 
 async function send(url: string, method: string, body: unknown) {
     const res = await fetch(url, {
@@ -111,7 +111,7 @@ export default function AccountForms({ initial, canDelete, acceptedOn, contactEm
                     <label className="block">
                         <span className="text-[0.9375rem] font-semibold">{t("profile.email")}</span>
                         <input className={inputClass} value={initial.email} disabled />
-                        <span className="mt-1.5 block text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("profile.emailHint")}</span>
+                        <span className="mt-1.5 block text-(length:--step-small) text-(--brand-muted)">{t("profile.emailHint")}</span>
                     </label>
                     <label className="block">
                         <span className="text-[0.9375rem] font-semibold">{t("profile.phone")}</span>
@@ -158,7 +158,7 @@ export default function AccountForms({ initial, canDelete, acceptedOn, contactEm
                             maxLength={72}
                             autoComplete="new-password"
                         />
-                        <span className="mt-1.5 block text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("password.hint")}</span>
+                        <span className="mt-1.5 block text-(length:--step-small) text-(--brand-muted)">{t("password.hint")}</span>
                     </label>
                     <div className="sm:col-span-2">
                         <button type="submit" disabled={savingPassword} className={primaryButton}>
@@ -188,7 +188,7 @@ export default function AccountForms({ initial, canDelete, acceptedOn, contactEm
                         </a>
                     </li>
                 </ul>
-                {acceptedOn && <p className="mt-4 text-[var(--brand-muted)]">{t("legal.accepted", { date: acceptedOn })}</p>}
+                {acceptedOn && <p className="mt-4 text-(--brand-muted)">{t("legal.accepted", { date: acceptedOn })}</p>}
             </Panel>
 
             <Panel title={t("danger.title")} tone="sand">
@@ -209,7 +209,7 @@ export default function AccountForms({ initial, canDelete, acceptedOn, contactEm
                         <button
                             type="submit"
                             disabled={deleting || !deletePassword}
-                            className="mt-6 inline-flex min-h-12 items-center bg-[#9f2d14] px-6 font-semibold text-[var(--brand-paper)] transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px disabled:opacity-50"
+                            className="mt-6 inline-flex min-h-12 items-center bg-[#9f2d14] px-6 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px disabled:opacity-50"
                         >
                             {deleting ? t("danger.deleting") : t("danger.button")}
                         </button>
@@ -234,7 +234,7 @@ export default function AccountForms({ initial, canDelete, acceptedOn, contactEm
 
 function Panel({ title, children, tone = "paper" }: { title: string; children: ReactNode; tone?: "paper" | "sand" }) {
     return (
-        <section className={`p-6 sm:p-8 ${tone === "sand" ? "bg-[var(--brand-sand)]" : "bg-[var(--brand-paper)]"}`}>
+        <section className={`p-6 sm:p-8 ${tone === "sand" ? "bg-(--brand-sand)" : "bg-(--brand-paper)"}`}>
             <h2 className="text-[1.375rem] font-semibold leading-snug">{title}</h2>
             <div className="mt-6">{children}</div>
         </section>
