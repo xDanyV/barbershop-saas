@@ -21,7 +21,7 @@ export default async function BusinessHours({ hours, timezone }: Props) {
 
     return (
         <div>
-            <h3 className="text-[length:var(--step-lead)] font-semibold">{t("title")}</h3>
+            <h3 className="text-(length:--step-lead) font-semibold">{t("title")}</h3>
 
             <dl className="mt-3 divide-y divide-white/15">
                 {hours.map((day) => {
@@ -29,11 +29,11 @@ export default async function BusinessHours({ hours, timezone }: Props) {
 
                     return (
                         <div key={day.dayOfWeek} className="flex items-baseline justify-between gap-4 py-2.5">
-                            <dt className={`first-letter:uppercase ${isToday ? "font-semibold" : "text-[var(--brand-field-muted)]"}`}>
+                            <dt className={`first-letter:uppercase ${isToday ? "font-semibold" : "text-(--brand-field-muted)"}`}>
                                 {dayName(day.dayOfWeek)}
-                                {isToday && <span className="ml-2 text-[length:var(--step-small)] font-semibold">{t("today")}</span>}
+                                {isToday && <span className="ml-2 text-(length:--step-small) font-semibold">{t("today")}</span>}
                             </dt>
-                            <dd className={`tabular whitespace-nowrap ${isToday ? "font-semibold" : "text-[var(--brand-field-muted)]"}`}>
+                            <dd className={`tabular whitespace-nowrap ${isToday ? "font-semibold" : "text-(--brand-field-muted)"}`}>
                                 {day.open && day.close ? `${formatTime(day.open)} – ${formatTime(day.close)}` : t("closed")}
                             </dd>
                         </div>

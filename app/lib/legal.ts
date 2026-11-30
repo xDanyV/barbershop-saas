@@ -5,9 +5,9 @@ export const LEGAL_INFO: {
     address: string | null;
     email: string | null;
 } = {
-    name: null,
-    address: null,
-    email: null,
+    name: "Daniel Valencia Garcia",
+    address: "Tijuana, Baja California, México",
+    email: "danyvalencia0505@hotmail.com",
 };
 
 // Cambia cuando cambia el texto de los Términos o del Aviso; los usuarios deberán aceptarlo de nuevo

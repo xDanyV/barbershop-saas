@@ -79,23 +79,23 @@ export default function AuditLogList() {
 
     return (
         <section className={`brand ${brandFontClasses} p-5 sm:p-8`}>
-            <h2 className="brand-display text-[length:var(--step-head)]">{t("title")}</h2>
-            <p className="mt-2 max-w-[60ch] text-[var(--brand-muted)]">{t("subtitle")}</p>
+            <h2 className="brand-display text-(length:--step-head)">{t("title")}</h2>
+            <p className="mt-2 max-w-[60ch] text-(--brand-muted)">{t("subtitle")}</p>
 
             {entries === null ? (
-                <p className="mt-8 text-[var(--brand-muted)]">{tBilling("card.loading")}</p>
+                <p className="mt-8 text-(--brand-muted)">{tBilling("card.loading")}</p>
             ) : entries.length === 0 ? (
-                <p className="mt-8 text-[var(--brand-muted)]">{t("empty")}</p>
+                <p className="mt-8 text-(--brand-muted)">{t("empty")}</p>
             ) : (
-                <ul className="mt-6 divide-y divide-[var(--brand-surface)] px-4 sm:px-5" style={{ background: "var(--brand-paper)" }}>
+                <ul className="mt-6 divide-y divide-(--brand-surface) px-4 sm:px-5" style={{ background: "var(--brand-paper)" }}>
                     {entries.map((entry) => (
                         <li key={entry.id} className="py-4">
                             <p className="font-semibold">
                                 {t(`actions.${entry.action}` as never)}
                                 {target(entry) && <span className="font-normal"> · {target(entry)}</span>}
                             </p>
-                            {detail(entry) && <p className="text-[length:var(--step-small)]">{detail(entry)}</p>}
-                            <p className="mt-1 text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                            {detail(entry) && <p className="text-(length:--step-small)">{detail(entry)}</p>}
+                            <p className="mt-1 text-(length:--step-small) text-(--brand-muted)">
                                 {entry.actorName ?? t("system")} · {formatDate(entry.createdAt)}
                             </p>
                         </li>
@@ -108,7 +108,7 @@ export default function AuditLogList() {
                     type="button"
                     onClick={loadMore}
                     disabled={loadingMore}
-                    className="mt-4 min-h-11 border border-[var(--brand-surface)] px-5 text-[length:var(--step-small)] font-semibold transition-colors hover:border-[var(--brand-ink)] disabled:opacity-50"
+                    className="mt-4 min-h-11 border border-(--brand-surface) px-5 text-(length:--step-small) font-semibold transition-colors hover:border-(--brand-ink) disabled:opacity-50"
                 >
                     {loadingMore ? tBilling("card.loading") : t("more")}
                 </button>

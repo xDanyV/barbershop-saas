@@ -50,10 +50,10 @@ export default function TermsPrompt() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="terms-prompt-title"
-            className="fixed inset-0 z-[100] flex items-end justify-center bg-[rgba(15,39,51,0.6)] p-4 sm:items-center"
+            className="fixed inset-0 z-100 flex items-end justify-center bg-[rgba(15,39,51,0.6)] p-4 sm:items-center"
         >
             <div className={`brand ${brandFontClasses} w-full max-w-md p-6 sm:p-8`}>
-                <h2 id="terms-prompt-title" className="text-[length:var(--step-head)] leading-tight tracking-tight">
+                <h2 id="terms-prompt-title" className="text-(length:--step-head) leading-tight tracking-tight">
                     {t("title")}
                 </h2>
                 <p className="mt-4">
@@ -65,7 +65,7 @@ export default function TermsPrompt() {
                         onClick={accept}
                         disabled={saving}
                         autoFocus
-                        className="inline-flex min-h-12 items-center bg-[var(--brand-ink)] px-6 font-semibold text-[var(--brand-paper)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                        className="inline-flex min-h-12 items-center bg-(--brand-ink) px-6 font-semibold text-(--brand-paper) transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                         {t("accept")}
                     </button>

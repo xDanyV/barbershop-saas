@@ -16,7 +16,7 @@ export default function HowItWorks() {
 
     return (
         <section id="como-funciona" aria-labelledby="how-title" className="scroll-mt-8">
-            <Reveal as="h2" className="text-[length:var(--step-head)] leading-tight tracking-tight">
+            <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
                 <span id="how-title">{t("title")}</span>
             </Reveal>
 
@@ -27,12 +27,12 @@ export default function HowItWorks() {
                             {(active) => (
                                 <Reveal>
                                     <p
-                                        className={`max-w-[22ch] text-[clamp(1.5rem,1.2rem+1.1vw,2rem)] leading-tight tracking-tight transition-colors duration-300 ${active ? "text-[var(--brand-ink)]" : "lg:text-[var(--brand-muted)]"
+                                        className={`max-w-[22ch] text-[clamp(1.5rem,1.2rem+1.1vw,2rem)] leading-tight tracking-tight transition-colors duration-300 ${active ? "text-(--brand-ink)" : "lg:text-(--brand-muted)"
                                             }`}
                                     >
                                         {t(`steps.${step.key}.title`)}
                                     </p>
-                                    <p className="mt-3 max-w-[42ch] text-[var(--brand-muted)]">{t(`steps.${step.key}.text`)}</p>
+                                    <p className="mt-3 max-w-[42ch] text-(--brand-muted)">{t(`steps.${step.key}.text`)}</p>
                                 </Reveal>
                             )}
                         </DemoStep>

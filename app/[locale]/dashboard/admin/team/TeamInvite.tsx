@@ -30,14 +30,14 @@ export default function TeamInvite({ slug, businessName }: { slug: string; busin
 
     return (
         <section className={`brand ${brandFontClasses} p-5 sm:p-6`} style={{ background: "var(--brand-paper)" }}>
-            <h2 className="text-[length:var(--step-lead)] font-semibold">{t("title")}</h2>
-            <p className="mt-1 max-w-[60ch] text-[var(--brand-muted)]">{t("text")}</p>
+            <h2 className="text-(length:--step-lead) font-semibold">{t("title")}</h2>
+            <p className="mt-1 max-w-[60ch] text-(--brand-muted)">{t("text")}</p>
             <div className="mt-4 grid grid-cols-1 gap-2 sm:flex">
-                <button type="button" onClick={share} className={`${button} bg-[var(--brand-ink)] text-[var(--brand-paper)]`}>
+                <button type="button" onClick={share} className={`${button} bg-(--brand-ink) text-(--brand-paper)`}>
                     <MessageCircle size={18} aria-hidden="true" />
                     {t("share")}
                 </button>
-                <button type="button" onClick={copy} className={`${button} border border-[var(--brand-surface)]`}>
+                <button type="button" onClick={copy} className={`${button} border border-(--brand-surface)`}>
                     <Copy size={18} aria-hidden="true" />
                     {t("copy")}
                 </button>

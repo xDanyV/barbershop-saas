@@ -93,7 +93,7 @@ export default function DashboardNavbar({ role }: { role: string }) {
 
     return (
         <>
-            <header className="sticky top-0 z-50 bg-[#0f2733] text-[#f1f3f2]">
+            <header className="sticky top-0 z-50 bg-[#0f2733] text-gray-50">
                 <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-4 sm:px-8 md:h-16">
                     <div className="flex min-w-0 items-center gap-8">
                         <Link href={href(homePath)} aria-label={t("home")} className="shrink-0">
@@ -125,7 +125,7 @@ export default function DashboardNavbar({ role }: { role: string }) {
                     </div>
 
                     <Menu as="div" className="relative hidden md:block">
-                        <MenuButton className="flex min-h-11 items-center gap-2 px-3 text-sm text-[#a9b7bc] transition-colors hover:text-white data-[open]:text-white">
+                        <MenuButton className="flex min-h-11 items-center gap-2 px-3 text-sm text-[#a9b7bc] transition-colors hover:text-white data-open:text-white">
                             <UserRound size={18} aria-hidden="true" />
                             {t("accountMenu")}
                             <ChevronDown size={16} aria-hidden="true" />
@@ -133,11 +133,11 @@ export default function DashboardNavbar({ role }: { role: string }) {
 
                         <MenuItems
                             anchor="bottom end"
-                            className="z-[60] mt-1 w-56 border border-[#dbe0de] bg-white py-1 text-sm text-[#0f2733] outline-none"
+                            className="z-60 mt-1 w-56 border border-gray-200 bg-white py-1 text-sm text-[#0f2733] outline-none"
                         >
                             {menu.map((item) => (
                                 <MenuItem key={item.path}>
-                                    <Link href={href(item.path)} className="flex min-h-11 items-center gap-3 px-4 data-[focus]:bg-[#f1f3f2]">
+                                    <Link href={href(item.path)} className="flex min-h-11 items-center gap-3 px-4 data-focus:bg-gray-50">
                                         <item.icon size={18} aria-hidden="true" />
                                         {item.label}
                                     </Link>
@@ -147,7 +147,7 @@ export default function DashboardNavbar({ role }: { role: string }) {
                                 <button
                                     type="button"
                                     onClick={handleLogout}
-                                    className="flex min-h-11 w-full items-center gap-3 border-t border-[#dbe0de] px-4 text-left data-[focus]:bg-[#f1f3f2]"
+                                    className="flex min-h-11 w-full items-center gap-3 border-t border-gray-200 px-4 text-left data-focus:bg-gray-50"
                                 >
                                     <LogOut size={18} aria-hidden="true" />
                                     {t("logout")}
@@ -195,7 +195,7 @@ export default function DashboardNavbar({ role }: { role: string }) {
 
             {moreOpen && (
                 <BrandDialog title={t("more")} closeLabel={t("close")} onClose={() => setMoreOpen(false)}>
-                    <ul className="divide-y divide-[var(--brand-surface)]">
+                    <ul className="divide-y divide-(--brand-surface)">
                         {moreItems.map((item) => (
                             <li key={item.path}>
                                 <Link

@@ -57,10 +57,10 @@ export async function generateMetadata({ params }: BusinessPageProps): Promise<M
 }
 
 const primaryButton =
-    "inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--brand-primary)] px-6 font-semibold text-[var(--brand-on-primary)] transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px";
+    "inline-flex min-h-12 items-center justify-center gap-2 bg-(--brand-primary) px-6 font-semibold text-(--brand-on-primary) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px";
 const secondaryButton =
-    "inline-flex min-h-12 items-center justify-center gap-2 border border-[var(--brand-ink)] px-5 font-semibold transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--brand-primary)] hover:text-[var(--brand-on-primary)]";
-const sectionTitle = "brand-display text-[length:var(--step-head)]";
+    "inline-flex min-h-12 items-center justify-center gap-2 border border-(--brand-ink) px-5 font-semibold transition-colors hover:border-(--brand-primary) hover:bg-(--brand-primary) hover:text-(--brand-on-primary)";
+const sectionTitle = "brand-display text-(length:--step-head)";
 
 export default async function BusinessPage({ params }: BusinessPageProps) {
     const { locale, slug } = await params;
@@ -151,13 +151,13 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
         <main className={`brand ${brandFontClasses} min-h-screen pb-24 md:pb-0`} style={businessThemeStyle(business.themePrimary, business.themeAccent)}>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
-            <header className="sticky top-0 z-40 border-b border-[var(--brand-surface)] bg-[var(--brand-paper)]">
+            <header className="sticky top-0 z-40 border-b border-(--brand-surface) bg-(--brand-paper)">
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:px-8">
                     <a href="#inicio" className="flex min-w-0 items-center gap-3">
                         {business.logoUrl ? (
                             <img src={business.logoUrl} alt="" className="h-9 w-9 shrink-0 object-cover" />
                         ) : (
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--brand-primary)] text-sm font-semibold text-[var(--brand-on-primary)]">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-(--brand-primary) text-sm font-semibold text-(--brand-on-primary)">
                                 {getInitials(business.name)}
                             </span>
                         )}
@@ -165,19 +165,19 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                     </a>
 
                     <nav aria-label={t("nav.label")} className="flex items-center gap-1">
-                        <a href="#servicios" className="hidden min-h-11 items-center px-3 text-[length:var(--step-small)] font-semibold lg:inline-flex">
+                        <a href="#servicios" className="hidden min-h-11 items-center px-3 text-(length:--step-small) font-semibold lg:inline-flex">
                             {t("nav.services")}
                         </a>
                         {business.barbers.length > 0 && (
-                            <a href="#equipo" className="hidden min-h-11 items-center px-3 text-[length:var(--step-small)] font-semibold lg:inline-flex">
+                            <a href="#equipo" className="hidden min-h-11 items-center px-3 text-(length:--step-small) font-semibold lg:inline-flex">
                                 {t("nav.team")}
                             </a>
                         )}
-                        <a href="#ubicacion" className="hidden min-h-11 items-center px-3 text-[length:var(--step-small)] font-semibold lg:inline-flex">
+                        <a href="#ubicacion" className="hidden min-h-11 items-center px-3 text-(length:--step-small) font-semibold lg:inline-flex">
                             {t("nav.visit")}
                         </a>
                         {isServiceActive && (
-                            <Link href={bookUrl} className="ml-2 hidden min-h-11 items-center justify-center bg-[var(--brand-primary)] px-5 font-semibold text-[var(--brand-on-primary)] transition-opacity hover:opacity-90 md:inline-flex">
+                            <Link href={bookUrl} className="ml-2 hidden min-h-11 items-center justify-center bg-(--brand-primary) px-5 font-semibold text-(--brand-on-primary) transition-opacity hover:opacity-90 md:inline-flex">
                                 {t("nav.book")}
                             </Link>
                         )}
@@ -190,9 +190,9 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
             {/* Portada: lo primero que responde es quién es, dónde está y si se puede reservar */}
             <section id="inicio" className="mx-auto grid max-w-6xl gap-6 px-4 pb-12 pt-6 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-10 md:px-8 md:pb-16 md:pt-12">
                 <div className="order-2 md:order-1">
-                    <h1 className="brand-display text-[length:var(--step-display)] [overflow-wrap:anywhere]">{business.name}</h1>
+                    <h1 className="brand-display text-(length:--step-display) wrap-anywhere">{business.name}</h1>
 
-                    <p className="mt-4 max-w-[52ch] text-[var(--brand-muted)]">
+                    <p className="mt-4 max-w-[52ch] text-(--brand-muted)">
                         {business.description || t("hero.defaultDescription")}
                     </p>
 
@@ -228,9 +228,9 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                             )}
                         </div>
                     ) : (
-                        <div className="mt-7 border-l-4 border-[var(--brand-accent)] bg-[var(--brand-paper)] p-4">
+                        <div className="mt-7 border-l-4 border-(--brand-accent) bg-(--brand-paper) p-4">
                             <p className="font-semibold">{t("hero.pausedTitle")}</p>
-                            <p className="mt-1 text-[var(--brand-muted)]">{business.settings?.maintenanceMessage || t("hero.pausedText")}</p>
+                            <p className="mt-1 text-(--brand-muted)">{business.settings?.maintenanceMessage || t("hero.pausedText")}</p>
                             {whatsappUrl && (
                                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={`mt-4 ${secondaryButton}`}>
                                     <MessageCircle size={18} aria-hidden="true" />
@@ -243,11 +243,11 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
 
                 <div className="order-1 md:order-2">
                     {business.coverUrl ? (
-                        <div className="aspect-[16/10] overflow-hidden bg-[var(--brand-surface)] md:aspect-[4/5] lg:aspect-[5/6]">
+                        <div className="aspect-16/10 overflow-hidden bg-(--brand-surface) md:aspect-4/5 lg:aspect-5/6">
                             <img src={business.coverUrl} alt={t("hero.coverAlt", { name: business.name })} className="drift h-full w-full object-cover" />
                         </div>
                     ) : (
-                        <div className="hidden aspect-[16/10] items-center justify-center bg-[var(--brand-field)] md:flex text-[var(--brand-field-ink)] md:aspect-[4/5] lg:aspect-[5/6]">
+                        <div className="hidden aspect-16/10 items-center justify-center bg-(--brand-field) md:flex text-(--brand-field-ink) md:aspect-4/5 lg:aspect-5/6">
                             {business.logoUrl ? (
                                 <img src={business.logoUrl} alt="" className="h-1/2 w-1/2 object-contain" />
                             ) : (
@@ -259,19 +259,19 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
             </section>
 
             {/* Servicios y precios: la pregunta principal de quien llega a la página */}
-            <section id="servicios" className="scroll-mt-20 bg-[var(--brand-paper)]">
+            <section id="servicios" className="scroll-mt-20 bg-(--brand-paper)">
                 <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1fr_2fr] md:px-8 md:py-16">
                     <Reveal>
                         <h2 className={sectionTitle}>{t("services.title")}</h2>
-                        <p className="mt-3 max-w-[36ch] text-[var(--brand-muted)]">{t("services.subtitle")}</p>
+                        <p className="mt-3 max-w-[36ch] text-(--brand-muted)">{t("services.subtitle")}</p>
                     </Reveal>
 
                     {services.length === 0 ? (
-                        <p className="text-[var(--brand-muted)]">{t("services.empty")}</p>
+                        <p className="text-(--brand-muted)">{t("services.empty")}</p>
                     ) : (
                         <Reveal delay={80} className="min-w-0">
                             <ServicesTabs tabs={serviceTabs} label={t("services.tabsLabel")} />
-                            <p className="mt-4 text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("services.note")}</p>
+                            <p className="mt-4 text-(length:--step-small) text-(--brand-muted)">{t("services.note")}</p>
                         </Reveal>
                     )}
                 </div>
@@ -281,7 +281,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                 <section id="equipo" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12 md:px-8 md:py-16">
                     <Reveal>
                         <h2 className={sectionTitle}>{t("team.title")}</h2>
-                        <p className="mt-3 text-[var(--brand-muted)]">{t("team.subtitle")}</p>
+                        <p className="mt-3 text-(--brand-muted)">{t("team.subtitle")}</p>
                     </Reveal>
 
                     <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -289,7 +289,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                             const name = barber.user.name || t("team.fallbackName");
                             const card = (
                                 <>
-                                    <span className="block aspect-square overflow-hidden bg-[var(--brand-sand)]">
+                                    <span className="block aspect-square overflow-hidden bg-(--brand-sand)">
                                         {barber.profileImageUrl ? (
                                             <img
                                                 src={barber.profileImageUrl}
@@ -303,7 +303,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                                         )}
                                     </span>
                                     <span className="mt-3 block font-semibold">{name}</span>
-                                    <span className="block text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                                    <span className="block text-(length:--step-small) text-(--brand-muted)">
                                         {t("team.services", { count: servicesPerBarber.get(barber.id) ?? 0 })}
                                     </span>
                                 </>
@@ -327,30 +327,30 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
 
             {/* Reseñas: lo que dicen quienes ya se cortaron aquí */}
             {business.rating && business.reviews.length > 0 && (
-                <section id="resenas" className="scroll-mt-20 bg-[var(--brand-paper)]">
+                <section id="resenas" className="scroll-mt-20 bg-(--brand-paper)">
                     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1fr_2fr] md:px-8 md:py-16">
                         <Reveal>
                             <h2 className={sectionTitle}>{t("reviews.title")}</h2>
-                            <p className="mt-4 text-[length:var(--step-display)] font-semibold leading-none tabular-nums">{business.rating.average.toFixed(1)}</p>
+                            <p className="mt-4 text-(length:--step-display) font-semibold leading-none tabular-nums">{business.rating.average.toFixed(1)}</p>
                             <div className="mt-3">
                                 <Stars value={business.rating.average} size={20} label={t("reviews.starsLabel", { rating: business.rating.average })} />
                             </div>
-                            <p className="mt-2 text-[var(--brand-muted)]">{t("reviews.count", { count: business.rating.count })}</p>
+                            <p className="mt-2 text-(--brand-muted)">{t("reviews.count", { count: business.rating.count })}</p>
                         </Reveal>
                         <Reveal delay={80}>
-                            <ul className="divide-y divide-[var(--brand-surface)] border-y border-[var(--brand-surface)]">
+                            <ul className="divide-y divide-(--brand-surface) border-y border-(--brand-surface)">
                                 {business.reviews.map((review) => (
                                     <li key={review.id} className="py-5">
                                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                             <Stars value={review.rating} label={t("reviews.starsLabel", { rating: review.rating })} />
                                             <span className="font-semibold">{review.author || t("reviews.anonymous")}</span>
-                                            <span className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{reviewDate(review.createdAt)}</span>
+                                            <span className="text-(length:--step-small) text-(--brand-muted)">{reviewDate(review.createdAt)}</span>
                                         </div>
-                                        {review.comment && <p className="mt-2 max-w-[65ch] whitespace-pre-line break-words">{review.comment}</p>}
+                                        {review.comment && <p className="mt-2 max-w-[65ch] whitespace-pre-line wrap-break-word">{review.comment}</p>}
                                         {review.reply && (
-                                            <div className="mt-3 border-l-2 border-[var(--brand-accent)] pl-4">
-                                                <p className="text-[length:var(--step-small)] font-semibold">{t("reviews.reply", { business: business.name })}</p>
-                                                <p className="mt-1 max-w-[65ch] whitespace-pre-line break-words text-[var(--brand-muted)]">{review.reply}</p>
+                                            <div className="mt-3 border-l-2 border-(--brand-accent) pl-4">
+                                                <p className="text-(length:--step-small) font-semibold">{t("reviews.reply", { business: business.name })}</p>
+                                                <p className="mt-1 max-w-[65ch] whitespace-pre-line wrap-break-word text-(--brand-muted)">{review.reply}</p>
                                             </div>
                                         )}
                                     </li>
@@ -362,14 +362,14 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
             )}
 
             {/* Horario y cómo llegar */}
-            <section id="ubicacion" className="scroll-mt-20 bg-[var(--brand-field)] text-[var(--brand-field-ink)]">
+            <section id="ubicacion" className="scroll-mt-20 bg-(--brand-field) text-(--brand-field-ink)">
                 <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 md:px-8 md:py-16">
                     <Reveal>
                         <h2 className={sectionTitle}>{t("visit.title")}</h2>
 
                         {business.address && (
-                            <p className="mt-5 flex items-start gap-3 text-[length:var(--step-lead)]">
-                                <MapPin size={24} className="mt-1 shrink-0 text-[var(--brand-accent)]" aria-hidden="true" />
+                            <p className="mt-5 flex items-start gap-3 text-(length:--step-lead)">
+                                <MapPin size={24} className="mt-1 shrink-0 text-(--brand-accent)" aria-hidden="true" />
                                 <span>{business.address}</span>
                             </p>
                         )}
@@ -380,7 +380,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                                     href={mapsUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--brand-field-ink)] px-5 font-semibold text-[var(--brand-field)] transition-opacity hover:opacity-90"
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 bg-(--brand-field-ink) px-5 font-semibold text-(--brand-field) transition-opacity hover:opacity-90"
                                 >
                                     <MapPin size={18} aria-hidden="true" />
                                     {t("visit.map")}
@@ -389,7 +389,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                             {business.phone && (
                                 <a
                                     href={`tel:${business.phone.replace(/[^\d+]/g, "")}`}
-                                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-[var(--brand-field-ink)] px-5 font-semibold transition-colors hover:bg-[var(--brand-field-ink)] hover:text-[var(--brand-field)]"
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-(--brand-field-ink) px-5 font-semibold transition-colors hover:bg-(--brand-field-ink) hover:text-(--brand-field)"
                                 >
                                     <Phone size={18} aria-hidden="true" />
                                     {t("visit.call", { phone: business.phone })}
@@ -422,7 +422,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
             )}
 
             {business.posts.length > 0 && (
-                <section id="novedades" className="scroll-mt-20 bg-[var(--brand-paper)]">
+                <section id="novedades" className="scroll-mt-20 bg-(--brand-paper)">
                     <div className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16">
                         <Reveal>
                             <h2 className={sectionTitle}>{t("posts.title")}</h2>
@@ -432,13 +432,13 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                 </section>
             )}
 
-            <footer className="border-t border-[var(--brand-surface)]">
-                <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-[length:var(--step-small)] text-[var(--brand-muted)] sm:flex-row sm:items-center sm:justify-between md:px-8">
+            <footer className="border-t border-(--brand-surface)">
+                <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-(length:--step-small) text-(--brand-muted) sm:flex-row sm:items-center sm:justify-between md:px-8">
                     <p>
                         © {new Date().getFullYear()} {business.name}
                     </p>
-                    <Link href={`/${locale}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--brand-ink)]">
-                        <BrandMark iconClassName="h-7 w-7 bg-[var(--brand-ink)] text-[var(--brand-paper)]" iconSize={14} nameClassName="font-semibold" />
+                    <Link href={`/${locale}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-(--brand-ink)">
+                        <BrandMark iconClassName="h-7 w-7 bg-(--brand-ink) text-(--brand-paper)" iconSize={14} nameClassName="font-semibold" />
                         <span>{t("footer.platform")}</span>
                     </Link>
                 </div>
@@ -446,7 +446,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
 
             {/* En el teléfono la acción principal queda siempre a la mano */}
             {isServiceActive && (
-                <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--brand-surface)] bg-[var(--brand-paper)] p-3 md:hidden">
+                <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-(--brand-surface) bg-(--brand-paper) p-3 md:hidden">
                     <Link href={bookUrl} className={`flex-1 ${primaryButton}`}>
                         {t("hero.book")}
                     </Link>
@@ -456,7 +456,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={t("hero.whatsapp")}
-                            className="inline-flex h-12 w-12 shrink-0 items-center justify-center border border-[var(--brand-ink)]"
+                            className="inline-flex h-12 w-12 shrink-0 items-center justify-center border border-(--brand-ink)"
                         >
                             <MessageCircle size={20} aria-hidden="true" />
                         </a>

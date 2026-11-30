@@ -39,7 +39,7 @@ const STATUS_STYLE: Record<AppointmentStatus, string> = {
   NO_SHOW: "bg-red-100 text-red-700",
 };
 
-const menuItemClass = "flex min-h-11 w-full items-center gap-3 px-4 text-left data-[focus]:bg-[#f1f3f2]";
+const menuItemClass = "flex min-h-11 w-full items-center gap-3 px-4 text-left data-focus:bg-gray-50";
 
 export default function AppointmentCard({ appointment, onConfirm, onChanged }: Props) {
   const t = useTranslations("AppointmentCard");
@@ -142,7 +142,7 @@ export default function AppointmentCard({ appointment, onConfirm, onChanged }: P
 
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
-            <span className="min-w-0 break-words">{appointment.customerName}</span>
+            <span className="min-w-0 wrap-break-word">{appointment.customerName}</span>
             {appointment.isWalkIn && <span className="bg-amber-100 px-1.5 py-0.5 text-xs font-semibold">{t("walkIn")}</span>}
           </p>
           <p className="text-sm text-gray-600">{appointment.service}</p>
@@ -171,14 +171,14 @@ export default function AppointmentCard({ appointment, onConfirm, onChanged }: P
             <Menu as="div" className="relative">
               <MenuButton
                 aria-label={t("actions", { name: appointment.customerName })}
-                className="flex h-11 w-11 items-center justify-center text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 data-[open]:bg-gray-100"
+                className="flex h-11 w-11 items-center justify-center text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 data-open:bg-gray-100"
               >
                 <MoreVertical size={20} aria-hidden="true" />
               </MenuButton>
 
               <MenuItems
                 anchor="bottom end"
-                className="z-50 mt-1 w-64 border border-[#dbe0de] bg-white py-1 text-sm text-[#0f2733] outline-none"
+                className="z-50 mt-1 w-64 border border-gray-200 bg-white py-1 text-sm text-[#0f2733] outline-none"
               >
                 {hasPhone && (
                   <MenuItem>

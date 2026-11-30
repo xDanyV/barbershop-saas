@@ -30,7 +30,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       {/* Con teclado o lector de pantalla se puede saltar el menú y llegar directo al contenido */}
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[10001] focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-gray-900 focus:outline-2 focus:outline-gray-900"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-10001 focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-gray-900 focus:outline-2 focus:outline-gray-900"
       >
         {t("skipToContent")}
       </a>

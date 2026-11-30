@@ -33,20 +33,20 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
     return (
         <div className={`brand ${brandFontClasses} -mx-4 min-h-[calc(100svh-4rem)] px-5 pb-10 pt-10 sm:-mx-8 sm:px-8 lg:pt-16`}>
             <div className="mx-auto max-w-3xl">
-                <h1 className="brand-display text-[length:clamp(2rem,1.5rem+2vw,3rem)]">{t("title")}</h1>
-                <p className="mt-3 text-[var(--brand-muted)]">{t("subtitle")}</p>
+                <h1 className="brand-display text-[clamp(2rem,1.5rem+2vw,3rem)]">{t("title")}</h1>
+                <p className="mt-3 text-(--brand-muted)">{t("subtitle")}</p>
 
                 {showPhoto && (
                     <ProfilePhotoPanel
                         initialUrl={user.barberProfile?.profileImageUrl ?? null}
                         name={user.name ?? ""}
-                        className="mt-8 bg-[var(--brand-paper)] p-6 sm:p-8"
+                        className="mt-8 bg-(--brand-paper) p-6 sm:p-8"
                     />
                 )}
 
-                <InstallAppPanel className={`${showPhoto ? "mt-6" : "mt-8"} bg-[var(--brand-paper)] p-6 sm:p-8`} />
+                <InstallAppPanel className={`${showPhoto ? "mt-6" : "mt-8"} bg-(--brand-paper) p-6 sm:p-8`} />
 
-                <PushSettings role={role} className="mt-6 bg-[var(--brand-paper)] p-6 sm:p-8" />
+                <PushSettings role={role} className="mt-6 bg-(--brand-paper) p-6 sm:p-8" />
 
                 <AccountForms
                     initial={{ name: user.name ?? "", email: user.email, phone: user.phone }}

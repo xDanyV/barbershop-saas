@@ -108,7 +108,7 @@ export default function WalkInDialog({ barberId, initialDate, onClose, onCreated
             onClose={() => !saving && onClose()}
         >
             {services !== null && services.length === 0 ? (
-                <p className="text-[var(--brand-muted)]">{t("noServices")}</p>
+                <p className="text-(--brand-muted)">{t("noServices")}</p>
             ) : (
                 <form onSubmit={submit} className="space-y-5">
                     <label className="block font-semibold">
@@ -185,7 +185,7 @@ export default function WalkInDialog({ barberId, initialDate, onClose, onCreated
                     {outside ? (
                         <div role="alert" className="space-y-3 border-l-4 border-[#d4a017] bg-[#fbf4df] px-4 py-3">
                             <p className="font-semibold">{t(`outside.${outside}`)}</p>
-                            <p className="text-[var(--brand-muted)]">{t("outside.question")}</p>
+                            <p className="text-(--brand-muted)">{t("outside.question")}</p>
                             <div className="grid gap-2 sm:grid-cols-2">
                                 <button type="button" onClick={() => save(true)} disabled={saving} className={brandPrimaryButton}>
                                     {saving ? t("saving") : t("outside.confirm")}
@@ -194,7 +194,7 @@ export default function WalkInDialog({ barberId, initialDate, onClose, onCreated
                                     type="button"
                                     onClick={() => setOutside(null)}
                                     disabled={saving}
-                                    className="inline-flex min-h-12 items-center justify-center border border-[var(--brand-ink)] px-4 font-semibold"
+                                    className="inline-flex min-h-12 items-center justify-center border border-(--brand-ink) px-4 font-semibold"
                                 >
                                     {t("outside.change")}
                                 </button>

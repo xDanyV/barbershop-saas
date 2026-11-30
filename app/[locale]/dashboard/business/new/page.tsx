@@ -78,7 +78,7 @@ export default function CreateBusinessPage() {
                 <PageHeader title={t("existingTitle")} />
                 <section className={card}>
                     <p className="text-gray-600">{t("existingText")}</p>
-                    <p className="mt-2 break-words text-xl font-semibold text-gray-900">{business.name}</p>
+                    <p className="mt-2 wrap-break-word text-xl font-semibold text-gray-900">{business.name}</p>
                     <div className="mt-6 grid gap-2 sm:grid-cols-2">
                         <a href={`/${locale}/dashboard/admin/my-business`} className={primaryButton}>
                             {t("goToBusiness")}

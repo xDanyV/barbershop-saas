@@ -237,11 +237,11 @@ export default function BusinessesPage() {
 
                             return (
                                 <li key={business.id} className="flex flex-col border border-gray-200 bg-white">
-                                    <div className="relative aspect-[16/9] bg-[#0f2733]">
+                                    <div className="relative aspect-video bg-[#0f2733]">
                                         {business.coverUrl ? (
                                             <img src={business.coverUrl} alt="" className="h-full w-full object-cover" />
                                         ) : (
-                                            <span className="flex h-full items-center justify-center text-4xl text-[#f1f3f2]" aria-hidden="true">
+                                            <span className="flex h-full items-center justify-center text-4xl text-gray-50" aria-hidden="true">
                                                 {getInitials(business.name)}
                                             </span>
                                         )}
@@ -260,7 +260,7 @@ export default function BusinessesPage() {
                                         <div className="flex items-center gap-3">
                                             {business.logoUrl && <img src={business.logoUrl} alt="" className="h-10 w-10 shrink-0 border border-gray-100 object-cover" />}
                                             <div className="min-w-0">
-                                                <h2 className="break-words text-lg font-semibold text-gray-900">{business.name}</h2>
+                                                <h2 className="wrap-break-word text-lg font-semibold text-gray-900">{business.name}</h2>
                                                 {business.rating && (
                                                     <p className="flex items-center gap-1 text-sm text-gray-700">
                                                         <Star size={14} className="fill-[#e8603a] text-[#e8603a]" aria-hidden="true" />
@@ -274,7 +274,7 @@ export default function BusinessesPage() {
                                         {(business.address || here) && (
                                             <p className="mt-2 flex items-start gap-2 text-sm text-gray-600">
                                                 <MapPin size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-                                                <span className="min-w-0 break-words">
+                                                <span className="min-w-0 wrap-break-word">
                                                     {here && (
                                                         <strong className="font-semibold text-gray-900">
                                                             {distanceTo(business) !== null ? formatDistance(distanceTo(business)!, locale) : t("near.noPin")}

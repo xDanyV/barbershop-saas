@@ -289,7 +289,7 @@ export default function CustomerHome({ isStaff = false }: { isStaff?: boolean })
               </section>
             ) : (
               <section aria-labelledby="next-title" className="overflow-hidden border border-[#0f2733]">
-                <div className="bg-[#0f2733] p-5 text-[#f1f3f2] sm:p-6">
+                <div className="bg-[#0f2733] p-5 text-gray-50 sm:p-6">
                   <div className="flex items-start justify-between gap-3">
                     <h2 id="next-title" className="text-sm text-[#a9b7bc] first-letter:uppercase">
                       {day(next.date)}
@@ -299,8 +299,8 @@ export default function CustomerHome({ isStaff = false }: { isStaff?: boolean })
                     )}
                   </div>
                   <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums sm:text-6xl">{time(next.date)}</p>
-                  <p className="mt-4 text-lg font-semibold break-words">{next.service.name}</p>
-                  <p className="mt-1 text-[#c9d2d4] break-words">
+                  <p className="mt-4 text-lg font-semibold wrap-break-word">{next.service.name}</p>
+                  <p className="mt-1 text-[#c9d2d4] wrap-break-word">
                     {t("withBarber", { barber: next.barber.user.name ?? "" })}{" "}
                     <Link href={`/${locale}/business/${next.business.slug}`} className="underline underline-offset-4 hover:text-white">
                       {next.business.name}
@@ -356,10 +356,10 @@ export default function CustomerHome({ isStaff = false }: { isStaff?: boolean })
                         <p className="font-semibold text-gray-900 first-letter:uppercase">
                           {day(a.date)}, {time(a.date)}
                         </p>
-                        <p className="mt-0.5 break-words text-gray-700">
+                        <p className="mt-0.5 wrap-break-word text-gray-700">
                           {a.status === "CANCELLED" ? t("cancelledByBusiness") : `${a.service.name}, ${t("withBarberOnly", { barber: a.barber.user.name ?? "" })}`}
                         </p>
-                        <p className="break-words text-sm text-gray-500">{a.business.name}</p>
+                        <p className="wrap-break-word text-sm text-gray-500">{a.business.name}</p>
                       </div>
                       {statusChip(a) && <span className={`shrink-0 px-2 py-0.5 text-xs font-semibold ${statusChip(a)!.className}`}>{statusChip(a)!.label}</span>}
                     </div>
@@ -415,8 +415,8 @@ export default function CustomerHome({ isStaff = false }: { isStaff?: boolean })
                     <li key={a.id} className="flex items-start gap-3 py-3 sm:gap-4">
                       <span className="w-14 shrink-0 text-sm font-semibold tabular-nums text-gray-500">{shortDate(a.date)}</span>
                       <div className="min-w-0 flex-1">
-                        <p className="break-words font-medium text-gray-900">{a.service.name}</p>
-                        <p className="break-words text-sm text-gray-500">
+                        <p className="wrap-break-word font-medium text-gray-900">{a.service.name}</p>
+                        <p className="wrap-break-word text-sm text-gray-500">
                           {a.business.name}
                           {a.barber.user.name ? `, ${a.barber.user.name}` : ""}
                         </p>

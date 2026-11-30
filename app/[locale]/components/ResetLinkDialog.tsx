@@ -42,9 +42,9 @@ export default function ResetLinkDialog({ name, phone, token, expiresAt, onClose
     return (
         <BrandDialog title={t("title", { name })} subtitle={t("text", { expires })} closeLabel={t("close")} onClose={onClose}>
             <div className="flex flex-col gap-3">
-                <label className="text-[length:var(--step-small)] font-semibold">
+                <label className="text-(length:--step-small) font-semibold">
                     {t("linkLabel")}
-                    <input readOnly value={link} onFocus={(event) => event.target.select()} className={`${brandInput} text-[length:var(--step-small)]`} />
+                    <input readOnly value={link} onFocus={(event) => event.target.select()} className={`${brandInput} text-(length:--step-small)`} />
                 </label>
 
                 {hasPhone && (
@@ -64,7 +64,7 @@ export default function ResetLinkDialog({ name, phone, token, expiresAt, onClose
                     onClick={copy}
                     className={
                         hasPhone
-                            ? "inline-flex min-h-12 items-center justify-center gap-2 border border-[var(--brand-ink)] px-6 font-semibold"
+                            ? "inline-flex min-h-12 items-center justify-center gap-2 border border-(--brand-ink) px-6 font-semibold"
                             : `${brandPrimaryButton} gap-2`
                     }
                 >
@@ -72,7 +72,7 @@ export default function ResetLinkDialog({ name, phone, token, expiresAt, onClose
                     {t("copy")}
                 </button>
 
-                <p className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("warning")}</p>
+                <p className="text-(length:--step-small) text-(--brand-muted)">{t("warning")}</p>
             </div>
         </BrandDialog>
     );

@@ -113,22 +113,22 @@ export default function NotificationsPage() {
 
                             return (
                                 <li key={item.id}>
-                                    <Link href={item.url} className="flex gap-3 p-4 transition-colors hover:bg-[#f1f3f2]">
+                                    <Link href={item.url} className="flex gap-3 p-4 transition-colors hover:bg-gray-50">
                                         <span
-                                            className={`flex h-10 w-10 shrink-0 items-center justify-center ${item.read ? "bg-[#f1f3f2] text-gray-500" : "bg-[#0f2733] text-white"}`}
+                                            className={`flex h-10 w-10 shrink-0 items-center justify-center ${item.read ? "bg-gray-50 text-gray-500" : "bg-[#0f2733] text-white"}`}
                                             aria-hidden="true"
                                         >
                                             <Icon size={18} />
                                         </span>
                                         <span className="min-w-0 flex-1">
                                             <span className="flex items-start justify-between gap-3">
-                                                <span className={`break-words ${item.read ? "font-medium text-gray-800" : "font-semibold text-gray-900"}`}>
+                                                <span className={`wrap-break-word ${item.read ? "font-medium text-gray-800" : "font-semibold text-gray-900"}`}>
                                                     {item.title}
                                                     {!item.read && <span className="sr-only"> ({t("new")})</span>}
                                                 </span>
                                                 <span className="shrink-0 text-xs text-gray-500">{when(item.createdAt)}</span>
                                             </span>
-                                            <span className="mt-0.5 block break-words text-sm text-gray-600">{item.body}</span>
+                                            <span className="mt-0.5 block wrap-break-word text-sm text-gray-600">{item.body}</span>
                                         </span>
                                         {!item.read && <span className="mt-2 h-2 w-2 shrink-0 bg-[#e8603a]" aria-hidden="true" />}
                                     </Link>

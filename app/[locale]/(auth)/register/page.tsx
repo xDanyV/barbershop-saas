@@ -140,15 +140,15 @@ export default function RegisterPage({ searchParams }: { searchParams: Promise<S
                                             role="radio"
                                             aria-checked={selected}
                                             onClick={() => setPath(id)}
-                                            className={`flex w-full items-start gap-4 rounded-xl border p-4 text-left transition-colors ${selected ? "border-[#e8957c] bg-white/10" : "border-white/10 hover:border-white/30"}`}
+                                            className={`flex w-full items-start gap-4 rounded-xl border p-4 text-left transition-colors ${selected ? "border-red-300 bg-white/10" : "border-white/10 hover:border-white/30"}`}
                                         >
                                             <Icon size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-[#e4dccb]" />
                                             <span className="min-w-0 flex-1">
                                                 <span className="block font-semibold">{t(`paths.${id}.title`)}</span>
                                                 <span className="mt-1 block text-sm text-gray-400">{t(`paths.${id}.text`)}</span>
                                             </span>
-                                            <span aria-hidden="true" className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-[#e8957c]" : "border-gray-600"}`}>
-                                                {selected && <span className="h-2.5 w-2.5 rounded-full bg-[#e8957c]" />}
+                                            <span aria-hidden="true" className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-red-300" : "border-gray-600"}`}>
+                                                {selected && <span className="h-2.5 w-2.5 rounded-full bg-red-300" />}
                                             </span>
                                         </button>
                                     );

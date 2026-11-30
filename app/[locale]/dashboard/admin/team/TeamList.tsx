@@ -22,7 +22,7 @@ type Member = {
     upcomingCount: number;
 };
 
-const menuItemClass = "flex min-h-11 w-full items-center gap-3 px-4 text-left data-[focus]:bg-[#f1f3f2]";
+const menuItemClass = "flex min-h-11 w-full items-center gap-3 px-4 text-left data-focus:bg-gray-50";
 
 // Equipo de la barbería: quién está activo, qué le falta para recibir citas y acciones de cada barbero
 export default function TeamList() {
@@ -147,7 +147,7 @@ export default function TeamList() {
 
                                 <div className="min-w-0 flex-1">
                                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
-                                        <span className="break-words">{name}</span>
+                                        <span className="wrap-break-word">{name}</span>
                                         {member.isSelf && <span className="bg-gray-100 px-1.5 py-0.5 text-xs">{t("you")}</span>}
                                         {!member.active && <span className="bg-red-100 px-1.5 py-0.5 text-xs text-red-700">{t("inactive")}</span>}
                                     </p>
@@ -170,11 +170,11 @@ export default function TeamList() {
                                 <Menu as="div" className="relative shrink-0">
                                     <MenuButton
                                         aria-label={t("actions", { name })}
-                                        className="flex h-11 w-11 items-center justify-center text-gray-600 transition-colors hover:bg-gray-100 data-[open]:bg-gray-100"
+                                        className="flex h-11 w-11 items-center justify-center text-gray-600 transition-colors hover:bg-gray-100 data-open:bg-gray-100"
                                     >
                                         <MoreVertical size={20} aria-hidden="true" />
                                     </MenuButton>
-                                    <MenuItems anchor="bottom end" className="z-50 mt-1 w-60 border border-[#dbe0de] bg-white py-1 text-sm text-[#0f2733] outline-none">
+                                    <MenuItems anchor="bottom end" className="z-50 mt-1 w-60 border border-gray-200 bg-white py-1 text-sm text-[#0f2733] outline-none">
                                         {!member.isSelf && member.active && (
                                             <MenuItem>
                                                 <button type="button" onClick={() => createResetLink(member)} disabled={working} className={menuItemClass}>
@@ -204,7 +204,7 @@ export default function TeamList() {
                             </div>
 
                             {member.active && (
-                                <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:pl-[4.5rem]">
+                                <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:pl-18">
                                     <button
                                         type="button"
                                         onClick={() => manage(member, "/dashboard/barber")}

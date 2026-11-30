@@ -267,18 +267,18 @@ export default function BusinessBookingClient({ business, initial }: Props) {
 
     const optionClass = (selected: boolean) =>
         `border text-left transition-colors ${selected
-            ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]"
-            : "border-[var(--brand-surface)] bg-[var(--brand-paper)] hover:border-[var(--brand-ink)]"
+            ? "border-(--brand-primary) bg-(--brand-primary) text-(--brand-on-primary)"
+            : "border-(--brand-surface) bg-(--brand-paper) hover:border-(--brand-ink)"
         }`;
 
     return (
         <main className={`brand ${brandFontClasses} min-h-screen pb-40`} style={businessThemeStyle(business.themePrimary, business.themeAccent)}>
-            <header className="sticky top-0 z-40 border-b border-[var(--brand-surface)] bg-[var(--brand-paper)]">
+            <header className="sticky top-0 z-40 border-b border-(--brand-surface) bg-(--brand-paper)">
                 <div className="mx-auto flex h-16 max-w-4xl items-center gap-3 px-4 md:px-8">
                     <Link
                         href={`/${locale}/business/${business.slug}`}
                         aria-label={t("backToProfile")}
-                        className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center transition-colors hover:bg-[var(--brand-bg)]"
+                        className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center transition-colors hover:bg-(--brand-bg)"
                     >
                         <ArrowLeft size={20} aria-hidden="true" />
                     </Link>
@@ -292,7 +292,7 @@ export default function BusinessBookingClient({ business, initial }: Props) {
             </header>
 
             <div className="mx-auto max-w-4xl px-4 md:px-8">
-                <h1 className="brand-display pb-2 pt-8 text-[length:var(--step-head)] md:pt-12">{t("title")}</h1>
+                <h1 className="brand-display pb-2 pt-8 text-(length:--step-head) md:pt-12">{t("title")}</h1>
 
                 {barbers.length > 1 && (
                     <Step number={1} title={t("steps.barber")} done={Boolean(barber)}>
@@ -309,22 +309,22 @@ export default function BusinessBookingClient({ business, initial }: Props) {
                                             aria-pressed={selected}
                                             className={`flex min-h-16 w-full items-center gap-3 p-2 ${optionClass(selected)} ${offersWanted ? "" : "opacity-60"}`}
                                         >
-                                            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-[var(--brand-sand)] font-semibold text-[var(--brand-ink)]">
+                                            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-(--brand-sand) font-semibold text-(--brand-ink)">
                                                 {item.imageUrl ? <img src={item.imageUrl} alt="" className="h-full w-full object-cover" /> : getInitials(item.name)}
                                             </span>
-                                            <span className="min-w-0 break-words font-semibold leading-tight">{item.name}</span>
+                                            <span className="min-w-0 wrap-break-word font-semibold leading-tight">{item.name}</span>
                                         </button>
                                     </li>
                                 );
                             })}
                         </ul>
-                        {wantedService && !barber && <p className="mt-3 text-[length:var(--step-small)] text-[var(--brand-muted)]">{t("wantedService", { name: wantedService })}</p>}
+                        {wantedService && !barber && <p className="mt-3 text-(length:--step-small) text-(--brand-muted)">{t("wantedService", { name: wantedService })}</p>}
                     </Step>
                 )}
 
                 <Step ref={serviceRef} number={barbers.length > 1 ? 2 : 1} title={t("steps.service")} done={Boolean(service)}>
                     {!barber ? (
-                        <p className="text-[var(--brand-muted)]">{t("pickBarberFirst")}</p>
+                        <p className="text-(--brand-muted)">{t("pickBarberFirst")}</p>
                     ) : (
                         <ul className="grid gap-2 sm:grid-cols-2">
                             {barber.services.map((item) => {
@@ -340,7 +340,7 @@ export default function BusinessBookingClient({ business, initial }: Props) {
                                         >
                                             <span className="min-w-0">
                                                 <span className="block font-semibold">{item.name}</span>
-                                                <span className={`block text-[length:var(--step-small)] ${selected ? "text-[var(--brand-field-muted)]" : "text-[var(--brand-muted)]"}`}>
+                                                <span className={`block text-(length:--step-small) ${selected ? "text-(--brand-field-muted)" : "text-(--brand-muted)"}`}>
                                                     {t("minutes", { min: item.duration })}
                                                 </span>
                                             </span>
@@ -355,9 +355,9 @@ export default function BusinessBookingClient({ business, initial }: Props) {
 
                 <Step ref={dateRef} number={barbers.length > 1 ? 3 : 2} title={t("steps.date")} done={Boolean(service && date)}>
                     {!service ? (
-                        <p className="text-[var(--brand-muted)]">{t("pickServiceFirst")}</p>
+                        <p className="text-(--brand-muted)">{t("pickServiceFirst")}</p>
                     ) : !exceptionsReady ? (
-                        <p className="text-[var(--brand-muted)]">{t("loading")}</p>
+                        <p className="text-(--brand-muted)">{t("loading")}</p>
                     ) : (
                         <>
                             <div className="mb-3 flex items-center justify-between gap-3">
@@ -370,7 +370,7 @@ export default function BusinessBookingClient({ business, initial }: Props) {
                                         onClick={() => setDayPage((page) => Math.max(0, page - 1))}
                                         disabled={dayPage === 0}
                                         aria-label={t("daysPrevious")}
-                                        className="flex h-11 w-11 items-center justify-center border border-[var(--brand-surface)] bg-[var(--brand-paper)] transition-colors hover:border-[var(--brand-ink)] disabled:border-transparent disabled:bg-transparent disabled:opacity-30"
+                                        className="flex h-11 w-11 items-center justify-center border border-(--brand-surface) bg-(--brand-paper) transition-colors hover:border-(--brand-ink) disabled:border-transparent disabled:bg-transparent disabled:opacity-30"
                                     >
                                         <ChevronLeft size={20} aria-hidden="true" />
                                     </button>
@@ -379,7 +379,7 @@ export default function BusinessBookingClient({ business, initial }: Props) {
                                         onClick={() => setDayPage((page) => Math.min(PAGES - 1, page + 1))}
                                         disabled={dayPage === PAGES - 1}
                                         aria-label={t("daysNext")}
-                                        className="flex h-11 w-11 items-center justify-center border border-[var(--brand-surface)] bg-[var(--brand-paper)] transition-colors hover:border-[var(--brand-ink)] disabled:border-transparent disabled:bg-transparent disabled:opacity-30"
+                                        className="flex h-11 w-11 items-center justify-center border border-(--brand-surface) bg-(--brand-paper) transition-colors hover:border-(--brand-ink) disabled:border-transparent disabled:bg-transparent disabled:opacity-30"
                                     >
                                         <ChevronRight size={20} aria-hidden="true" />
                                     </button>
@@ -398,9 +398,9 @@ export default function BusinessBookingClient({ business, initial }: Props) {
                                                 onClick={() => chooseDate(key)}
                                                 aria-pressed={selected}
                                                 aria-label={dayLabel(key, { weekday: "long", day: "numeric", month: "long" })}
-                                                className={`flex h-[4.5rem] w-16 flex-col items-center justify-center md:w-full ${open ? optionClass(selected) : "border border-transparent text-[var(--brand-muted)] opacity-50"}`}
+                                                className={`flex h-18 w-16 flex-col items-center justify-center md:w-full ${open ? optionClass(selected) : "border border-transparent text-(--brand-muted) opacity-50"}`}
                                             >
-                                                <span className="text-[length:var(--step-small)] first-letter:uppercase">{dayLabel(key, { weekday: "short" }).replace(".", "")}</span>
+                                                <span className="text-(length:--step-small) first-letter:uppercase">{dayLabel(key, { weekday: "short" }).replace(".", "")}</span>
                                                 <span className="tabular text-xl font-semibold">{dayLabel(key, { day: "numeric" })}</span>
                                             </button>
                                         </li>
@@ -408,9 +408,9 @@ export default function BusinessBookingClient({ business, initial }: Props) {
                                 })}
                             </ul>
                             {!days.some(isOpenDay) ? (
-                                <p className="mt-3 text-[var(--brand-muted)]">{t("noDays")}</p>
+                                <p className="mt-3 text-(--brand-muted)">{t("noDays")}</p>
                             ) : (
-                                !pageDays.some(isOpenDay) && <p className="mt-3 text-[var(--brand-muted)]">{t("noDaysHere")}</p>
+                                !pageDays.some(isOpenDay) && <p className="mt-3 text-(--brand-muted)">{t("noDaysHere")}</p>
                             )}
                         </>
                     )}
@@ -418,18 +418,18 @@ export default function BusinessBookingClient({ business, initial }: Props) {
 
                 <Step ref={timeRef} number={barbers.length > 1 ? 4 : 3} title={t("steps.time")} done={Boolean(timeLabel)}>
                     {!service || !date ? (
-                        <p className="text-[var(--brand-muted)]">{t("pickDateFirst")}</p>
+                        <p className="text-(--brand-muted)">{t("pickDateFirst")}</p>
                     ) : slotsFailed ? (
-                        <p className="text-[var(--brand-muted)]">
+                        <p className="text-(--brand-muted)">
                             {t("errors.slots")}{" "}
                             <button type="button" onClick={() => setReloadSlots((value) => value + 1)} className="min-h-11 font-semibold underline underline-offset-4">
                                 {t("retry")}
                             </button>
                         </p>
                     ) : fittingSlots === null ? (
-                        <p className="text-[var(--brand-muted)]">{t("loading")}</p>
+                        <p className="text-(--brand-muted)">{t("loading")}</p>
                     ) : fittingSlots.length === 0 ? (
-                        <p className="text-[var(--brand-muted)]">{t("noTimes", { duration: service.duration })}</p>
+                        <p className="text-(--brand-muted)">{t("noTimes", { duration: service.duration })}</p>
                     ) : (
                         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
                             {fittingSlots.map((slot) => {
@@ -454,22 +454,22 @@ export default function BusinessBookingClient({ business, initial }: Props) {
             </div>
 
             {/* Resumen siempre visible: qué se va a reservar y el botón para confirmar */}
-            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--brand-surface)] bg-[var(--brand-paper)]">
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--brand-surface) bg-(--brand-paper)">
                 <div className="mx-auto flex max-w-4xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-8">
-                    <p className="min-w-0 text-[length:var(--step-small)] leading-snug">
+                    <p className="min-w-0 text-(length:--step-small) leading-snug">
                         {service ? (
                             <>
                                 <span className="font-semibold">{service.name}</span>
                                 <span className="tabular"> · {formatPriceFromCents(service.priceCents)}</span>
-                                {barbers.length > 1 && barber && <span className="text-[var(--brand-muted)]"> · {barber.name}</span>}
+                                {barbers.length > 1 && barber && <span className="text-(--brand-muted)"> · {barber.name}</span>}
                                 <br />
-                                <span className="inline-block text-[var(--brand-muted)] first-letter:uppercase">
+                                <span className="inline-block text-(--brand-muted) first-letter:uppercase">
                                     {date ? dayLabel(date, { weekday: "long", day: "numeric", month: "long" }) : t("summary.noDate")}
                                     {timeLabel && `, ${timeLabel}`}
                                 </span>
                             </>
                         ) : (
-                            <span className="text-[var(--brand-muted)]">{t("summary.empty")}</span>
+                            <span className="text-(--brand-muted)">{t("summary.empty")}</span>
                         )}
                     </p>
                     <button type="button" disabled={!ready} onClick={() => setConfirming(true)} className={`${brandPrimaryButton} sm:w-auto`}>
@@ -480,7 +480,7 @@ export default function BusinessBookingClient({ business, initial }: Props) {
 
             {confirming && barber && service && date && timeLabel && (
                 <BrandDialog title={t("confirm.title")} subtitle={t("confirm.subtitle")} closeLabel={t("confirm.cancel")} onClose={() => !booking && setConfirming(false)}>
-                    <dl className="divide-y divide-[var(--brand-surface)] border-y border-[var(--brand-surface)]">
+                    <dl className="divide-y divide-(--brand-surface) border-y border-(--brand-surface)">
                         {[
                             [t("confirm.service"), `${service.name} (${t("minutes", { min: service.duration })})`],
                             [t("confirm.barber"), barber.name],
@@ -489,12 +489,12 @@ export default function BusinessBookingClient({ business, initial }: Props) {
                             [t("confirm.price"), formatPriceFromCents(service.priceCents)],
                         ].map(([label, value]) => (
                             <div key={label} className="flex items-baseline justify-between gap-4 py-3">
-                                <dt className="text-[var(--brand-muted)]">{label}</dt>
+                                <dt className="text-(--brand-muted)">{label}</dt>
                                 <dd className="text-right font-semibold first-letter:uppercase">{value}</dd>
                             </div>
                         ))}
                     </dl>
-                    <p className="mt-4 text-[length:var(--step-small)] text-[var(--brand-muted)]">{business.autoConfirm ? t("confirm.noteInstant") : t("confirm.note")}</p>
+                    <p className="mt-4 text-(length:--step-small) text-(--brand-muted)">{business.autoConfirm ? t("confirm.noteInstant") : t("confirm.note")}</p>
                     <button type="button" onClick={book} disabled={booking} className={`mt-5 ${brandPrimaryButton}`}>
                         {booking ? t("confirm.sending") : business.autoConfirm ? t("confirm.actionInstant") : t("confirm.action")}
                     </button>
@@ -514,10 +514,10 @@ type StepProps = {
 
 function Step({ number, title, done, children, ref }: StepProps) {
     return (
-        <section ref={ref} className="scroll-mt-20 border-t border-[var(--brand-surface)] py-6 first-of-type:border-t-0 md:py-8">
-            <h2 className="mb-4 flex items-center gap-3 text-[length:var(--step-lead)] font-semibold">
+        <section ref={ref} className="scroll-mt-20 border-t border-(--brand-surface) py-6 first-of-type:border-t-0 md:py-8">
+            <h2 className="mb-4 flex items-center gap-3 text-(length:--step-lead) font-semibold">
                 <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center text-base ${done ? "bg-[var(--brand-primary)] text-[var(--brand-on-primary)]" : "border border-[var(--brand-ink)]"}`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center text-base ${done ? "bg-(--brand-primary) text-(--brand-on-primary)" : "border border-(--brand-ink)"}`}
                     aria-hidden="true"
                 >
                     {done ? <Check size={16} /> : number}

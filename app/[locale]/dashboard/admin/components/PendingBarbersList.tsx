@@ -102,11 +102,11 @@ export default function PendingBarbersList() {
                         return (
                             <li key={barber.id} className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:gap-6 md:p-5">
                                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f1f3f2] font-semibold" aria-hidden="true">
+                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-gray-50 font-semibold" aria-hidden="true">
                                         {name.charAt(0).toUpperCase()}
                                     </span>
                                     <div className="min-w-0">
-                                        <p className="break-words font-semibold text-gray-900">{name}</p>
+                                        <p className="wrap-break-word font-semibold text-gray-900">{name}</p>
                                         <p className="break-all text-sm text-gray-500">
                                             {barber.user.phone} · {barber.user.email}
                                         </p>

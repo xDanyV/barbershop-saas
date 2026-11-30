@@ -121,19 +121,19 @@ export default function BusinessThemePicker({ businessName, primary, accent, onC
                 <p className="text-sm font-semibold text-gray-900">{t("preview")}</p>
                 <div className={`brand ${brandFontClasses} mt-2 grid overflow-hidden border border-gray-200 sm:grid-cols-[1fr_9rem]`} style={preview}>
                     <div className="p-4">
-                        <p className="brand-display text-2xl [overflow-wrap:anywhere]">{businessName || t("sampleName")}</p>
+                        <p className="brand-display text-2xl wrap-anywhere">{businessName || t("sampleName")}</p>
                         <p className="mt-1 flex items-center gap-2 text-sm font-semibold">
-                            <span className="h-2.5 w-2.5 bg-[var(--brand-accent)]" aria-hidden="true" />
+                            <span className="h-2.5 w-2.5 bg-(--brand-accent)" aria-hidden="true" />
                             {t("sampleHours")}
                         </p>
-                        <div className="mt-2 border-l-4 border-[var(--brand-accent)] bg-[var(--brand-paper)] px-3 py-2 text-sm">{t("samplePost")}</div>
-                        <span className="mt-3 inline-flex min-h-10 items-center bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)]">
+                        <div className="mt-2 border-l-4 border-(--brand-accent) bg-(--brand-paper) px-3 py-2 text-sm">{t("samplePost")}</div>
+                        <span className="mt-3 inline-flex min-h-10 items-center bg-(--brand-primary) px-4 text-sm font-semibold text-(--brand-on-primary)">
                             {t("sampleBook")}
                         </span>
                     </div>
-                    <div className="flex items-center gap-2 bg-[var(--brand-field)] p-4 text-sm text-[var(--brand-field-ink)] sm:flex-col sm:items-start sm:justify-center">
+                    <div className="flex items-center gap-2 bg-(--brand-field) p-4 text-sm text-(--brand-field-ink) sm:flex-col sm:items-start sm:justify-center">
                         <span className="font-semibold">{t("sampleVisit")}</span>
-                        <span className="text-[var(--brand-field-muted)]">Tijuana, B.C.</span>
+                        <span className="text-(--brand-field-muted)">Tijuana, B.C.</span>
                     </div>
                 </div>
             </div>

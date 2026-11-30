@@ -115,22 +115,22 @@ export default function BusinessBillingManager() {
 
     return (
         <section className={`brand ${brandFontClasses} p-5 sm:p-8`}>
-            <h2 className="brand-display text-[length:var(--step-head)]">{t("admin.title")}</h2>
-            <p className="mt-2 max-w-[60ch] text-[var(--brand-muted)]">{t("admin.subtitle")}</p>
+            <h2 className="brand-display text-(length:--step-head)">{t("admin.title")}</h2>
+            <p className="mt-2 max-w-[60ch] text-(--brand-muted)">{t("admin.subtitle")}</p>
 
             <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {stats.map((stat) => (
                     <div key={stat.label} className="p-4" style={{ background: "var(--brand-paper)" }}>
-                        <dt className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{stat.label}</dt>
-                        <dd className="tabular mt-1 text-[length:var(--step-lead)] font-semibold">{stat.value}</dd>
+                        <dt className="text-(length:--step-small) text-(--brand-muted)">{stat.label}</dt>
+                        <dd className="tabular mt-1 text-(length:--step-lead) font-semibold">{stat.value}</dd>
                     </div>
                 ))}
             </dl>
 
             {businesses === null ? (
-                <p className="mt-8 text-[var(--brand-muted)]">{t("card.loading")}</p>
+                <p className="mt-8 text-(--brand-muted)">{t("card.loading")}</p>
             ) : sorted.length === 0 ? (
-                <p className="mt-8 text-[var(--brand-muted)]">{t("admin.empty")}</p>
+                <p className="mt-8 text-(--brand-muted)">{t("admin.empty")}</p>
             ) : (
                 <ul className="mt-6 space-y-3">
                     {sorted.map((business) => (
@@ -138,20 +138,20 @@ export default function BusinessBillingManager() {
                             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                                 <div className="min-w-0">
                                     <h3 className="truncate font-semibold">{business.name}</h3>
-                                    <p className="truncate text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                                    <p className="truncate text-(length:--step-small) text-(--brand-muted)">
                                         {business.owner.name || business.owner.email} · {t(`plans.${business.billingPlan}`)}
                                     </p>
-                                    <p className="mt-2 text-[length:var(--step-small)]">
+                                    <p className="mt-2 text-(length:--step-small)">
                                         <span className="font-semibold">{t(`status.${business.billingStatus}`)}</span>
                                         {business.subscriptionEndKey && (
-                                            <span className="text-[var(--brand-muted)]">
+                                            <span className="text-(--brand-muted)">
                                                 {" · "}
                                                 {t("admin.until", { date: formatKey(business.subscriptionEndKey) })}
                                             </span>
                                         )}
                                     </p>
                                     {business.alert && (
-                                        <p className="mt-1 text-[length:var(--step-small)] font-semibold text-[#b8431f]">
+                                        <p className="mt-1 text-(length:--step-small) font-semibold text-[#b8431f]">
                                             {t(`admin.alerts.${business.alert.kind}`, { days: business.alert.days })}
                                         </p>
                                     )}
@@ -161,21 +161,21 @@ export default function BusinessBillingManager() {
                                     <button
                                         type="button"
                                         onClick={() => setDialog({ type: "payment", business })}
-                                        className="min-h-11 bg-[var(--brand-ink)] px-4 text-[length:var(--step-small)] font-semibold text-[var(--brand-paper)] transition-opacity hover:opacity-90"
+                                        className="min-h-11 bg-(--brand-ink) px-4 text-(length:--step-small) font-semibold text-(--brand-paper) transition-opacity hover:opacity-90"
                                     >
                                         {t("admin.recordPayment")}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setDialog({ type: "history", business })}
-                                        className="min-h-11 border border-[var(--brand-surface)] px-4 text-[length:var(--step-small)] font-semibold transition-colors hover:border-[var(--brand-ink)]"
+                                        className="min-h-11 border border-(--brand-surface) px-4 text-(length:--step-small) font-semibold transition-colors hover:border-(--brand-ink)"
                                     >
                                         {t("admin.history")}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setDialog({ type: "adjust", business })}
-                                        className="min-h-11 border border-[var(--brand-surface)] px-4 text-[length:var(--step-small)] font-semibold transition-colors hover:border-[var(--brand-ink)]"
+                                        className="min-h-11 border border-(--brand-surface) px-4 text-(length:--step-small) font-semibold transition-colors hover:border-(--brand-ink)"
                                     >
                                         {t("admin.adjust")}
                                     </button>
@@ -347,31 +347,31 @@ function HistoryDialog({ business, onClose, onChanged }: { business: BusinessIte
     return (
         <BrandDialog title={t("admin.history")} subtitle={business.name} closeLabel={t("admin.close")} onClose={onClose}>
             {payments === null ? (
-                <p className="text-[var(--brand-muted)]">{t("card.loading")}</p>
+                <p className="text-(--brand-muted)">{t("card.loading")}</p>
             ) : payments.length === 0 ? (
-                <p className="text-[var(--brand-muted)]">{t("card.noPayments")}</p>
+                <p className="text-(--brand-muted)">{t("card.noPayments")}</p>
             ) : (
-                <ul className="max-h-96 divide-y divide-[var(--brand-surface)] overflow-y-auto">
+                <ul className="max-h-96 divide-y divide-(--brand-surface) overflow-y-auto">
                     {payments.map((payment) => (
                         <li key={payment.id} className={`py-3 ${payment.voidedAt ? "opacity-60" : ""}`}>
                             <p className="flex flex-wrap items-baseline justify-between gap-x-4">
                                 <span className={`tabular font-semibold ${payment.voidedAt ? "line-through" : ""}`}>
                                     {formatPriceFromCents(payment.amountCents)}
                                 </span>
-                                <span className="text-[length:var(--step-small)] text-[var(--brand-muted)]">{formatDate(payment.paidAt)}</span>
+                                <span className="text-(length:--step-small) text-(--brand-muted)">{formatDate(payment.paidAt)}</span>
                             </p>
-                            <p className="text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                            <p className="text-(length:--step-small) text-(--brand-muted)">
                                 {t(`methods.${payment.method}`)} · {t("admin.monthsCount", { months: payment.months })} ·{" "}
                                 {t("admin.until", { date: formatDate(payment.periodEnd) })}
                                 {payment.voidedAt && ` · ${t("admin.voidedLabel")}`}
                             </p>
-                            {payment.note && <p className="mt-1 text-[length:var(--step-small)]">{payment.note}</p>}
+                            {payment.note && <p className="mt-1 text-(length:--step-small)">{payment.note}</p>}
                             {payment.id === latestId && (
                                 <button
                                     type="button"
                                     onClick={voidLatest}
                                     disabled={voiding}
-                                    className="mt-2 min-h-11 text-[length:var(--step-small)] font-semibold underline underline-offset-4 disabled:opacity-50"
+                                    className="mt-2 min-h-11 text-(length:--step-small) font-semibold underline underline-offset-4 disabled:opacity-50"
                                 >
                                     {t("admin.void")}
                                 </button>

@@ -26,7 +26,7 @@ export default async function BillingBanner({ businessId }: { businessId: string
                 className={`brand ${brandFontClasses} px-4 py-3 sm:px-8`}
                 style={{ background: "var(--brand-accent)", color: "var(--brand-ink)" }}
             >
-                <p className="mx-auto max-w-7xl text-[length:var(--step-small)] font-semibold">{t("alerts.deactivated")}</p>
+                <p className="mx-auto max-w-7xl text-(length:--step-small) font-semibold">{t("alerts.deactivated")}</p>
             </aside>
         );
     }
@@ -54,12 +54,12 @@ export default async function BillingBanner({ businessId }: { businessId: string
             }}
         >
             <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                <p className="text-[length:var(--step-small)] font-semibold">
+                <p className="text-(length:--step-small) font-semibold">
                     {t(`alerts.${alert.kind}`, { days: alert.days })}
                 </p>
                 <Link
                     href={`/${locale}/dashboard/admin/my-business?tab=membership`}
-                    className="shrink-0 text-[length:var(--step-small)] font-semibold underline underline-offset-4"
+                    className="shrink-0 text-(length:--step-small) font-semibold underline underline-offset-4"
                 >
                     {t("alerts.action")}
                 </Link>

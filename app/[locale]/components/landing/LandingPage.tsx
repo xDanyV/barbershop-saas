@@ -45,18 +45,18 @@ export default async function LandingPage({ locale }: { locale: string }) {
                 <div className="lg:grid lg:grid-cols-[minmax(0,47%)_minmax(0,1fr)]">
                     {/* Mitad fija (escritorio): la página de reservas de ejemplo, siempre a la vista */}
                     <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-svh lg:p-5">
-                        <div className="flex h-full flex-col bg-[var(--brand-field)] p-8 text-[var(--brand-field-ink)] xl:p-12 [@media(max-height:820px)]:p-6">
+                        <div className="flex h-full flex-col bg-(--brand-field) p-8 text-(--brand-field-ink) xl:p-12 [@media(max-height:820px)]:p-6">
                             <BrandMark
-                                iconClassName="h-9 w-9 bg-[var(--brand-field-ink)] text-[var(--brand-field)]"
+                                iconClassName="h-9 w-9 bg-(--brand-field-ink) text-(--brand-field)"
                                 iconSize={18}
                             />
                             {/* Si la ventana es baja, el ejemplo se desplaza dentro del panel en lugar de cortarse */}
                             <div className="flex min-h-0 flex-1 overflow-y-auto py-4">
-                                <div className="m-auto w-full max-w-[400px] [@media(min-height:741px)_and_(max-height:860px)]:[zoom:0.88] [@media(min-height:641px)_and_(max-height:740px)]:[zoom:0.78] [@media(max-height:640px)]:[zoom:0.66]">
+                                <div className="m-auto w-full max-w-[400px] [@media(min-height:741px)_and_(max-height:860px)]:zoom-[0.88] [@media(min-height:641px)_and_(max-height:740px)]:zoom-[0.78] [@media(max-height:640px)]:zoom-[0.66]">
                                     <BookingDemo />
                                 </div>
                             </div>
-                            <p className="text-[length:var(--step-small)] text-[var(--brand-field-muted)]">{t("demo.tryIt")}</p>
+                            <p className="text-(length:--step-small) text-(--brand-field-muted)">{t("demo.tryIt")}</p>
                         </div>
                     </aside>
 
@@ -65,7 +65,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                         <header className="flex items-center justify-between gap-4 py-5 lg:justify-end lg:py-8">
                             <span className="lg:hidden">
                                 <BrandMark
-                                    iconClassName="h-9 w-9 bg-[var(--brand-ink)] text-[var(--brand-paper)]"
+                                    iconClassName="h-9 w-9 bg-(--brand-ink) text-(--brand-paper)"
                                     iconSize={18}
                                 />
                             </span>
@@ -85,7 +85,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                 </Link>
                                 <Link
                                     href="/register?intent=owner"
-                                    className="hidden min-h-10 items-center bg-[var(--brand-ink)] px-4 font-semibold text-[var(--brand-paper)] transition-opacity hover:opacity-90 sm:inline-flex"
+                                    className="hidden min-h-10 items-center bg-(--brand-ink) px-4 font-semibold text-(--brand-paper) transition-opacity hover:opacity-90 sm:inline-flex"
                                 >
                                     {t("nav.start")}
                                 </Link>
@@ -95,14 +95,14 @@ export default async function LandingPage({ locale }: { locale: string }) {
                         <main>
                             {/* Primer pantallazo: qué es, para quién y cuánto cuesta */}
                             <section className="flex flex-col justify-center pb-12 pt-[6vh] lg:min-h-[calc(100svh-6rem)] lg:pb-24 lg:pt-0">
-                                <h1 className="brand-display max-w-[16ch] text-[length:var(--step-display)]">{t("hero.title")}</h1>
-                                <p className="mt-6 max-w-[34ch] text-[length:var(--step-lead)] leading-snug text-[var(--brand-muted)]">
+                                <h1 className="brand-display max-w-[16ch] text-(length:--step-display)">{t("hero.title")}</h1>
+                                <p className="mt-6 max-w-[34ch] text-(length:--step-lead) leading-snug text-(--brand-muted)">
                                     {t("hero.lead")}
                                 </p>
                                 <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                                     <Link
                                         href="/register?intent=owner"
-                                        className="inline-flex min-h-12 items-center bg-[var(--brand-ink)] px-6 font-semibold text-[var(--brand-paper)] transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px"
+                                        className="inline-flex min-h-12 items-center bg-(--brand-ink) px-6 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px"
                                     >
                                         {t("hero.primary")}
                                     </Link>
@@ -113,7 +113,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                             </section>
 
                             {/* En el teléfono el ejemplo va justo después del primer pantallazo, a todo el ancho */}
-                            <div className="-mx-5 flex justify-center bg-[var(--brand-field)] px-4 py-10 sm:-mx-8 lg:hidden">
+                            <div className="-mx-5 flex justify-center bg-(--brand-field) px-4 py-10 sm:-mx-8 lg:hidden">
                                 <BookingDemo />
                             </div>
 
@@ -123,13 +123,13 @@ export default async function LandingPage({ locale }: { locale: string }) {
 
                             {/* Tijuana: hora local, pesos, WhatsApp y dos idiomas */}
                             <section id="tijuana" aria-labelledby="tijuana-title" className={`${sectionSpace} scroll-mt-8`}>
-                                <Reveal as="h2" className="text-[length:var(--step-head)] leading-tight tracking-tight">
+                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
                                     <span id="tijuana-title">{t("tijuana.title")}</span>
                                 </Reveal>
                                 <Reveal delay={80}>
                                     <p className="mt-5 max-w-[46ch]">{t("tijuana.text")}</p>
                                 </Reveal>
-                                <Reveal delay={160} className="relative mt-10 aspect-[16/10] overflow-hidden bg-[var(--brand-surface)]">
+                                <Reveal delay={160} className="relative mt-10 aspect-16/10 overflow-hidden bg-(--brand-surface)">
                                     <Image
                                         src="/landing/playas-de-tijuana.jpg"
                                         alt={t("tijuana.photoAlt")}
@@ -138,7 +138,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                         className="drift object-cover"
                                     />
                                 </Reveal>
-                                <Reveal delay={80} className="relative mt-3 aspect-[21/8] overflow-hidden bg-[var(--brand-surface)]">
+                                <Reveal delay={80} className="relative mt-3 aspect-21/8 overflow-hidden bg-(--brand-surface)">
                                     <Image
                                         src="/landing/tijuana-panoramica.jpg"
                                         alt={t("tijuana.cityAlt")}
@@ -151,14 +151,14 @@ export default async function LandingPage({ locale }: { locale: string }) {
 
                             {/* El equipo del negocio */}
                             <section aria-labelledby="team-title" className={sectionSpace}>
-                                <Reveal as="h2" className="text-[length:var(--step-head)] leading-tight tracking-tight">
+                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
                                     <span id="team-title">{t("team.title")}</span>
                                 </Reveal>
                                 <Reveal delay={80}>
                                     <p className="mt-5 max-w-[46ch]">{t("team.text")}</p>
                                 </Reveal>
                                 <div className="mt-10 grid grid-cols-2 gap-3">
-                                    <Reveal delay={120} className="relative aspect-[4/5] overflow-hidden bg-[var(--brand-sand)]">
+                                    <Reveal delay={120} className="relative aspect-4/5 overflow-hidden bg-(--brand-sand)">
                                         <Image
                                             src="/landing/poste-de-barbero.jpg"
                                             alt={t("team.poleAlt")}
@@ -167,7 +167,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                             className="object-cover object-[50%_22%]"
                                         />
                                     </Reveal>
-                                    <Reveal delay={200} className="relative aspect-[4/5] overflow-hidden bg-[var(--brand-surface)]">
+                                    <Reveal delay={200} className="relative aspect-4/5 overflow-hidden bg-(--brand-surface)">
                                         <Image
                                             src="/landing/navaja.jpg"
                                             alt={t("team.razorAlt")}
@@ -181,7 +181,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
 
                             {/* Precio, puesto como un menú */}
                             <section id="precio" aria-labelledby="pricing-title" className={`${sectionSpace} scroll-mt-8`}>
-                                <Reveal as="h2" className="text-[length:var(--step-head)] leading-tight tracking-tight">
+                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
                                     <span id="pricing-title">{t("pricing.title")}</span>
                                 </Reveal>
 
@@ -194,10 +194,10 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                                     <span>{t(`pricing.${plan.key}.name`)}</span>
                                                     <span className="tabular shrink-0">
                                                         ${plan.cents / 100}
-                                                        <span className="text-[var(--brand-muted)]"> MXN{t("pricing.perMonth")}</span>
+                                                        <span className="text-(--brand-muted)"> MXN{t("pricing.perMonth")}</span>
                                                     </span>
                                                 </div>
-                                                <p className="mt-1 max-w-[36ch] text-[var(--brand-muted)]">{t(`pricing.${plan.key}.text`)}</p>
+                                                <p className="mt-1 max-w-[36ch] text-(--brand-muted)">{t(`pricing.${plan.key}.text`)}</p>
                                             </li>
                                         ))}
                                     </ul>
@@ -210,11 +210,11 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                             <li key={key}>
                                                 <div className="flex items-baseline justify-between gap-4 text-[1.1875rem]">
                                                     <span>{t(`pricing.included.${key}.name`)}</span>
-                                                    <span className="tabular shrink-0 text-[var(--brand-muted)]">
+                                                    <span className="tabular shrink-0 text-(--brand-muted)">
                                                         {key === "setup" ? t("pricing.noCost") : t("pricing.free")}
                                                     </span>
                                                 </div>
-                                                <p className="mt-1 max-w-[36ch] text-[var(--brand-muted)]">{t(`pricing.included.${key}.text`)}</p>
+                                                <p className="mt-1 max-w-[36ch] text-(--brand-muted)">{t(`pricing.included.${key}.text`)}</p>
                                             </li>
                                         ))}
                                     </ul>
@@ -223,7 +223,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
 
                             {/* Preguntas como texto corrido: todo se lee de un vistazo */}
                             <section id="preguntas" aria-labelledby="faq-title" className={`${sectionSpace} scroll-mt-8`}>
-                                <Reveal as="h2" className="text-[length:var(--step-head)] leading-tight tracking-tight">
+                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
                                     <span id="faq-title">{t("faq.title")}</span>
                                 </Reveal>
                                 <div className="mt-8 space-y-5">
@@ -244,7 +244,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                 <Reveal delay={80} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                                     <Link
                                         href="/register?intent=owner"
-                                        className="inline-flex min-h-11 items-center bg-[var(--brand-ink)] px-5 font-semibold text-[var(--brand-paper)] transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px"
+                                        className="inline-flex min-h-11 items-center bg-(--brand-ink) px-5 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px"
                                     >
                                         {t("cta.button")}
                                     </Link>
@@ -255,10 +255,10 @@ export default async function LandingPage({ locale }: { locale: string }) {
                             </section>
                         </main>
 
-                        <footer className="pb-8 text-[length:var(--step-small)] text-[var(--brand-muted)]">
+                        <footer className="pb-8 text-(length:--step-small) text-(--brand-muted)">
                             <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-baseline sm:gap-6">
                                 <p>{t("footer.about")}</p>
-                                <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-1 text-[var(--brand-ink)]">
+                                <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-1 text-(--brand-ink)">
                                     <a href="#como-funciona" className="hover:underline">{t("footer.links.how")}</a>
                                     <a href="#precio" className="hover:underline">{t("footer.links.pricing")}</a>
                                     <a href="#preguntas" className="hover:underline">{t("footer.links.faq")}</a>
@@ -272,7 +272,7 @@ export default async function LandingPage({ locale }: { locale: string }) {
                                 {t("footer.credits")}:{" "}
                                 {CREDITS.map((credit, index) => (
                                     <span key={credit.url}>
-                                        <a href={credit.url} className="text-[var(--brand-ink)] underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+                                        <a href={credit.url} className="text-(--brand-ink) underline underline-offset-2" rel="noopener noreferrer" target="_blank">
                                             “{credit.title}”
                                         </a>{" "}
                                         {credit.author},{" "}
