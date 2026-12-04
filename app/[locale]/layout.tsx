@@ -4,6 +4,7 @@ import "../globals.css";
 import { brandFontClasses } from "./brand";
 import ServiceWorkerSetup from "./components/ServiceWorkerSetup";
 import { getSiteUrl } from "@/lib/site";
+import { BRAND_NAME } from "@/lib/brand";
 
 // Importaciones para next-intl
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -25,18 +26,20 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(getSiteUrl()),
-    title: t("title"),
+    applicationName: BRAND_NAME,
+    title: { default: `${BRAND_NAME}: ${t("title")}`, template: `%s · ${BRAND_NAME}` },
     description: t("description"),
     manifest: "/manifest.webmanifest",
     icons: {
       icon: "/icons/favicon-32.png",
       apple: "/icons/apple-touch-icon.png",
     },
-    appleWebApp: { capable: true, title: "Citas", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: BRAND_NAME, statusBarStyle: "default" },
     openGraph: {
       type: "website",
       locale: locale === "en" ? "en_US" : "es_MX",
-      title: t("title"),
+      siteName: BRAND_NAME,
+      title: `${BRAND_NAME}: ${t("title")}`,
       description: t("description"),
       images: [{ url: "/og.png", width: 1200, height: 630 }],
     },

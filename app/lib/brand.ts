@@ -1,3 +1,3 @@
-// Nombre comercial del producto. Mientras sea null, la app solo muestra el ícono (BrandMark)
-// y los textos usan descripciones genéricas. Cuando haya nombre, se define aquí.
-export const BRAND_NAME: string | null = null;
+// Nombre comercial del producto y su dominio
+export const BRAND_NAME = "Snipo";
+export const BRAND_DOMAIN = "snipo.mx";

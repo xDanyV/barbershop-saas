@@ -9,7 +9,7 @@ export type LegalKind = "privacy" | "terms";
 const es: Record<LegalKind, LegalDocument> = {
     privacy: {
         title: "Aviso de Privacidad",
-        intro: "Este aviso explica qué datos personales tratamos, para qué y cómo puedes ejercer tus derechos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
+        intro: "Este aviso explica qué datos personales tratamos en Snipo (snipo.mx), para qué y cómo puedes ejercer tus derechos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
         sections: [
             {
                 id: "responsable",
@@ -80,13 +80,13 @@ const es: Record<LegalKind, LegalDocument> = {
     },
     terms: {
         title: "Términos y Condiciones",
-        intro: "Estos términos regulan el uso de la plataforma de citas en línea para barberías. Al crear una cuenta aceptas cumplirlos.",
+        intro: "Estos términos regulan el uso de Snipo (snipo.mx), la plataforma de citas en línea para barberías. Al crear una cuenta aceptas cumplirlos.",
         sections: [
             {
                 id: "servicio",
                 heading: "El servicio",
                 paragraphs: [
-                    "{name} ofrece una plataforma para que las barberías publiquen sus servicios y horarios, y para que sus clientes reserven citas. Cada barbería es independiente y responsable del servicio que presta, sus precios y su atención.",
+                    "{name} ofrece Snipo, una plataforma para que las barberías publiquen sus servicios y horarios, y para que sus clientes reserven citas. Cada barbería es independiente y responsable del servicio que presta, sus precios y su atención.",
                 ],
             },
             {
@@ -157,7 +157,7 @@ const es: Record<LegalKind, LegalDocument> = {
 const en: Record<LegalKind, LegalDocument> = {
     privacy: {
         title: "Privacy Notice",
-        intro: "This notice explains which personal data we process, why, and how you can exercise your rights, under Mexico's Federal Law on the Protection of Personal Data Held by Private Parties.",
+        intro: "This notice explains which personal data we process on Snipo (snipo.mx), why, and how you can exercise your rights, under Mexico's Federal Law on the Protection of Personal Data Held by Private Parties.",
         sections: [
             { id: "responsable", heading: "Who is responsible for your data", paragraphs: ["{name}, located at {address}, is responsible for processing your personal data. You can contact us at {email}."] },
             {
@@ -204,9 +204,9 @@ const en: Record<LegalKind, LegalDocument> = {
     },
     terms: {
         title: "Terms and Conditions",
-        intro: "These terms govern the use of the online booking platform for barbershops. By creating an account you agree to them.",
+        intro: "These terms govern the use of Snipo (snipo.mx), the online booking platform for barbershops. By creating an account you agree to them.",
         sections: [
-            { id: "servicio", heading: "The service", paragraphs: ["{name} provides a platform where barbershops publish their services and hours and their clients book appointments. Each barbershop is independent and responsible for the service it provides, its prices and its customer care."] },
+            { id: "servicio", heading: "The service", paragraphs: ["{name} provides Snipo, a platform where barbershops publish their services and hours and their clients book appointments. Each barbershop is independent and responsible for the service it provides, its prices and its customer care."] },
             { id: "cuentas", heading: "Your account", paragraphs: ["You must provide accurate information and keep your password secret. You are responsible for what is done with your account. If you are under 18 you need permission from a parent or guardian."] },
             {
                 id: "clientes",

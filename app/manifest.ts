@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { BRAND_NAME } from "@/lib/brand";
 
 // Lo que usa el teléfono para instalar la app en la pantalla de inicio
 export default function manifest(): MetadataRoute.Manifest {
     return {
         id: "/",
-        name: "Citas de barbería",
-        short_name: "Citas",
+        name: `${BRAND_NAME}: citas de barbería`,
+        short_name: BRAND_NAME,
         description: "Reserva y administra las citas de tu barbería en Tijuana.",
         lang: "es-MX",
         start_url: "/es/dashboard",
