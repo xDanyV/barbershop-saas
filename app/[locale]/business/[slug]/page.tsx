@@ -439,7 +439,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
                     </p>
                     <Link href={`/${locale}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-(--brand-ink)">
                         <BrandMark iconClassName="h-7 w-7 bg-(--brand-ink) text-(--brand-paper)" iconSize={14} nameClassName="font-semibold" />
-                        <span>{t("footer.platform")}</span>
+                        <span className="font-normal text-(--brand-muted)">· {t("footer.platform")}</span>
                     </Link>
                 </div>
             </footer>

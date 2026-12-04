@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import BrandMark from "@/[locale]/components/BrandMark";
+import { BRAND_NAME } from "@/lib/brand";
 import BrandDialog from "@/[locale]/components/BrandDialog";
 import LocaleSwitch from "@/[locale]/components/LocaleSwitch";
 import NotificationBell from "@/[locale]/components/NotificationBell";
@@ -96,7 +97,7 @@ export default function DashboardNavbar({ role }: { role: string }) {
             <header className="sticky top-0 z-50 bg-[#0f2733] text-gray-50">
                 <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-4 sm:px-8 md:h-16">
                     <div className="flex min-w-0 items-center gap-8">
-                        <Link href={href(homePath)} aria-label={t("home")} className="shrink-0">
+                        <Link href={href(homePath)} aria-label={`${BRAND_NAME}: ${t("home")}`} className="shrink-0">
                             <BrandMark iconClassName={BRAND_ICON} iconSize={18} />
                         </Link>
 

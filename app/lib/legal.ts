@@ -11,7 +11,7 @@ export const LEGAL_INFO: {
 };
 
 // Cambia cuando cambia el texto de los Términos o del Aviso; los usuarios deberán aceptarlo de nuevo
-export const TERMS_VERSION = "2026-11-04";
+export const TERMS_VERSION = "2026-12-04";
 
 export function isLegalInfoComplete() {
     return Boolean(LEGAL_INFO.name && LEGAL_INFO.address && LEGAL_INFO.email);

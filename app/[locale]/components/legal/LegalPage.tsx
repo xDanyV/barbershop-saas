@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "../../../../i18n/routing";
 import BrandMark from "@/[locale]/components/BrandMark";
+import { BRAND_NAME } from "@/lib/brand";
 import { LEGAL_INFO, TERMS_VERSION, isLegalInfoComplete } from "@/lib/legal";
 import { getLegalDocument, type LegalKind } from "@/lib/legal-documents";
 import { brandFontClasses } from "../../brand";
@@ -32,7 +33,7 @@ export default async function LegalPage({ kind, locale }: { kind: LegalKind; loc
     return (
         <div className={`brand ${brandFontClasses} min-h-svh`}>
             <header className="flex items-center justify-between px-5 py-5 sm:px-8 lg:px-14">
-                <Link href="/" aria-label={t("back")}>
+                <Link href="/" aria-label={`${BRAND_NAME}: ${t("back")}`}>
                     <BrandMark iconClassName="h-9 w-9 bg-(--brand-ink) text-(--brand-paper)" iconSize={18} />
                 </Link>
                 <div className="flex items-center gap-3">
