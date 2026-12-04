@@ -13,6 +13,9 @@ export const RATE_LIMITS = {
     bookingUser: { limit: 10, windowSeconds: 60 * 60 },
     passwordUser: { limit: 5, windowSeconds: 15 * 60 },
     passwordResetIp: { limit: 10, windowSeconds: 15 * 60 },
+    // Pedir el enlace por correo: pocos por correo para no llenarle la bandeja a nadie
+    resetRequestIp: { limit: 5, windowSeconds: 15 * 60 },
+    resetRequestEmail: { limit: 3, windowSeconds: 60 * 60 },
 } satisfies Record<string, Rule>;
 
 type Hit = { count: number; windowStart: Date };

@@ -1384,7 +1384,7 @@
         "backToLogin": "Volver a iniciar sesión",
         "forgot": {
             "title": "¿Olvidaste tu contraseña?",
-            "text": "Te damos un enlace para que elijas una contraseña nueva. Sirve una sola vez y vence en 24 horas.",
+            "text": "Te damos un enlace para que elijas una contraseña nueva. Sirve una sola vez.",
             "barberTitle": "Si eres barbero",
             "barberText": "Pídele el enlace a tu barbería. El dueño lo crea desde Equipo y te lo manda por WhatsApp.",
             "otherTitle": "Si eres cliente o dueño de una barbería",
@@ -1392,7 +1392,16 @@
             "otherEmail": "Escríbenos a {email} desde el correo de tu cuenta. Te mandamos el enlace.",
             "otherFallback": "Escríbele al equipo de la plataforma desde el número de tu cuenta y dinos tu correo. Te mandamos el enlace.",
             "support": "Pedir enlace por WhatsApp",
-            "supportMessage": "Hola, olvidé mi contraseña. El correo de mi cuenta es: "
+            "supportMessage": "Hola, olvidé mi contraseña. El correo de mi cuenta es: ",
+            "emailLabel": "Correo de tu cuenta",
+            "send": "Enviarme el enlace",
+            "sending": "Enviando…",
+            "sent": "Si hay una cuenta con ese correo, te enviamos el enlace. Revisa también la carpeta de spam.",
+            "noEmailTitle": "¿No te llega el correo?",
+            "errors": {
+                "tooMany": "Demasiadas solicitudes. Espera unos minutos.",
+                "generic": "No se pudo enviar. Inténtalo de nuevo."
+            }
         },
         "reset": {
             "title": "Elige una contraseña nueva",
@@ -1723,6 +1732,10 @@
         "barberReadyTeam": {
             "title": "{barber} ya puede recibir citas",
             "body": "Completó sus servicios y su horario, y ya aparece para reservar."
+        },
+        "membershipEnding": {
+            "title": "Tu membresía vence el {day}",
+            "body": "Renueva {business} para seguir recibiendo citas."
         }
     },
     "PushSettings": {
@@ -1838,6 +1851,45 @@
         "errors": {
             "nameShort": "El nombre debe tener al menos 3 caracteres.",
             "failed": "No se pudo crear la barbería."
+        }
+    },
+    "Email": {
+        "footer": "Recibes este correo porque tienes una cuenta en Snipo (snipo.mx).",
+        "hello": "Hola {name}:",
+        "helloNoName": "Hola:",
+        "reset": {
+            "subject": "Elige una contraseña nueva",
+            "text": "Recibimos una solicitud para cambiar la contraseña de tu cuenta. El enlace sirve una sola vez y vence en {hours, plural, one {# hora} other {# horas}}.",
+            "action": "Elegir contraseña nueva",
+            "note": "Si no lo pediste, ignora este correo. Tu contraseña no cambia."
+        },
+        "appointment": {
+            "action": "Ver mis citas",
+            "bookedCustomer": {
+                "subject": "Cita confirmada en {business}",
+                "text": "Tu cita está confirmada: {service} con {barber}, {day} a las {time}."
+            },
+            "confirmed": {
+                "subject": "{business} confirmó tu cita",
+                "text": "Tu cita está confirmada: {service} con {barber}, {day} a las {time}."
+            },
+            "cancelledByBusiness": {
+                "subject": "{business} canceló tu cita",
+                "text": "La barbería canceló tu cita de {service} del {day} a las {time}. Puedes elegir otro horario desde la app."
+            },
+            "rescheduledByBusiness": {
+                "subject": "{business} cambió tu cita",
+                "text": "Tu cita de {service} con {barber} ahora es el {day} a las {time}."
+            },
+            "reminder": {
+                "subject": "Hoy tienes cita a las {time}",
+                "text": "Te esperamos hoy a las {time} en {business}: {service} con {barber}."
+            }
+        },
+        "membershipEnding": {
+            "subject": "La membresía de {business} vence el {day}",
+            "text": "La membresía de {business} vence el {day}. Renuévala para que tus clientes sigan pudiendo reservar.",
+            "action": "Ver membresía"
         }
     }
 }

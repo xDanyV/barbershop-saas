@@ -53,6 +53,8 @@ export const registerSchema = z.object({
     role: z.enum(["CUSTOMER", "BARBER"]).optional().default("CUSTOMER"),
     businessSlug: z.string().trim().max(300).optional(),
     acceptTerms: z.literal(true, { error: "You must accept the Terms and the Privacy Notice" }),
+    // Idioma de la página de registro: el de sus correos
+    locale: z.enum(["es", "en"]).optional().default("es"),
 });
 
 // ---------- Mi cuenta ----------
@@ -65,6 +67,11 @@ export const updateProfileSchema = z.object({
 export const changePasswordSchema = z.object({
     currentPassword: z.string().min(1).max(200),
     newPassword: z.string().min(8).max(72),
+});
+
+export const requestPasswordResetSchema = z.object({
+    email: z.string().trim().toLowerCase().email().max(200),
+    locale: z.enum(["es", "en"]).optional().default("es"),
 });
 
 export const favoriteBusinessSchema = z.object({
