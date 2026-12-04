@@ -21,6 +21,8 @@ model User {
   deletedAt       DateTime?
   // Sube al cambiar la contraseña o al cerrar todas las sesiones: invalida los tokens anteriores
   sessionVersion  Int                   @default(0)
+  // Idioma de los correos: el de la página donde se registró
+  locale          String                @default("es")
   barberProfile   Barber?
   appointments    Appointment[]
   reviews         Review[]
@@ -122,6 +124,8 @@ model BusinessSubscription {
   currentPeriodStart DateTime?
   currentPeriodEnd   DateTime?
   canceledAt         DateTime?
+  // Fin de periodo del que ya se avisó al dueño: un aviso por periodo
+  endingNoticeFor    DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

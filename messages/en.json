@@ -1384,7 +1384,7 @@
         "backToLogin": "Back to sign in",
         "forgot": {
             "title": "Forgot your password?",
-            "text": "We give you a link to choose a new password. It works once and expires in 24 hours.",
+            "text": "We give you a link to choose a new password. It works only once.",
             "barberTitle": "If you are a barber",
             "barberText": "Ask your barbershop for the link. The owner creates it from Team and sends it to you on WhatsApp.",
             "otherTitle": "If you are a customer or a barbershop owner",
@@ -1392,7 +1392,16 @@
             "otherEmail": "Write to {email} from your account's email. We'll send you the link.",
             "otherFallback": "Contact the platform team from your account's phone number and tell us your email. We'll send you the link.",
             "support": "Ask for a link on WhatsApp",
-            "supportMessage": "Hi, I forgot my password. My account email is: "
+            "supportMessage": "Hi, I forgot my password. My account email is: ",
+            "emailLabel": "Your account email",
+            "send": "Send me the link",
+            "sending": "Sending…",
+            "sent": "If an account uses that email, we sent you the link. Check your spam folder too.",
+            "noEmailTitle": "Not getting the email?",
+            "errors": {
+                "tooMany": "Too many requests. Wait a few minutes.",
+                "generic": "Could not send it. Try again."
+            }
         },
         "reset": {
             "title": "Choose a new password",
@@ -1723,6 +1732,10 @@
         "barberReadyTeam": {
             "title": "{barber} can now take appointments",
             "body": "They finished their services and hours and now show up for booking."
+        },
+        "membershipEnding": {
+            "title": "Your membership ends on {day}",
+            "body": "Renew {business} to keep receiving bookings."
         }
     },
     "PushSettings": {
@@ -1838,6 +1851,45 @@
         "errors": {
             "nameShort": "The name must have at least 3 characters.",
             "failed": "The barbershop couldn’t be created."
+        }
+    },
+    "Email": {
+        "footer": "You are receiving this email because you have a Snipo account (snipo.mx).",
+        "hello": "Hi {name},",
+        "helloNoName": "Hi,",
+        "reset": {
+            "subject": "Choose a new password",
+            "text": "We received a request to change your account password. The link works once and expires in {hours, plural, one {# hour} other {# hours}}.",
+            "action": "Choose a new password",
+            "note": "If you did not ask for this, ignore this email. Your password stays the same."
+        },
+        "appointment": {
+            "action": "See my appointments",
+            "bookedCustomer": {
+                "subject": "Appointment confirmed at {business}",
+                "text": "Your appointment is confirmed: {service} with {barber}, {day} at {time}."
+            },
+            "confirmed": {
+                "subject": "{business} confirmed your appointment",
+                "text": "Your appointment is confirmed: {service} with {barber}, {day} at {time}."
+            },
+            "cancelledByBusiness": {
+                "subject": "{business} cancelled your appointment",
+                "text": "The barbershop cancelled your {service} appointment on {day} at {time}. You can pick another time in the app."
+            },
+            "rescheduledByBusiness": {
+                "subject": "{business} changed your appointment",
+                "text": "Your {service} appointment with {barber} is now on {day} at {time}."
+            },
+            "reminder": {
+                "subject": "Your appointment is today at {time}",
+                "text": "See you today at {time} at {business}: {service} with {barber}."
+            }
+        },
+        "membershipEnding": {
+            "subject": "The {business} membership ends on {day}",
+            "text": "The {business} membership ends on {day}. Renew it so your clients can keep booking.",
+            "action": "See membership"
         }
     }
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Bell, CalendarCheck, CalendarClock, CalendarPlus, CalendarX, CircleCheck, Star, UserPlus } from "lucide-react";
+import { Bell, CalendarCheck, CalendarClock, CalendarPlus, CalendarX, CircleCheck, CreditCard, Star, UserPlus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import PageHeader from "@/[locale]/components/PageHeader";
 
@@ -29,6 +29,7 @@ const ICONS: Record<string, typeof Bell> = {
     barberRequest: UserPlus,
     barberReady: CircleCheck,
     barberReadyTeam: CircleCheck,
+    membershipEnding: CreditCard,
 };
 
 // Bandeja: lo mismo que llega como notificación push, para revisarlo cuando quieras

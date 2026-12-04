@@ -4,6 +4,7 @@ import {
     expireUnconfirmedAppointments,
     purgeOldNotifications,
     sendDayReminders,
+    sendMembershipEndingNotices,
     updateExpiredSubscriptions,
 } from "@/lib/cron/tasks";
 import { purgeExpiredRateLimits } from "@/lib/rate-limit";
@@ -14,6 +15,7 @@ const TASKS = {
     billing: updateExpiredSubscriptions,
     rateLimits: purgeExpiredRateLimits,
     reminders: sendDayReminders,
+    membershipNotices: sendMembershipEndingNotices,
     notifications: purgeOldNotifications,
 };
 
