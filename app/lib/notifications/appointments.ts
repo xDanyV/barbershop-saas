@@ -2,6 +2,8 @@ import { createTranslator, type AbstractIntlMessages } from "next-intl";
 import { prisma } from "@/lib/prisma";
 import { resolveTimezone } from "@/lib/time/zoned";
 import { sendPush, sendPushLater } from "@/lib/push";
+import { sendEmail } from "@/lib/email";
+import { buildAppointmentEmail, buildMembershipEndingEmail, type CustomerEmailEvent } from "@/lib/notifications/emails";
 import es from "../../../messages/es.json";
 import en from "../../../messages/en.json";
 
@@ -18,7 +20,7 @@ export type AppointmentEvent =
     | "rescheduledByBusiness"
     | "reminder";
 
-export type NotificationEvent = AppointmentEvent | "newReview" | "barberRequest" | "barberReady" | "barberReadyTeam";
+export type NotificationEvent = AppointmentEvent | "newReview" | "barberRequest" | "barberReady" | "barberReadyTeam" | "membershipEnding";
 
 // Datos guardados con cada aviso: el texto se escribe en el idioma de quien lo lee
 export type NotificationData = {
@@ -83,7 +85,7 @@ async function loadAppointment(appointmentId: string) {
             date: true,
             userId: true,
             walkInName: true,
-            user: { select: { name: true } },
+            user: { select: { name: true, email: true, locale: true, deletedAt: true, _count: { select: { pushSubscriptions: true } } } },
             service: { select: { name: true } },
             barber: { select: { userId: true, user: { select: { name: true } } } },
             business: { select: { name: true, timezone: true, ownerId: true } },
@@ -91,7 +93,7 @@ async function loadAppointment(appointmentId: string) {
     });
 }
 
-function dataFor(appointment: NonNullable<Awaited<ReturnType<typeof loadAppointment>>>): NotificationData {
+function dataFor(appointment: LoadedAppointment): NotificationData {
     return {
         customer: (appointment.user?.name ?? appointment.walkInName ?? "").split(" ")[0],
         service: appointment.service.name,
@@ -102,23 +104,69 @@ function dataFor(appointment: NonNullable<Awaited<ReturnType<typeof loadAppointm
     };
 }
 
+// Eventos que también pueden llegar al cliente por correo, y con qué texto
+const CUSTOMER_EMAIL: Partial<Record<AppointmentEvent, CustomerEmailEvent>> = {
+    booked: "bookedCustomer",
+    confirmed: "confirmed",
+    cancelledByBusiness: "cancelledByBusiness",
+    rescheduledByBusiness: "rescheduledByBusiness",
+    reminder: "reminder",
+};
+
+type LoadedAppointment = NonNullable<Awaited<ReturnType<typeof loadAppointment>>>;
+
+// El correo es el respaldo del push: solo sale si ningún dispositivo del cliente recibió el aviso.
+// Así se cuida el límite gratuito de correos y nadie recibe lo mismo dos veces.
+async function emailCustomer(appointment: LoadedAppointment, event: CustomerEmailEvent) {
+    const user = appointment.user;
+    if (!user || user.deletedAt || !user.email) return { emailed: false };
+
+    const { sent } = await sendEmail(
+        buildAppointmentEmail(event, {
+            to: user.email,
+            name: user.name,
+            locale: user.locale,
+            service: appointment.service.name,
+            business: appointment.business.name,
+            barber: appointment.barber.user.name ?? "",
+            date: appointment.date,
+            timeZone: resolveTimezone(appointment.business.timezone),
+        })
+    );
+
+    return { emailed: sent };
+}
+
 export async function notifyAppointment(appointmentId: string, event: AppointmentEvent) {
     const appointment = await loadAppointment(appointmentId);
-    if (!appointment) return { sent: 0 };
+    if (!appointment) return { sent: 0, emailed: false };
 
     const toBarber = TO_BARBER.includes(event);
     const recipient = toBarber ? appointment.barber.userId : appointment.userId;
+    const emailEvent = CUSTOMER_EMAIL[event];
 
     // Citas sin cuenta (agregadas por la barbería) no tienen a quién avisar del lado del cliente
-    if (!recipient) return { sent: 0 };
+    if (!recipient) return { sent: 0, emailed: false };
 
-    return deliver(
+    const { sent } = await deliver(
         recipient,
         event,
         dataFor(appointment),
         toBarber ? "/dashboard/barber" : "/dashboard/customer/home",
         `appointment-${appointmentId}`
     );
+
+    // Reserva confirmada al momento: el aviso es para el barbero; el cliente recibe su confirmación
+    // por correo si no tiene avisos activos en ningún dispositivo
+    if (event === "booked" && emailEvent && appointment.user && appointment.user._count.pushSubscriptions === 0) {
+        return { sent, ...(await emailCustomer(appointment, emailEvent)) };
+    }
+
+    if (!toBarber && emailEvent && sent === 0) {
+        return { sent, ...(await emailCustomer(appointment, emailEvent)) };
+    }
+
+    return { sent, emailed: false };
 }
 
 // Reseña nueva: le avisa al barbero calificado y, si es otra persona, al dueño
@@ -212,6 +260,32 @@ export async function notifyBarberReadyIfComplete(barberId: string) {
     }
 
     return { sent };
+}
+
+// ---------- Membresía ----------
+
+// La membresía de la barbería está por vencer: aviso en la app y por correo al dueño.
+// Es poco frecuente e importante, así que el correo sale aunque tenga avisos activos.
+export async function notifyMembershipEnding(businessId: string, endsAt: Date) {
+    const business = await prisma.business.findUnique({
+        where: { id: businessId },
+        select: { name: true, timezone: true, ownerId: true, owner: { select: { name: true, email: true, locale: true, deletedAt: true } } },
+    });
+    if (!business) return { sent: 0, emailed: false };
+
+    const timeZone = resolveTimezone(business.timezone);
+    const data: NotificationData = { customer: "", service: "", business: business.name, barber: "", date: endsAt.toISOString(), timeZone };
+    const path = "/dashboard/admin/my-business?tab=membership";
+    const { sent } = await deliver(business.ownerId, "membershipEnding", data, path, `membership-${businessId}`);
+
+    const owner = business.owner;
+    if (!owner || owner.deletedAt) return { sent, emailed: false };
+
+    const { sent: emailed } = await sendEmail(
+        buildMembershipEndingEmail({ to: owner.email, name: owner.name, locale: owner.locale, business: business.name, endsAt, timeZone })
+    );
+
+    return { sent, emailed };
 }
 
 export function notifyBarberRequestLater(barberUserId: string) {

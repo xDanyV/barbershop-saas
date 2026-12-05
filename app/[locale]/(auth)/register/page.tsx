@@ -87,6 +87,7 @@ export default function RegisterPage({ searchParams }: { searchParams: Promise<S
                     phone: form.phone,
                     password: form.password,
                     businessSlug: path === "barber" ? form.businessSlug : undefined,
+                    locale,
                     acceptTerms: acceptedTerms,
                     // Un dueño empieza como cliente y se vuelve dueño al crear su barbería
                     role: path === "barber" ? "BARBER" : "CUSTOMER",

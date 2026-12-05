@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     try {
         await consumeRateLimit(`register:ip:${getClientIp(req)}`, RATE_LIMITS.registerIp);
 
-        const { name, email, phone, password, role, businessSlug } = await parseJsonBody(req, registerSchema);
+        const { name, email, phone, password, role, businessSlug, locale } = await parseJsonBody(req, registerSchema);
 
         const existingUser = await prisma.user.findFirst({
             where: {
@@ -74,6 +74,7 @@ export async function POST(req: Request) {
                 phone,
                 password: hashedPassword,
                 role: finalRole,
+                locale,
                 termsVersion: TERMS_VERSION,
                 termsAcceptedAt: new Date(),
                 ...(finalRole === Role.BARBER && barberBusinessId

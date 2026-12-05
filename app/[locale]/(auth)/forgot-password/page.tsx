@@ -5,7 +5,9 @@ import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { LEGAL_INFO } from "@/lib/legal";
 import { getWhatsAppUrl } from "@/[locale]/business/[slug]/lib/business-page.utils";
+import { emailEnabled } from "@/lib/email";
 import AuthShell, { authPrimaryButton, authSecondaryLink } from "../AuthShell";
+import ForgotPasswordForm from "./ForgotPasswordForm";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
@@ -13,15 +15,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     return { title: t("forgot.title") };
 }
 
-// Sin correo todavía: explica a quién pedirle un enlace para elegir una contraseña nueva
+// Con correo configurado, el enlace se pide aquí mismo; si no llega (o no hay correo),
+// explica a quién pedírselo
 export default async function ForgotPasswordPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "PasswordReset" });
     const settings = await prisma.systemSettings.findUnique({ where: { id: "global" }, select: { supportPhone: true } });
     const supportUrl = settings?.supportPhone ? getWhatsAppUrl(settings.supportPhone, t("forgot.supportMessage")) : null;
+    const byEmail = emailEnabled();
 
     return (
         <AuthShell title={t("forgot.title")} text={t("forgot.text")}>
+            {byEmail && (
+                <div className="mb-8">
+                    <ForgotPasswordForm />
+                    <h2 className="mt-8 border-t border-white/10 pt-6 text-sm font-bold text-gray-300">{t("forgot.noEmailTitle")}</h2>
+                </div>
+            )}
             <div className="space-y-5">
                 <section className="border-l-2 border-[#e8603a] pl-4">
                     <h2 className="font-bold">{t("forgot.barberTitle")}</h2>

@@ -1,7 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { PAST_DUE_GRACE_DAYS } from "@/lib/billing/status";
 import { resolveTimezone, toDateKey } from "@/lib/time/zoned";
-import { notifyAppointment } from "@/lib/notifications/appointments";
+import { notifyAppointment, notifyMembershipEnding } from "@/lib/notifications/appointments";
+
+// Días antes del vencimiento en que se avisa al dueño
+export const MEMBERSHIP_NOTICE_DAYS = 3;
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -103,6 +106,39 @@ export async function sendDayReminders(now = new Date()) {
     }
 
     return { reminded: today.length, sent };
+}
+
+// Membresías activas o en prueba que vencen en los próximos días: un aviso por periodo.
+// Se marca antes de enviar, igual que el recordatorio, para que un cron repetido no duplique.
+export async function sendMembershipEndingNotices(now = new Date()) {
+    const candidates = await prisma.businessSubscription.findMany({
+        where: {
+            billingStatus: { in: ["ACTIVE", "TRIALING"] },
+            currentPeriodEnd: { gt: now, lte: new Date(now.getTime() + MEMBERSHIP_NOTICE_DAYS * DAY_MS) },
+            business: { active: true },
+        },
+        select: { id: true, businessId: true, currentPeriodEnd: true, endingNoticeFor: true },
+    });
+
+    let notified = 0;
+    let emailed = 0;
+
+    for (const subscription of candidates) {
+        const endsAt = subscription.currentPeriodEnd!;
+        if (subscription.endingNoticeFor?.getTime() === endsAt.getTime()) continue;
+
+        const claimed = await prisma.businessSubscription.updateMany({
+            where: { id: subscription.id, endingNoticeFor: subscription.endingNoticeFor },
+            data: { endingNoticeFor: endsAt },
+        });
+        if (claimed.count !== 1) continue;
+
+        const result = await notifyMembershipEnding(subscription.businessId, endsAt);
+        notified++;
+        if (result.emailed) emailed++;
+    }
+
+    return { notified, emailed };
 }
 
 // La bandeja guarda dos meses: lo más viejo ya no le sirve a nadie

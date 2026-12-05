@@ -3,11 +3,13 @@ import bcrypt from "bcrypt";
 import { prisma } from "@/lib/prisma";
 import { AppError } from "@/lib/errors";
 
-// Recuperación de contraseña sin correo ni SMS: el dueño (para su equipo) o el administrador
-// genera un enlace de un solo uso y se lo comparte a la persona, por ejemplo por WhatsApp.
-// Cuando haya correo, el mismo enlace se podrá enviar desde "¿Olvidaste tu contraseña?".
+// Recuperación de contraseña con un enlace de un solo uso. Dos caminos:
+// - el dueño (para su equipo) o el administrador lo genera y lo comparte, por ejemplo por WhatsApp;
+// - la persona lo pide desde "¿Olvidaste tu contraseña?" y le llega por correo (si hay correo configurado).
 
 export const RESET_LINK_HOURS = 24;
+// El enlace por correo dura menos: quien lo pide lo usa en el momento
+export const RESET_EMAIL_HOURS = 1;
 
 export function hashResetToken(token: string) {
     return createHash("sha256").update(token).digest("hex");
@@ -18,9 +20,9 @@ export function resetLinkPath(locale: string, token: string) {
 }
 
 // Crea un enlace nuevo y anula los anteriores que no se usaron
-export async function createPasswordResetToken(userId: string, createdById: string) {
+export async function createPasswordResetToken(userId: string, createdById: string | null, hours = RESET_LINK_HOURS) {
     const token = randomBytes(32).toString("base64url");
-    const expiresAt = new Date(Date.now() + RESET_LINK_HOURS * 60 * 60 * 1000);
+    const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000);
 
     await prisma.$transaction([
         prisma.passwordResetToken.deleteMany({ where: { userId, usedAt: null } }),
