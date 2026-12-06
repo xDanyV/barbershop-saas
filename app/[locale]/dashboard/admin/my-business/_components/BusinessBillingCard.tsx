@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { BusinessBillingStatus, BusinessPlanType, PaymentMethod } from "@prisma/client";
 import { useLocale, useTranslations } from "next-intl";
 import toast from "react-hot-toast";
@@ -52,6 +53,7 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
     const t = useTranslations("Billing");
     const tApi = useTranslations("ApiErrors");
     const locale = useLocale();
+    const router = useRouter();
     const [data, setData] = useState<Data | null>(null);
     const [showForm, setShowForm] = useState(false);
     const [turningOff, setTurningOff] = useState(false);
@@ -100,8 +102,10 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
             toast.success(t("auto.saved"));
             setShowForm(false);
             await load();
+            // El aviso de membresía de arriba se arma en el servidor: se vuelve a pedir
+            router.refresh();
         },
-        [load, t, tApi]
+        [load, router, t, tApi]
     );
 
     const turnOff = async () => {
@@ -117,6 +121,7 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
 
         toast.success(t("auto.turnedOff"));
         await load();
+        router.refresh();
     };
 
     const brand = cardBrandLabel(auto?.cardBrand ?? null);
