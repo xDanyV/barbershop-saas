@@ -44,15 +44,18 @@ export async function expireUnconfirmedAppointments(now = new Date()) {
     return { expired: updated.count };
 }
 
-// Vencimiento de suscripciones manuales (las de Stripe / Mercado Pago las actualizará su webhook):
-// ACTIVE o en prueba con periodo vencido -> PAST_DUE; PAST_DUE vencido hace más de la gracia -> SUSPENDED
+// Vencimiento de suscripciones, manuales y con cobro automático (un cobro aprobado extiende el periodo antes de vencer):
+// ACTIVE o en prueba con periodo vencido -> PAST_DUE; PAST_DUE vencido hace más de la gracia -> SUSPENDED.
+// Con Mercado Pago se esperan unos días más antes de PAST_DUE: el cobro y su aviso pueden tardar.
+export const AUTO_BILLING_DELAY_DAYS = 2;
+
 export async function updateExpiredSubscriptions(now = new Date()) {
     const graceLimit = new Date(now.getTime() - PAST_DUE_GRACE_DAYS * DAY_MS);
+    const autoBillingLimit = new Date(now.getTime() - AUTO_BILLING_DELAY_DAYS * DAY_MS);
 
     // Primero suspender, para que un ACTIVE recién vencido pase por PAST_DUE antes de suspenderse
     const suspended = await prisma.businessSubscription.updateMany({
         where: {
-            provider: "MANUAL",
             billingStatus: "PAST_DUE",
             currentPeriodEnd: { lt: graceLimit },
         },
@@ -63,9 +66,11 @@ export async function updateExpiredSubscriptions(now = new Date()) {
 
     const pastDue = await prisma.businessSubscription.updateMany({
         where: {
-            provider: "MANUAL",
             billingStatus: { in: ["ACTIVE", "TRIALING"] },
-            currentPeriodEnd: { lt: now },
+            OR: [
+                { provider: { not: "MERCADO_PAGO" }, currentPeriodEnd: { lt: now } },
+                { provider: "MERCADO_PAGO", currentPeriodEnd: { lt: autoBillingLimit } },
+            ],
         },
         data: {
             billingStatus: "PAST_DUE",

@@ -16,24 +16,32 @@ export const paymentSelect = {
     periodStart: true,
     periodEnd: true,
     note: true,
+    providerPaymentId: true,
     voidedAt: true,
     createdAt: true,
 } as const;
 
-// Registra un pago recibido por fuera de la plataforma y extiende la membresía
+// Registra un pago y extiende la membresía: lo captura el administrador o llega cobrado de Mercado Pago
+// (sin recordedById y con providerPaymentId). Devuelve null si ese pago de Mercado Pago ya estaba guardado.
 export async function recordPayment(data: {
     businessId: string;
-    recordedById: string;
+    recordedById: string | null;
     amountCents: number;
     method: PaymentMethod;
     months: number;
     paidAt: string;
     note?: string | null;
+    providerPaymentId?: string | null;
 }) {
-    const { businessId, recordedById, amountCents, method, months, paidAt, note } = data;
+    const { businessId, recordedById, amountCents, method, months, paidAt, note, providerPaymentId } = data;
 
     const payment = await prisma.$transaction(async (tx) => {
         await lockKeys(tx, `billing:${businessId}`);
+
+        if (providerPaymentId) {
+            const existing = await tx.businessPayment.findUnique({ where: { providerPaymentId }, select: { id: true } });
+            if (existing) return null;
+        }
 
         const business = await tx.business.findUnique({
             where: { id: businessId },
@@ -80,7 +88,7 @@ export async function recordPayment(data: {
             targetType: "business",
             targetId: businessId,
             targetLabel: business.name,
-            metadata: { amountCents, months },
+            metadata: providerPaymentId ? { amountCents, months, provider: "MERCADO_PAGO" } : { amountCents, months },
         });
 
         return tx.businessPayment.create({
@@ -94,6 +102,7 @@ export async function recordPayment(data: {
                 periodStart,
                 periodEnd,
                 note: note || null,
+                providerPaymentId: providerPaymentId || null,
                 previousPeriodEnd,
                 previousStatus,
             },

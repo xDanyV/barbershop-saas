@@ -1074,7 +1074,9 @@
             "canceled": "Your membership is canceled: your page is hidden and you are not taking bookings.",
             "pending": "Your barbershop is not taking bookings until your first payment is recorded.",
             "action": "See how to pay",
-            "deactivated": "Your barbershop was deactivated by the platform: your page is hidden and you are not taking bookings. Contact us for more information."
+            "deactivated": "Your barbershop was deactivated by the platform: your page is hidden and you are not taking bookings. Contact us for more information.",
+            "addCard": "You're on your free trial. Add your card so your shop keeps running when it ends.",
+            "addCardAction": "Add card"
         },
         "card": {
             "title": "Membership",
@@ -1087,7 +1089,9 @@
             "history": "Payment history",
             "loading": "Loading...",
             "noPayments": "No payments recorded yet.",
-            "paidOn": "Paid on {date}"
+            "paidOn": "Paid on {date}",
+            "autoMethod": "Card · automatic charge",
+            "otherWays": "Other ways to pay"
         },
         "admin": {
             "title": "Memberships",
@@ -1135,7 +1139,46 @@
                 "void": "Could not void the payment.",
                 "voidChanged": "The membership changed after this payment. Fix it with \"Adjust\".",
                 "adjust": "Could not update the membership."
-            }
+            },
+            "autoBilling": "Automatic charge · card •••• {last4}",
+            "manualBilling": "Manual payment",
+            "manualOnlyLabel": "Manual payment only",
+            "price": "Monthly price (MXN)",
+            "priceAutoHint": "Automatic charge is on: future charges use this price.",
+            "endsAutoHint": "Automatic charge is on: Mercado Pago keeps charging on its date and each charge adds a month to this date.",
+            "manualOnly": "Manual payment only",
+            "manualOnlyHint": "No card is requested and you record their payments here. Automatic charge is turned off if it was on.",
+            "manualOnlyWarning": "Saving turns off their automatic charge and their card won't be charged anymore."
+        },
+        "auto": {
+            "title": "Automatic renewal",
+            "on": "On",
+            "off": "Off",
+            "onDescription": "{price} is charged to your {card} every month. You can turn it off anytime.",
+            "yourCard": "card",
+            "nextCharge": "Next charge: {date}.",
+            "changeCard": "Change card",
+            "turnOff": "Turn off renewal",
+            "turningOff": "Turning off...",
+            "turnOffConfirm": "You won't be charged monthly anymore. Your shop stays active until {date}; after that it stops taking bookings until you pay or turn renewal back on.",
+            "turnedOff": "Automatic renewal turned off",
+            "offTrialDescription": "Add your card and {price} a month is charged when your free trial ends. Nothing is charged today and you can turn it off anytime.",
+            "offDescription": "Add your card and {price} a month is charged when your period ends. If it already ended, the first charge is today. You can turn it off anytime.",
+            "addCard": "Add card",
+            "saveNewCard": "Save card",
+            "turnOn": "Turn on renewal",
+            "cancel": "Cancel",
+            "saved": "Card saved. Automatic renewal is on.",
+            "loadingForm": "Loading the payment form...",
+            "formError": "The payment form could not load. Try again later.",
+            "secureNote": "Your card details go to Mercado Pago. Snipo never sees or stores them.",
+            "errors": {
+                "save": "The card could not be saved. Try again.",
+                "turnOff": "Renewal could not be turned off. Try again."
+            },
+            "turnOffTitle": "Turn off renewal?",
+            "confirmTurnOff": "Yes, turn off",
+            "keepOn": "Keep it on"
         }
     },
     "Platform": {
@@ -1190,7 +1233,9 @@
                 "business_activated": "Business activated",
                 "business_deactivated": "Business deactivated",
                 "admin_created": "Administrator created",
-                "password_reset_link_created": "Password link created"
+                "password_reset_link_created": "Password link created",
+                "auto_billing_started": "Automatic charge turned on",
+                "auto_billing_canceled": "Automatic charge turned off"
             }
         }
     },
@@ -1302,7 +1347,10 @@
         "NOT_ALLOWED": "You do not have permission to do this.",
         "NOT_FOUND": "We could not find that. It may no longer exist.",
         "VALIDATION": "Check the details and try again.",
-        "INVALID_PHONE": "Enter a 10-digit Mexican phone number."
+        "INVALID_PHONE": "Enter a 10-digit Mexican phone number.",
+        "CARD_REJECTED": "Mercado Pago did not accept the card. Check the details or use another one.",
+        "PAYMENT_PROVIDER_UNAVAILABLE": "Mercado Pago is not responding. Try again in a few minutes.",
+        "MANUAL_BILLING_ONLY": "Your shop pays manually. Contact us if you want to change it."
     },
     "OwnerHome": {
         "title": "Home",

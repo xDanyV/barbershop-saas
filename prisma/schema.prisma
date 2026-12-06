@@ -120,6 +120,13 @@ model BusinessSubscription {
   providerCustomerId     String?
   providerSubscriptionId String?
   providerPriceId        String?
+  // Estado de la suscripción en Mercado Pago: authorized, paused, cancelled o pending
+  providerStatus         String?
+  // Tarjeta con la que cobra Mercado Pago, para mostrársela al dueño ("visa", "3764")
+  cardBrand              String?
+  cardLastFour           String?
+  // Preferencia del administrador: esta barbería paga por fuera y no se le ofrece el cobro con tarjeta
+  manualOnly             Boolean @default(false)
 
   currentPeriodStart DateTime?
   currentPeriodEnd   DateTime?
@@ -339,7 +346,7 @@ enum PaymentMethod {
   OTHER
 }
 
-// Pago recibido por fuera de la plataforma y registrado por el administrador.
+// Pago de la membresía: registrado por el administrador o cobrado por Mercado Pago.
 // Guarda cómo estaba la membresía para poder anular una captura equivocada.
 model BusinessPayment {
   id         String   @id @default(uuid())
@@ -358,8 +365,12 @@ model BusinessPayment {
   previousPeriodEnd DateTime?
   previousStatus    BusinessBillingStatus
 
-  recordedById String
-  recordedBy   User   @relation(fields: [recordedById], references: [id])
+  // Vacío cuando el pago lo cobró Mercado Pago
+  recordedById String?
+  recordedBy   User?   @relation(fields: [recordedById], references: [id])
+
+  // Id del pago en Mercado Pago: el mismo aviso puede llegar varias veces y el pago se guarda una sola
+  providerPaymentId String? @unique
 
   voidedAt  DateTime?
   createdAt DateTime  @default(now())

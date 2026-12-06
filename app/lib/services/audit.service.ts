@@ -11,10 +11,13 @@ export type AuditAction =
     | "barber_updated"
     | "business_activated"
     | "business_deactivated"
-    | "password_reset_link_created";
+    | "password_reset_link_created"
+    | "auto_billing_started"
+    | "auto_billing_canceled";
 
 type AuditEntry = {
-    actorId: string;
+    // Vacío cuando lo hizo el sistema (p. ej. un cobro de Mercado Pago)
+    actorId: string | null;
     action: AuditAction;
     targetType: "business" | "user" | "settings";
     targetId?: string;
