@@ -756,14 +756,47 @@
             "start": "Crear mi barbería"
         },
         "hero": {
-            "title": "Citas en línea para tu barbería",
-            "lead": "Tus clientes eligen barbero, servicio y hora desde el teléfono. Tú recibes la cita lista en tu agenda. 150 pesos al mes.",
+            "lineA": "Cita a las",
+            "lineB": "sin llamadas.",
+            "slotLabel": "Siguiente hora libre, hora de Tijuana: {time}",
+            "lead": "Tus clientes eligen barbero, servicio y hora desde el teléfono, y la cita cae sola en tu agenda. Desde 100 pesos al mes.",
             "primary": "Crear mi barbería",
             "secondary": "Ya tengo cuenta"
         },
+        "how": {
+            "title": "Diez minutos y listo",
+            "stages": {
+                "setup": {
+                    "time": "10 minutos",
+                    "text": "Primero registras servicios, precios, horario y descanso."
+                },
+                "share": {
+                    "time": "Un mensaje",
+                    "text": "Luego compartes tu enlace o tu QR por WhatsApp, Instagram o en el mostrador."
+                },
+                "book": {
+                    "time": "Todos los días",
+                    "text": "Después las citas llegan solas, y nadie reserva una hora ocupada."
+                }
+            }
+        },
+        "showcase": {
+            "title": "Escribe el nombre de tu barbería",
+            "placeholder": "Nombre de tu barbería",
+            "initial": "Barbería Calle Segunda",
+            "fallback": "tu-barberia",
+            "yourLink": "Tu enlace",
+            "text": "Así queda tu página. Imprime el QR para el mostrador y pruébala: elige una hora.",
+            "examplesLabel": "Otros ejemplos",
+            "examples": {
+                "a": "Barbería El Bigote",
+                "b": "La Navaja de Otay",
+                "c": "Fade House Playas"
+            },
+            "qrAlt": "Código QR de tu página de reservas"
+        },
         "demo": {
             "label": "Ejemplo",
-            "shop": "Barbería Calle Segunda",
             "area": "Zona Centro, Tijuana",
             "chooseDay": "Elige el día",
             "chooseTime": "Elige la hora",
@@ -786,82 +819,54 @@
             "again": "Elegir otra hora",
             "ownerTitle": "Agenda de hoy",
             "ownerNote": "Así la ve el barbero",
-            "setupTitle": "Tu página",
-            "setupItems": {
-                "services": "3 servicios",
-                "hours": "Lun a sáb · 10:00 a 20:00",
-                "rest": "Descanso 14:00 a 15:00",
-                "team": "2 barberos"
-            },
-            "tryIt": "Toca una hora para probarlo.",
             "you": "Tú",
             "pickFirst": "Elige una hora"
         },
-        "how": {
-            "title": "Cómo funciona",
-            "steps": {
-                "setup": {
-                    "title": "Registra tu barbería en minutos.",
-                    "text": "Agrega servicios, precios, horario, descanso y los días que no abres."
+        "tijuana": {
+            "title": "Hecho para Tijuana",
+            "rows": {
+                "time": {
+                    "title": "La hora de aquí",
+                    "text": "Los horarios siguen la hora de Tijuana, también cuando cambia el horario de verano.",
+                    "alt": "El arco de la Avenida Revolución, en la Zona Centro de Tijuana"
                 },
-                "share": {
-                    "title": "Comparte tu enlace o tu código QR.",
-                    "text": "Tus clientes lo abren desde WhatsApp, Instagram o el mostrador, sin descargar nada."
+                "pesos": {
+                    "title": "Pesos y WhatsApp",
+                    "text": "Los precios están en pesos y los enlaces de WhatsApp ya llevan el 52.",
+                    "alt": "Atardecer en Playas de Tijuana"
                 },
-                "book": {
-                    "title": "Recibe citas sin llamadas.",
-                    "text": "Cada cliente ve solo las horas libres. Dos personas nunca reservan la misma hora."
+                "english": {
+                    "title": "Español e inglés",
+                    "text": "Tus clientes de los dos lados de la línea reservan en su idioma; tú ves todo en español.",
+                    "alt": "Vista panorámica de Tijuana"
+                },
+                "team": {
+                    "title": "Tu equipo, en orden",
+                    "text": "Aprueba a tus barberos, ajusta la agenda de cada uno y marca días libres.",
+                    "alt": "Ilustración antigua de un poste de barbería"
+                },
+                "noshow": {
+                    "title": "Clientes que no llegan",
+                    "text": "Registra cada inasistencia y bloquea a quien falte seguido.",
+                    "alt": "Afeitado con navaja"
+                },
+                "page": {
+                    "title": "Tu página pública",
+                    "text": "Galería, publicaciones, reseñas y tu ubicación en el mapa, junto a tus servicios.",
+                    "alt": "Silla de barbero de 1905 en un museo"
                 }
             }
         },
-        "tijuana": {
-            "title": "Hecho para Tijuana",
-            "text": "Los horarios siguen la hora de Tijuana, también cuando cambia el horario de verano. Los precios están en pesos, los enlaces de WhatsApp ya llevan el 52 y tus clientes pueden reservar en español o en inglés.",
-            "photoAlt": "Atardecer en Playas de Tijuana",
-            "cityAlt": "Vista panorámica de Tijuana"
-        },
-        "team": {
-            "title": "Tu equipo, en orden",
-            "text": "Aprueba a tus barberos, ajusta la agenda de cada uno, marca días libres y registra cuando un cliente no llega. Tu página pública suma galería, publicaciones y tu ubicación.",
-            "poleAlt": "Ilustración antigua de un poste de barbería",
-            "razorAlt": "Afeitado con navaja"
-        },
         "pricing": {
             "title": "Precio",
-            "plansGroup": "Planes mensuales",
-            "founder": {
-                "name": "Plan Fundador",
-                "text": "Para las primeras barberías que se unan."
-            },
-            "basic": {
-                "name": "Plan Básico",
-                "text": "Todas las funciones para tu barbería."
-            },
-            "includedGroup": "Incluido en ambos",
-            "included": {
-                "page": {
-                    "name": "Página pública con código QR",
-                    "text": "Tu perfil, servicios, equipo y galería."
-                },
-                "bookings": {
-                    "name": "Citas ilimitadas",
-                    "text": "Sin cobro por cita ni por cliente."
-                },
-                "team": {
-                    "name": "Barberos de tu equipo",
-                    "text": "Cada uno con su agenda y sus servicios."
-                },
-                "setup": {
-                    "name": "Instalación",
-                    "text": "Sin costo de alta."
-                }
-            },
-            "perMonth": "/mes",
-            "free": "Incluido",
-            "noCost": "$0"
+            "lineA": "Todo incluido por",
+            "lineB": "al mes.",
+            "text": "Página pública con QR, citas ilimitadas, todos tus barberos y sin costo de alta. Los primeros 30 días son gratis.",
+            "founder": "Plan Fundador: {price} al mes para las primeras barberías que se unan.",
+            "button": "Crear mi barbería"
         },
         "faq": {
-            "title": "Preguntas",
+            "title": "Lo que nos preguntan",
             "items": {
                 "app": {
                     "q": "¿Mis clientes necesitan descargar una app?",
@@ -894,12 +899,12 @@
             }
         },
         "cta": {
-            "text": "Configura tu barbería hoy y comparte tu enlace con tus clientes mañana temprano.",
-            "button": "Crear mi barbería",
-            "login": "Entrar"
+            "lineA": "Tu próxima cita,",
+            "lineB": "sin llamadas.",
+            "text": "Configura tu barbería hoy y comparte tu enlace mañana temprano.",
+            "button": "Crear mi barbería"
         },
         "footer": {
-            "about": "Citas en línea para barberías de Tijuana",
             "links": {
                 "how": "Cómo funciona",
                 "pricing": "Precio",
@@ -908,7 +913,7 @@
                 "privacy": "Privacidad",
                 "terms": "Términos"
             },
-            "rights": "© {year}",
+            "rights": "© {year} Snipo · Citas en línea para barberías de Tijuana",
             "credits": "Fotos"
         }
     },
