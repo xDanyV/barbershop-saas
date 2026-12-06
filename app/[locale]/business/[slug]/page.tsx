@@ -39,7 +39,6 @@ export async function generateMetadata({ params }: BusinessPageProps): Promise<M
     const t = await getTranslations({ locale, namespace: "BusinessPage.meta" });
     const title = t("title", { name: business.name });
     const description = business.description || t("description", { name: business.name });
-    const image = business.coverUrl || business.logoUrl;
 
     return {
         title,
@@ -51,7 +50,7 @@ export async function generateMetadata({ params }: BusinessPageProps): Promise<M
             title,
             description,
             url: `/${locale}/business/${business.slug}`,
-            images: image ? [{ url: image }] : [{ url: "/og.png", width: 1200, height: 630 }],
+            // La imagen la genera opengraph-image.tsx: nombre, calificación, foto y enlace corto
         },
     };
 }
