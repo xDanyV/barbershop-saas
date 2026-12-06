@@ -25,7 +25,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   // El nombre se lee aquí para que el menú de cuenta llegue completo, sin aparecer después
   const userId = headerList.get("x-user-id");
-  const user = userId ? await prisma.user.findUnique({ where: { id: userId }, select: { name: true } }) : null;
+  const user = userId ? await prisma.user.findUnique({ where: { id: userId }, select: { name: true, barberProfile: { select: { profileImageUrl: true } } } }) : null;
 
   const t = await getTranslations("States");
   const locale = await getLocale();
@@ -39,7 +39,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       >
         {t("skipToContent")}
       </a>
-      <DashboardNavbar role={userRole} userName={user?.name ?? null} />
+      <DashboardNavbar role={userRole} userName={user?.name ?? null} userPhoto={user?.barberProfile?.profileImageUrl ?? null} />
       {termsPending && <TermsPrompt />}
       {ownerBusinessId && <BillingBanner businessId={ownerBusinessId} />}
 
