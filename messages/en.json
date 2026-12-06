@@ -1148,7 +1148,7 @@
             "endsAutoHint": "Automatic charge is on: Mercado Pago keeps charging on its date and each charge adds a month to this date.",
             "manualOnly": "Manual payment only",
             "manualOnlyHint": "No card is requested and you record their payments here. Automatic charge is turned off if it was on.",
-            "manualOnlyConfirm": "This shop has automatic charge. Saving turns it off and their card won't be charged anymore. Continue?"
+            "manualOnlyWarning": "Saving turns off their automatic charge and their card won't be charged anymore."
         },
         "auto": {
             "title": "Automatic renewal",
@@ -1160,7 +1160,7 @@
             "changeCard": "Change card",
             "turnOff": "Turn off renewal",
             "turningOff": "Turning off...",
-            "turnOffConfirm": "Turn off automatic renewal? You won't be charged again. Your shop stays active until the end of your current period.",
+            "turnOffConfirm": "You won't be charged monthly anymore. Your shop stays active until {date}; after that it stops taking bookings until you pay or turn renewal back on.",
             "turnedOff": "Automatic renewal turned off",
             "offTrialDescription": "Add your card and {price} a month is charged when your free trial ends. Nothing is charged today and you can turn it off anytime.",
             "offDescription": "Add your card and {price} a month is charged when your period ends. If it already ended, the first charge is today. You can turn it off anytime.",
@@ -1175,7 +1175,10 @@
             "errors": {
                 "save": "The card could not be saved. Try again.",
                 "turnOff": "Renewal could not be turned off. Try again."
-            }
+            },
+            "turnOffTitle": "Turn off renewal?",
+            "confirmTurnOff": "Yes, turn off",
+            "keepOn": "Keep it on"
         }
     },
     "Platform": {

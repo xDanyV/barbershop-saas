@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import toast from "react-hot-toast";
 import { brandFontClasses } from "@/[locale]/brand";
 import { formatPriceFromCents, getBillingPlan } from "@/lib/billing/pricing";
+import BrandDialog, { brandPrimaryButton } from "@/[locale]/components/BrandDialog";
 import CardForm from "./CardForm";
 
 type Props = {
@@ -57,6 +58,7 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
     const [data, setData] = useState<Data | null>(null);
     const [showForm, setShowForm] = useState(false);
     const [turningOff, setTurningOff] = useState(false);
+    const [confirmOff, setConfirmOff] = useState(false);
 
     const load = useCallback(async () => {
         const result = await fetch("/api/protected/businesses/me/payments")
@@ -109,7 +111,6 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
     );
 
     const turnOff = async () => {
-        if (!window.confirm(t("auto.turnOffConfirm"))) return;
         setTurningOff(true);
         const res = await fetch("/api/protected/businesses/me/subscription", { method: "DELETE" }).catch(() => null);
         setTurningOff(false);
@@ -119,6 +120,7 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
             return;
         }
 
+        setConfirmOff(false);
         toast.success(t("auto.turnedOff"));
         await load();
         router.refresh();
@@ -186,7 +188,7 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={turnOff}
+                                        onClick={() => setConfirmOff(true)}
                                         disabled={turningOff}
                                         className="min-h-11 px-4 text-(length:--step-small) font-semibold underline underline-offset-4 disabled:opacity-50"
                                     >
@@ -263,6 +265,29 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
                         </li>
                     ))}
                 </ul>
+            )}
+
+            {confirmOff && (
+                <BrandDialog
+                    title={t("auto.turnOffTitle")}
+                    subtitle={t("auto.turnOffConfirm", { date: subscriptionEndsAt ? formatDate(subscriptionEndsAt) : "—" })}
+                    closeLabel={t("auto.keepOn")}
+                    onClose={() => !turningOff && setConfirmOff(false)}
+                >
+                    <div className="flex flex-col gap-3 sm:flex-row-reverse">
+                        <button type="button" onClick={turnOff} disabled={turningOff} className={brandPrimaryButton}>
+                            {turningOff ? t("auto.turningOff") : t("auto.confirmTurnOff")}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setConfirmOff(false)}
+                            disabled={turningOff}
+                            className="inline-flex min-h-12 w-full items-center justify-center border border-(--brand-surface) px-6 font-semibold transition-colors hover:border-(--brand-ink) disabled:opacity-50"
+                        >
+                            {t("auto.keepOn")}
+                        </button>
+                    </div>
+                </BrandDialog>
             )}
         </section>
     );

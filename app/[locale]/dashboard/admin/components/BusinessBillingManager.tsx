@@ -427,7 +427,6 @@ function AdjustDialog({ business, onClose, onDone }: { business: BusinessItem; o
 
     const submit = async (e: FormEvent) => {
         e.preventDefault();
-        if (manualOnly && autoBilling && !window.confirm(t("admin.manualOnlyConfirm"))) return;
         setSaving(true);
 
         try {
@@ -509,6 +508,9 @@ function AdjustDialog({ business, onClose, onDone }: { business: BusinessItem; o
                     <span>
                         <span className="block font-semibold">{t("admin.manualOnly")}</span>
                         <span className="block text-(length:--step-small) text-(--brand-muted)">{t("admin.manualOnlyHint")}</span>
+                        {manualOnly && autoBilling && (
+                            <span className="mt-1 block text-(length:--step-small) font-semibold text-[#b8431f]">{t("admin.manualOnlyWarning")}</span>
+                        )}
                     </span>
                 </label>
 
