@@ -1178,7 +1178,8 @@
             },
             "turnOffTitle": "¿Apagar la renovación?",
             "confirmTurnOff": "Sí, apagar",
-            "keepOn": "Mantener encendida"
+            "keepOn": "Mantener encendida",
+            "chargePending": "Mercado Pago está procesando tu cobro. Tu barbería sigue funcionando mientras tanto."
         }
     },
     "Platform": {

@@ -165,3 +165,11 @@ export function verifyWebhookSignature(params: {
     const b = Buffer.from(v1, "hex");
     return a.length === b.length && timingSafeEqual(a, b);
 }
+
+// Cobros de una suscripción, para recuperar los que no llegaron por aviso
+export async function searchAuthorizedPayments(preapprovalId: string) {
+    const data = await request<{ results?: MercadoPagoAuthorizedPayment[] }>(
+        `/authorized_payments/search?preapproval_id=${encodeURIComponent(preapprovalId)}`
+    );
+    return data.results ?? [];
+}

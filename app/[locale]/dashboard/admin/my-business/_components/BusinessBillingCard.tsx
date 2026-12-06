@@ -65,7 +65,9 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
             .then((res) => (res.ok ? res.json() : null))
             .catch(() => null);
         setData(result ?? { payments: [], instructions: null, autoBilling: null });
-    }, []);
+        // Se encontró un cobro que no había llegado: el estado y el aviso de arriba vienen del servidor
+        if (result?.reconciled > 0) router.refresh();
+    }, [router]);
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- carga inicial desde la API
@@ -175,7 +177,11 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
                                 })}
                             </p>
                             {subscriptionEndsAt && (
-                                <p className="mt-1 text-(--brand-muted)">{t("auto.nextCharge", { date: formatDate(subscriptionEndsAt) })}</p>
+                                <p className="mt-1 text-(--brand-muted)">
+                                    {billingStatus === "PAST_DUE" || billingStatus === "SUSPENDED"
+                                        ? t("auto.chargePending")
+                                        : t("auto.nextCharge", { date: formatDate(subscriptionEndsAt) })}
+                                </p>
                             )}
                             {!showForm && (
                                 <div className="mt-4 flex flex-wrap gap-2">

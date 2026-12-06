@@ -1178,7 +1178,8 @@
             },
             "turnOffTitle": "Turn off renewal?",
             "confirmTurnOff": "Yes, turn off",
-            "keepOn": "Keep it on"
+            "keepOn": "Keep it on",
+            "chargePending": "Mercado Pago is processing your charge. Your shop keeps working in the meantime."
         }
     },
     "Platform": {

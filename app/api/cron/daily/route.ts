@@ -8,11 +8,18 @@ import {
     updateExpiredSubscriptions,
 } from "@/lib/cron/tasks";
 import { purgeExpiredRateLimits } from "@/lib/rate-limit";
+import { reconcileDueAutoBilling } from "@/lib/services/subscription.service";
+
+// Antes de marcar vencidos, se recuperan los cobros de Mercado Pago cuyo aviso no llegó
+async function billing(now: Date) {
+    const autoBilling = await reconcileDueAutoBilling(now);
+    return { ...(await updateExpiredSubscriptions(now)), autoBilling };
+}
 
 const TASKS = {
     appointments: completePastAppointments,
     unconfirmed: expireUnconfirmedAppointments,
-    billing: updateExpiredSubscriptions,
+    billing,
     rateLimits: purgeExpiredRateLimits,
     reminders: sendDayReminders,
     membershipNotices: sendMembershipEndingNotices,
