@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useDemoState } from "./DemoState";
 
 // Datos de ejemplo de una barbería de muestra (no es un negocio real)
 const DAYS = ["today", "tomorrow", "thu"] as const;
@@ -26,10 +25,11 @@ const AGENDA = [
 type Day = (typeof DAYS)[number];
 type ServiceId = (typeof SERVICES)[number]["id"];
 
-// Ejemplo vivo de la página de reservas: el visitante elige día, hora y servicio y ve su cita confirmada
-export default function BookingDemo() {
+// Ejemplo vivo de la página de reservas: el visitante elige día, hora y servicio y ve su cita confirmada.
+// El nombre lo escribe el visitante en la sección de arriba, así ve su propia barbería.
+export default function BookingDemo({ shop }: { shop: string }) {
     const t = useTranslations("Landing.demo");
-    const { mode, setMode } = useDemoState();
+    const [mode, setMode] = useState<"book" | "confirmed">("book");
     const [day, setDay] = useState<Day>("today");
     const [time, setTime] = useState<string | null>(null);
     const [serviceId, setServiceId] = useState<ServiceId>("cut");
@@ -40,7 +40,7 @@ export default function BookingDemo() {
         <div data-ui className="w-full max-w-100 rounded-2xl bg-(--brand-paper) p-5 text-(--brand-ink) sm:p-6">
             <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                    <p className="text-[1.0625rem] font-semibold leading-snug">{t("shop")}</p>
+                    <p className="truncate text-[1.0625rem] font-semibold leading-snug">{shop}</p>
                     <p className="text-(length:--step-small) text-(--brand-muted)">{t("area")}</p>
                 </div>
                 <span className="shrink-0 rounded-full bg-(--brand-surface) px-2.5 py-1 text-(length:--step-small) text-(--brand-muted)">
@@ -48,22 +48,8 @@ export default function BookingDemo() {
                 </span>
             </div>
 
-            {/* Los tres estados ocupan la misma celda: el alto no salta y se cruzan con un fundido suave */}
+            {/* Los dos estados ocupan la misma celda: el alto no salta y se cruzan con un fundido suave */}
             <div className="mt-6 grid">
-            <Pane active={mode === "setup"}>
-                    <p className="text-(length:--step-small) font-semibold text-(--brand-muted)">{t("setupTitle")}</p>
-                    <ul className="mt-3 space-y-2">
-                        {(["services", "hours", "rest", "team"] as const).map((key) => (
-                            <li key={key} className="rounded-xl bg-(--brand-bg) px-4 py-3 text-[0.9375rem]">
-                                {t(`setupItems.${key}`)}
-                            </li>
-                        ))}
-                    </ul>
-                    <p className="mt-4 truncate text-(length:--step-small) text-(--brand-muted)">
-                        /es/business/barberia-calle-segunda
-                    </p>
-            </Pane>
-
             <Pane active={mode === "book"}>
                     <p className="text-(length:--step-small) font-semibold text-(--brand-muted)">{t("chooseDay")}</p>
                     <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label={t("chooseDay")}>

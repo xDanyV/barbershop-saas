@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
         id: "/",
         name: `${BRAND_NAME}: citas de barbería`,
         short_name: BRAND_NAME,
-        description: "Reserva y administra las citas de tu barbería en Tijuana.",
+        description: "Reserva y administra las citas de tu barbería desde el teléfono.",
         lang: "es-MX",
         start_url: "/es/dashboard",
         scope: "/",

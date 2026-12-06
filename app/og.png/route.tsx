@@ -20,7 +20,7 @@ export function GET() {
                 </div>
                 <div style={{ display: "flex", flexDirection: "column" }}>
                     <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -2 }}>Citas en línea para tu barbería</div>
-                    <div style={{ marginTop: 28, fontSize: 36, color: "#a9b7bc" }}>{`${BRAND_DOMAIN} · Tijuana, Baja California`}</div>
+                    <div style={{ marginTop: 28, fontSize: 36, color: "#a9b7bc" }}>{`${BRAND_DOMAIN} · Baja California, México`}</div>
                 </div>
             </div>
         ),

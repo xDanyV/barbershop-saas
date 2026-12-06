@@ -736,12 +736,12 @@
         "reviewCount": "{count, plural, one {# review} other {# reviews}}"
     },
     "Metadata": {
-        "title": "Barbershop appointments in Tijuana",
-        "description": "Book and manage your barbershop appointments in Tijuana."
+        "title": "Online booking for your barbershop",
+        "description": "Book and manage your barbershop appointments from your phone."
     },
     "ComingSoon": {
         "headline": "Opening\nsoon",
-        "lead": "We are getting online booking ready for Tijuana barbershops. Check back in a few days.",
+        "lead": "We are getting online booking ready for barbershops in Mexico. Check back in a few days.",
         "home": "Try again",
         "cardLabel": "Booking confirmed",
         "cardDetail": "Tuesday · Haircut · $150"
@@ -749,22 +749,36 @@
     "Landing": {
         "nav": {
             "how": "How it works",
-            "tijuana": "Tijuana",
+            "features": "Features",
             "pricing": "Pricing",
             "faq": "Questions",
             "login": "Sign in",
             "start": "Set up my barbershop"
         },
         "hero": {
-            "title": "Online booking for your barbershop",
-            "lead": "Your clients choose a barber, a service and a time from their phone. You get the appointment in your schedule. 150 pesos a month.",
+            "lineA": "Booked for",
+            "lineB": "no phone calls.",
+            "slotLabel": "Next free time: {time}",
+            "lead": "Your clients choose a barber, a service and a time from their phone, and the booking lands in your schedule.",
             "primary": "Set up my barbershop",
-            "secondary": "I already have an account"
+            "tickerLabel": "Bookings landing in the schedule",
+            "booked": "Booked"
+        },
+        "showcase": {
+            "title": "Type your barbershop's name",
+            "placeholder": "Your barbershop's name",
+            "initial": "Barbería Calle Segunda",
+            "text": "This is your booking page. Try it: pick a time and confirm.",
+            "stepsTitle": "How it works",
+            "steps": {
+                "setup": "Add services, prices and opening hours in ten minutes.",
+                "share": "Share your link on WhatsApp, Instagram or at the counter.",
+                "book": "Bookings arrive on their own, and nobody books a taken slot."
+            }
         },
         "demo": {
             "label": "Sample",
-            "shop": "Barbería Calle Segunda",
-            "area": "Zona Centro, Tijuana",
+            "area": "Zona Centro",
             "chooseDay": "Pick a day",
             "chooseTime": "Pick a time",
             "chooseService": "Service",
@@ -786,82 +800,55 @@
             "again": "Pick another time",
             "ownerTitle": "Today's schedule",
             "ownerNote": "What the barber sees",
-            "setupTitle": "Your page",
-            "setupItems": {
-                "services": "3 services",
-                "hours": "Mon to Sat · 10:00 to 20:00",
-                "rest": "Break 14:00 to 15:00",
-                "team": "2 barbers"
-            },
-            "tryIt": "Tap a time to try it.",
             "you": "You",
             "pickFirst": "Pick a time"
         },
-        "how": {
-            "title": "How it works",
-            "steps": {
-                "setup": {
-                    "title": "Set up your barbershop in minutes.",
-                    "text": "Add services, prices, opening hours, your break and the days you are closed."
+        "features": {
+            "title": "Made for Mexico",
+            "lead": "Built for the neighborhood barbershop: pesos, WhatsApp and local time.",
+            "rows": {
+                "time": {
+                    "title": "Local time",
+                    "text": "Schedules follow local time, including the daylight saving change.",
+                    "alt": "Colorful buildings among palm trees in a Baja California city"
                 },
-                "share": {
-                    "title": "Share your link or your QR code.",
-                    "text": "Clients open it from WhatsApp, Instagram or your counter, with nothing to download."
+                "pesos": {
+                    "title": "Pesos and WhatsApp",
+                    "text": "Prices are in pesos and WhatsApp links already include the 52.",
+                    "alt": "Downtown Tecate street with shops and hills behind"
                 },
-                "book": {
-                    "title": "Get bookings without phone calls.",
-                    "text": "Each client only sees free times. Two people can never book the same slot."
+                "english": {
+                    "title": "Spanish and English",
+                    "text": "Clients book in their language; you see everything in Spanish.",
+                    "alt": "A Baja California city lit up at night"
+                },
+                "team": {
+                    "title": "Your team, in order",
+                    "text": "Approve your barbers, adjust each one's schedule and block days off.",
+                    "alt": "Ensenada street with shops and palm trees"
+                },
+                "noshow": {
+                    "title": "Clients who don't show",
+                    "text": "Record every no-show and block anyone who keeps missing.",
+                    "alt": "White wall in Mexicali reading Más amor por favor"
+                },
+                "page": {
+                    "title": "Your public page",
+                    "text": "Gallery, posts, reviews and your location on the map, next to your services.",
+                    "alt": "Bridge over the creek in Ensenada"
                 }
             }
         },
-        "tijuana": {
-            "title": "Made for Tijuana",
-            "text": "Schedules follow Tijuana time, including the daylight saving change. Prices are in pesos, WhatsApp links already include the 52, and your clients can book in Spanish or in English.",
-            "photoAlt": "Sunset at Playas de Tijuana",
-            "cityAlt": "Panoramic view of Tijuana"
-        },
-        "team": {
-            "title": "Your team, in order",
-            "text": "Approve your barbers, adjust each one's schedule, block days off and record when a client does not show up. Your public page adds a gallery, posts and your location.",
-            "poleAlt": "Antique illustration of a barber pole",
-            "razorAlt": "Straight razor shave"
-        },
         "pricing": {
             "title": "Pricing",
-            "plansGroup": "Monthly plans",
-            "founder": {
-                "name": "Founder plan",
-                "text": "For the first barbershops to join."
-            },
-            "basic": {
-                "name": "Basic plan",
-                "text": "Every feature for your barbershop."
-            },
-            "includedGroup": "Included in both",
-            "included": {
-                "page": {
-                    "name": "Public page with QR code",
-                    "text": "Your profile, services, team and gallery."
-                },
-                "bookings": {
-                    "name": "Unlimited bookings",
-                    "text": "No fee per booking or per client."
-                },
-                "team": {
-                    "name": "Barbers on your team",
-                    "text": "Each with their own schedule and services."
-                },
-                "setup": {
-                    "name": "Setup",
-                    "text": "No sign-up fee."
-                }
-            },
-            "perMonth": "/mo",
-            "free": "Included",
-            "noCost": "$0"
+            "lineA": "Everything for",
+            "lineB": "a month.",
+            "text": "Public page, unlimited bookings, all your barbers and no sign-up fee. The first 30 days are free.",
+            "founder": "Founder plan: {price} a month for the first barbershops to join.",
+            "button": "Set up my barbershop"
         },
         "faq": {
-            "title": "Questions",
+            "title": "What owners ask",
             "items": {
                 "app": {
                     "q": "Do my clients need to download an app?",
@@ -894,12 +881,12 @@
             }
         },
         "cta": {
-            "text": "Set up your barbershop today and share your link with your clients tomorrow morning.",
-            "button": "Set up my barbershop",
-            "login": "Sign in"
+            "lineA": "Your next booking,",
+            "lineB": "no phone calls.",
+            "text": "Set up your barbershop today and share your link tomorrow morning.",
+            "button": "Set up my barbershop"
         },
         "footer": {
-            "about": "Online booking for Tijuana barbershops",
             "links": {
                 "how": "How it works",
                 "pricing": "Pricing",
@@ -908,8 +895,7 @@
                 "privacy": "Privacy",
                 "terms": "Terms"
             },
-            "rights": "© {year}",
-            "credits": "Photos"
+            "rights": "© {year} Snipo · Online booking for barbershops in Mexico"
         }
     },
     "Legal": {

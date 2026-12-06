@@ -1,292 +1,175 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "../../../../i18n/routing";
-import BrandMark from "@/[locale]/components/BrandMark";
 import { BILLING_PLANS } from "@/lib/billing/pricing";
 import { brandFontClasses } from "../../brand";
-import BookingDemo from "./BookingDemo";
-import { DemoStateProvider } from "./DemoState";
-import HowItWorks from "./HowItWorks";
+import BookingTicker from "./BookingTicker";
+import FaqList from "./FaqList";
+import FeatureScroller from "./FeatureScroller";
+import FooterName from "./FooterName";
+import LandingNav from "./LandingNav";
+import NameShowcase from "./NameShowcase";
+import NextSlot from "./NextSlot";
+import PriceCounter from "./PriceCounter";
 import Reveal from "./Reveal";
-import LocaleSwitch from "@/[locale]/components/LocaleSwitch";
 
-// Fotos de colecciones abiertas (se acreditan en el pie). Muestran Tijuana y el oficio, nunca a un cliente real.
-const CREDITS = [
-    { title: "Sunset Playas de Tijuana", author: "Cbojorquez75", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", url: "https://commons.wikimedia.org/w/index.php?curid=41451914" },
-    { title: "Tijuana skyline", author: "Urbaner44", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", url: "https://commons.wikimedia.org/w/index.php?curid=104910998" },
-    { title: "Barber Pole", author: "Elisabeth Fulda", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", url: "https://commons.wikimedia.org/w/index.php?curid=82159399" },
-    { title: "Shaving with a Wacker straight razor", author: "Frank Schulenburg", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", url: "https://commons.wikimedia.org/w/index.php?curid=32725078" },
-];
+// Fotos de ciudades de Baja California, todas CC0 o dominio público (no piden crédito). Nunca muestran a un cliente real.
+const ROWS = [
+    { key: "time", src: "/landing/zona-rio.jpg", position: "object-[45%_50%]" },
+    { key: "pesos", src: "/landing/tecate-centro.jpg", position: "object-[62%_60%]" },
+    { key: "english", src: "/landing/ciudad-de-noche.jpg", position: "object-[50%_62%]" },
+    { key: "team", src: "/landing/ensenada-calle.jpg", position: "object-[30%_60%]" },
+    { key: "noshow", src: "/landing/mexicali-muro.jpg", position: "object-[50%_55%]" },
+    { key: "page", src: "/landing/ensenada-puente.jpg", position: "object-[50%_60%]" },
+] as const;
 
 const FAQ_KEYS = ["app", "team", "closed", "double", "noshow", "english", "pay"] as const;
-const INCLUDED_KEYS = ["page", "bookings", "team", "setup"] as const;
 
-const sectionSpace = "mt-[clamp(6rem,16vh,11rem)]";
+const primaryButton =
+    "inline-flex min-h-12 items-center justify-center whitespace-nowrap bg-(--brand-ink) px-6 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px";
 
 export default async function LandingPage({ locale }: { locale: string }) {
     const t = await getTranslations({ locale, namespace: "Landing" });
     const year = new Date().getFullYear();
-
-    const plans = [
-        { key: "founder" as const, cents: BILLING_PLANS.FOUNDER.monthlyPriceCents },
-        { key: "basic" as const, cents: BILLING_PLANS.BASIC.monthlyPriceCents },
-    ];
+    const founderPrice = `$${BILLING_PLANS.FOUNDER.monthlyPriceCents / 100}`;
 
     const navLinks = [
         { href: "#como-funciona", label: t("nav.how") },
-        { href: "#tijuana", label: t("nav.tijuana") },
+        { href: "#funciones", label: t("nav.features") },
         { href: "#precio", label: t("nav.pricing") },
         { href: "#preguntas", label: t("nav.faq") },
     ];
 
-    return (
-        <div className={`brand ${brandFontClasses} min-h-svh`}>
-            <DemoStateProvider>
-                <div className="lg:grid lg:grid-cols-[minmax(0,47%)_minmax(0,1fr)]">
-                    {/* Mitad fija (escritorio): la página de reservas de ejemplo, siempre a la vista */}
-                    <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-svh lg:p-5">
-                        <div className="flex h-full flex-col bg-(--brand-field) p-8 text-(--brand-field-ink) xl:p-12 [@media(max-height:820px)]:p-6">
-                            <BrandMark
-                                iconClassName="h-9 w-9 bg-(--brand-field-ink) text-(--brand-field)"
-                                iconSize={18}
-                            />
-                            {/* Si la ventana es baja, el ejemplo se desplaza dentro del panel en lugar de cortarse */}
-                            <div className="flex min-h-0 flex-1 overflow-y-auto py-4">
-                                <div className="m-auto w-full max-w-[400px] [@media(min-height:741px)_and_(max-height:860px)]:zoom-[0.88] [@media(min-height:641px)_and_(max-height:740px)]:zoom-[0.78] [@media(max-height:640px)]:zoom-[0.66]">
-                                    <BookingDemo />
-                                </div>
-                            </div>
-                            <p className="text-(length:--step-small) text-(--brand-field-muted)">{t("demo.tryIt")}</p>
-                        </div>
-                    </aside>
+    const rows = ROWS.map((row) => ({
+        ...row,
+        title: t(`features.rows.${row.key}.title`),
+        text: t(`features.rows.${row.key}.text`),
+        alt: t(`features.rows.${row.key}.alt`),
+    }));
 
-                    {/* Columna de lectura */}
-                    <div className="min-w-0 px-5 sm:px-8 lg:px-14 xl:px-20">
-                        <header className="flex items-center justify-between gap-4 py-5 lg:justify-end lg:py-8">
-                            <span className="lg:hidden">
-                                <BrandMark
-                                    iconClassName="h-9 w-9 bg-(--brand-ink) text-(--brand-paper)"
-                                    iconSize={18}
-                                />
+    const faq = FAQ_KEYS.map((key) => ({ q: t(`faq.items.${key}.q`), a: t(`faq.items.${key}.a`) }));
+
+    return (
+        <div className={`brand landing ${brandFontClasses} min-h-svh`}>
+            <LandingNav links={navLinks} loginLabel={t("nav.login")} startLabel={t("nav.start")} />
+
+            <main>
+                {/* La frase es el diseño: en lugar de una palabra van las siguientes horas libres, como en la página de reservas */}
+                <section className="flex flex-col justify-between gap-12 pb-8 pt-[7svh] lg:min-h-[calc(100svh-4rem)] lg:pt-[9svh]">
+                    <div className="landing-wrap w-full">
+                        <h1 className="landing-display text-[clamp(2.2rem,12vw,4rem)] sm:text-[clamp(2.2rem,9.4vw,9.5rem)]">
+                            <span className="mask-line">
+                                <span style={{ "--d": "0ms" } as React.CSSProperties}>
+                                    {t("hero.lineA")} <NextSlot />
+                                </span>
                             </span>
-                            <nav aria-label="Principal" className="flex items-center gap-5 text-[0.9375rem] lg:gap-7">
-                                {navLinks.map((link) => (
-                                    <a
-                                        key={link.href}
-                                        href={link.href}
-                                        className="hidden underline-offset-4 transition-colors hover:underline xl:inline"
-                                    >
-                                        {link.label}
-                                    </a>
-                                ))}
-                                <LocaleSwitch className="-mx-2" />
-                                <Link href="/login" className="underline-offset-4 hover:underline">
-                                    {t("nav.login")}
+                            <span className="mask-line">
+                                <span style={{ "--d": "110ms" } as React.CSSProperties}>{t("hero.lineB")}</span>
+                            </span>
+                        </h1>
+                        <div className="hero-fade mt-12 flex flex-col gap-8 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
+                            <p className="max-w-[40ch] text-(length:--step-lead) leading-snug">{t("hero.lead")}</p>
+                            <Link href="/register?intent=owner" className={`${primaryButton} self-start lg:self-auto`}>
+                                {t("hero.primary")}
+                            </Link>
+                        </div>
+                    </div>
+                    <div className="hero-fade">
+                        <BookingTicker locale={locale} />
+                    </div>
+                </section>
+
+                {/* Lo vivo de la página: escribe el nombre y prueba tu página de reservas */}
+                <div className="landing-gap">
+                    <NameShowcase />
+                </div>
+
+                <FeatureScroller id="funciones" title={t("features.title")} lead={t("features.lead")} rows={rows} />
+
+                {/* Precio: toda la oferta es una frase, con la cifra como un bloque dentro de la línea */}
+                <section id="precio" aria-labelledby="pricing-title" className="landing-gap scroll-mt-16 bg-(--brand-sand)">
+                    <div className="landing-wrap flex min-h-[80svh] flex-col justify-center py-[clamp(5rem,10vw,9rem)]">
+                        <h2 id="pricing-title" className="landing-display landing-display-2">
+                            <span className="sr-only">{t("pricing.title")}: </span>
+                            <Reveal as="span" className="block">
+                                {t("pricing.lineA")}
+                            </Reveal>
+                            <Reveal as="span" delay={90} className="block">
+                                <PriceCounter value={BILLING_PLANS.BASIC.monthlyPriceCents / 100} /> {t("pricing.lineB")}
+                            </Reveal>
+                        </h2>
+                        <div className="mt-16 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                            <Reveal delay={160} as="p" className="max-w-[46ch] text-(length:--step-lead) leading-snug">
+                                {t("pricing.text")}
+                            </Reveal>
+                            <Reveal delay={220} className="flex flex-col gap-3 lg:items-end">
+                                <Link href="/register?intent=owner" className={primaryButton}>
+                                    {t("pricing.button")}
                                 </Link>
+                                <p className="max-w-[34ch] lg:text-right">{t("pricing.founder", { price: founderPrice })}</p>
+                            </Reveal>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Preguntas: una columna centrada, una respuesta abierta a la vez */}
+                <section id="preguntas" aria-labelledby="faq-title" className="landing-wrap landing-gap scroll-mt-16">
+                    <div className="mx-auto max-w-3xl">
+                        <Reveal as="h2" className="landing-head text-center">
+                            <span id="faq-title">{t("faq.title")}</span>
+                        </Reveal>
+                        <div className="mt-12 lg:mt-16">
+                            <FaqList items={faq} />
+                        </div>
+                    </div>
+                </section>
+
+                {/* Cierre: los colores se invierten y la frase del inicio regresa */}
+                <section aria-labelledby="cta-title" className="landing-gap bg-(--brand-field) text-(--brand-field-ink)">
+                    <div className="landing-wrap flex min-h-[70svh] flex-col justify-between gap-16 py-[clamp(4rem,10vw,8rem)]">
+                        <h2 id="cta-title" className="landing-display landing-display-2">
+                            <Reveal as="span" className="block">
+                                {t("cta.lineA")}
+                            </Reveal>
+                            <Reveal as="span" delay={90} className="block">
+                                {t("cta.lineB")}
+                            </Reveal>
+                        </h2>
+                        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+                            <Reveal delay={160} as="p" className="max-w-[34ch] text-(length:--step-lead) leading-snug">
+                                {t("cta.text")}
+                            </Reveal>
+                            <Reveal delay={220}>
                                 <Link
                                     href="/register?intent=owner"
-                                    className="hidden min-h-10 items-center bg-(--brand-ink) px-4 font-semibold text-(--brand-paper) transition-opacity hover:opacity-90 sm:inline-flex"
+                                    className="inline-flex min-h-14 w-full items-center justify-center whitespace-nowrap bg-(--brand-accent) px-7 font-semibold text-(--brand-ink) transition-[filter,transform] duration-150 hover:brightness-105 active:translate-y-px sm:w-auto"
                                 >
-                                    {t("nav.start")}
+                                    {t("cta.button")}
                                 </Link>
-                            </nav>
-                        </header>
+                            </Reveal>
+                        </div>
+                    </div>
+                </section>
+            </main>
 
-                        <main>
-                            {/* Primer pantallazo: qué es, para quién y cuánto cuesta */}
-                            <section className="flex flex-col justify-center pb-12 pt-[6vh] lg:min-h-[calc(100svh-6rem)] lg:pb-24 lg:pt-0">
-                                <h1 className="brand-display max-w-[16ch] text-(length:--step-display)">{t("hero.title")}</h1>
-                                <p className="mt-6 max-w-[34ch] text-(length:--step-lead) leading-snug text-(--brand-muted)">
-                                    {t("hero.lead")}
-                                </p>
-                                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-                                    <Link
-                                        href="/register?intent=owner"
-                                        className="inline-flex min-h-12 items-center bg-(--brand-ink) px-6 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px"
-                                    >
-                                        {t("hero.primary")}
-                                    </Link>
-                                    <Link href="/login" className="font-semibold underline underline-offset-4 hover:no-underline">
-                                        {t("hero.secondary")}
-                                    </Link>
-                                </div>
-                            </section>
-
-                            {/* En el teléfono el ejemplo va justo después del primer pantallazo, a todo el ancho */}
-                            <div className="-mx-5 flex justify-center bg-(--brand-field) px-4 py-10 sm:-mx-8 lg:hidden">
-                                <BookingDemo />
-                            </div>
-
-                            <div className={`${sectionSpace} lg:mt-0`}>
-                                <HowItWorks />
-                            </div>
-
-                            {/* Tijuana: hora local, pesos, WhatsApp y dos idiomas */}
-                            <section id="tijuana" aria-labelledby="tijuana-title" className={`${sectionSpace} scroll-mt-8`}>
-                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
-                                    <span id="tijuana-title">{t("tijuana.title")}</span>
-                                </Reveal>
-                                <Reveal delay={80}>
-                                    <p className="mt-5 max-w-[46ch]">{t("tijuana.text")}</p>
-                                </Reveal>
-                                <Reveal delay={160} className="relative mt-10 aspect-16/10 overflow-hidden bg-(--brand-surface)">
-                                    <Image
-                                        src="/landing/playas-de-tijuana.jpg"
-                                        alt={t("tijuana.photoAlt")}
-                                        fill
-                                        sizes="(min-width: 1024px) 50vw, 100vw"
-                                        className="drift object-cover"
-                                    />
-                                </Reveal>
-                                <Reveal delay={80} className="relative mt-3 aspect-21/8 overflow-hidden bg-(--brand-surface)">
-                                    <Image
-                                        src="/landing/tijuana-panoramica.jpg"
-                                        alt={t("tijuana.cityAlt")}
-                                        fill
-                                        sizes="(min-width: 1024px) 50vw, 100vw"
-                                        className="object-cover object-[50%_45%]"
-                                    />
-                                </Reveal>
-                            </section>
-
-                            {/* El equipo del negocio */}
-                            <section aria-labelledby="team-title" className={sectionSpace}>
-                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
-                                    <span id="team-title">{t("team.title")}</span>
-                                </Reveal>
-                                <Reveal delay={80}>
-                                    <p className="mt-5 max-w-[46ch]">{t("team.text")}</p>
-                                </Reveal>
-                                <div className="mt-10 grid grid-cols-2 gap-3">
-                                    <Reveal delay={120} className="relative aspect-4/5 overflow-hidden bg-(--brand-sand)">
-                                        <Image
-                                            src="/landing/poste-de-barbero.jpg"
-                                            alt={t("team.poleAlt")}
-                                            fill
-                                            sizes="(min-width: 1024px) 25vw, 50vw"
-                                            className="object-cover object-[50%_22%]"
-                                        />
-                                    </Reveal>
-                                    <Reveal delay={200} className="relative aspect-4/5 overflow-hidden bg-(--brand-surface)">
-                                        <Image
-                                            src="/landing/navaja.jpg"
-                                            alt={t("team.razorAlt")}
-                                            fill
-                                            sizes="(min-width: 1024px) 25vw, 50vw"
-                                            className="object-cover object-[55%_62%]"
-                                        />
-                                    </Reveal>
-                                </div>
-                            </section>
-
-                            {/* Precio, puesto como un menú */}
-                            <section id="precio" aria-labelledby="pricing-title" className={`${sectionSpace} scroll-mt-8`}>
-                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
-                                    <span id="pricing-title">{t("pricing.title")}</span>
-                                </Reveal>
-
-                                <Reveal delay={80} className="mt-10">
-                                    <h3 className="text-[1.375rem] font-semibold">{t("pricing.plansGroup")}</h3>
-                                    <ul className="mt-5 space-y-6">
-                                        {plans.map((plan) => (
-                                            <li key={plan.key}>
-                                                <div className="flex items-baseline justify-between gap-4 text-[1.1875rem]">
-                                                    <span>{t(`pricing.${plan.key}.name`)}</span>
-                                                    <span className="tabular shrink-0">
-                                                        ${plan.cents / 100}
-                                                        <span className="text-(--brand-muted)"> MXN{t("pricing.perMonth")}</span>
-                                                    </span>
-                                                </div>
-                                                <p className="mt-1 max-w-[36ch] text-(--brand-muted)">{t(`pricing.${plan.key}.text`)}</p>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </Reveal>
-
-                                <Reveal delay={160} className="mt-12">
-                                    <h3 className="text-[1.375rem] font-semibold">{t("pricing.includedGroup")}</h3>
-                                    <ul className="mt-5 space-y-6">
-                                        {INCLUDED_KEYS.map((key) => (
-                                            <li key={key}>
-                                                <div className="flex items-baseline justify-between gap-4 text-[1.1875rem]">
-                                                    <span>{t(`pricing.included.${key}.name`)}</span>
-                                                    <span className="tabular shrink-0 text-(--brand-muted)">
-                                                        {key === "setup" ? t("pricing.noCost") : t("pricing.free")}
-                                                    </span>
-                                                </div>
-                                                <p className="mt-1 max-w-[36ch] text-(--brand-muted)">{t(`pricing.included.${key}.text`)}</p>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </Reveal>
-                            </section>
-
-                            {/* Preguntas como texto corrido: todo se lee de un vistazo */}
-                            <section id="preguntas" aria-labelledby="faq-title" className={`${sectionSpace} scroll-mt-8`}>
-                                <Reveal as="h2" className="text-(length:--step-head) leading-tight tracking-tight">
-                                    <span id="faq-title">{t("faq.title")}</span>
-                                </Reveal>
-                                <div className="mt-8 space-y-5">
-                                    {FAQ_KEYS.map((key, index) => (
-                                        <Reveal key={key} delay={Math.min(index, 4) * 60} as="p" className="max-w-[60ch] leading-[1.55]">
-                                            <span className="font-semibold">{t(`faq.items.${key}.q`)}</span>{" "}
-                                            {t(`faq.items.${key}.a`)}
-                                        </Reveal>
-                                    ))}
-                                </div>
-                            </section>
-
-                            {/* Cierre: una frase y una acción */}
-                            <section aria-label={t("cta.button")} className="pb-[16svh] pt-[24svh]">
-                                <Reveal as="p" className="max-w-[34ch] text-[1.25rem] leading-snug">
-                                    {t("cta.text")}
-                                </Reveal>
-                                <Reveal delay={80} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                                    <Link
-                                        href="/register?intent=owner"
-                                        className="inline-flex min-h-11 items-center bg-(--brand-ink) px-5 font-semibold text-(--brand-paper) transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px"
-                                    >
-                                        {t("cta.button")}
-                                    </Link>
-                                    <Link href="/login" className="font-semibold underline underline-offset-4 hover:no-underline">
-                                        {t("cta.login")}
-                                    </Link>
-                                </Reveal>
-                            </section>
-                        </main>
-
-                        <footer className="pb-8 text-(length:--step-small) text-(--brand-muted)">
-                            <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-baseline sm:gap-6">
-                                <p>{t("footer.about")}</p>
-                                <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-1 text-(--brand-ink)">
-                                    <a href="#como-funciona" className="hover:underline">{t("footer.links.how")}</a>
-                                    <a href="#precio" className="hover:underline">{t("footer.links.pricing")}</a>
-                                    <a href="#preguntas" className="hover:underline">{t("footer.links.faq")}</a>
-                                    <Link href="/login" className="hover:underline">{t("footer.links.login")}</Link>
-                                    <Link href="/privacy" className="hover:underline">{t("footer.links.privacy")}</Link>
-                                    <Link href="/terms" className="hover:underline">{t("footer.links.terms")}</Link>
-                                </nav>
-                                <p className="sm:text-right">{t("footer.rights", { year })}</p>
-                            </div>
-                            <p className="mt-6 max-w-[90ch] leading-relaxed">
-                                {t("footer.credits")}:{" "}
-                                {CREDITS.map((credit, index) => (
-                                    <span key={credit.url}>
-                                        <a href={credit.url} className="text-(--brand-ink) underline underline-offset-2" rel="noopener noreferrer" target="_blank">
-                                            “{credit.title}”
-                                        </a>{" "}
-                                        {credit.author},{" "}
-                                        <a href={credit.licenceUrl} className="underline underline-offset-2" rel="noopener noreferrer" target="_blank">
-                                            {credit.licence}
-                                        </a>
-                                        {index < CREDITS.length - 1 ? "; " : ", Wikimedia Commons."}
-                                    </span>
-                                ))}
-                            </p>
-                        </footer>
+            {/* Pie: enlaces y el nombre completo a todo lo ancho */}
+            <footer className="bg-(--brand-field) text-(--brand-field-ink)">
+                <div className="landing-wrap pt-10 text-(length:--step-small) text-(--brand-field-muted)">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between">
+                        <nav aria-label="Pie de página" className="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-(--brand-field-ink)">
+                            <a href="#como-funciona" className="hover:underline">{t("footer.links.how")}</a>
+                            <a href="#precio" className="hover:underline">{t("footer.links.pricing")}</a>
+                            <a href="#preguntas" className="hover:underline">{t("footer.links.faq")}</a>
+                            <Link href="/login" className="hover:underline">{t("footer.links.login")}</Link>
+                            <Link href="/privacy" className="hover:underline">{t("footer.links.privacy")}</Link>
+                            <Link href="/terms" className="hover:underline">{t("footer.links.terms")}</Link>
+                        </nav>
+                        <p>{t("footer.rights", { year })}</p>
                     </div>
                 </div>
-            </DemoStateProvider>
+                <div className="landing-wrap">
+                    <FooterName />
+                </div>
+            </footer>
         </div>
     );
 }
