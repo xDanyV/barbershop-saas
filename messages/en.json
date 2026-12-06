@@ -613,7 +613,10 @@
         },
         "meta": {
             "title": "{name}: book your appointment",
-            "description": "Book your appointment at {name} from your phone. Choose your barber, service and time."
+            "description": "Book your appointment at {name} from your phone. Choose your barber, service and time.",
+            "shareCta": "Book at",
+            "shareReviews": "{count, plural, one {# review} other {# reviews}}",
+            "shareAlt": "{name} preview on Snipo"
         },
         "reviews": {
             "title": "Reviews",

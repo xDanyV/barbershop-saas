@@ -44,6 +44,8 @@ export async function generateMetadata({
       images: [{ url: "/og.png", width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
+    // Search Console: con GOOGLE_SITE_VERIFICATION en Vercel se agrega la etiqueta de verificación
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   };
 }
 

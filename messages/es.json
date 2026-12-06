@@ -613,7 +613,10 @@
         },
         "meta": {
             "title": "{name}: reserva tu cita",
-            "description": "Reserva tu cita en {name} desde tu teléfono. Elige barbero, servicio y hora."
+            "description": "Reserva tu cita en {name} desde tu teléfono. Elige barbero, servicio y hora.",
+            "shareCta": "Reserva en",
+            "shareReviews": "{count, plural, one {# reseña} other {# reseñas}}",
+            "shareAlt": "Vista previa de {name} en Snipo"
         },
         "reviews": {
             "title": "Reseñas",
