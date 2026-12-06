@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import BrandDialog, { brandPrimaryButton } from "@/[locale]/components/BrandDialog";
 import { useApiError } from "@/[locale]/components/useApiError";
 import { card, fieldInput, fieldLabel, primaryButton, secondaryButton, sectionHint, sectionTitle, useImageUpload } from "./ui";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 type GalleryItem = {
     id: string;
@@ -125,7 +126,7 @@ export default function BusinessGalleryManager() {
             </div>
 
             {items === null ? (
-                <p className="mt-6 text-gray-600">{t("loading")}</p>
+                <ScissorsLoader label={t("loading")} className="mt-6 min-h-40 text-[#0f2733]" />
             ) : items.length === 0 ? (
                 <div className="mt-6 border border-dashed border-gray-300 p-8 text-center">
                     <p className="font-semibold text-gray-900">{t("emptyTitle")}</p>

@@ -9,6 +9,7 @@ import { useApiError } from "@/[locale]/components/useApiError";
 import { normalizeMxPhone } from "@/lib/phone";
 import { safeRedirectPath } from "@/lib/safe-redirect";
 import LocaleSwitch from "@/[locale]/components/LocaleSwitch";
+import RedirectingOverlay from "@/[locale]/components/RedirectingOverlay";
 import SignedInNotice from "@/[locale]/components/SignedInNotice";
 
 type Path = "owner" | "barber" | "customer";
@@ -58,6 +59,8 @@ export default function RegisterPage({ searchParams }: { searchParams: Promise<S
     });
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [entering, setEntering] = useState(false);
+    const tStates = useTranslations("States");
     const [showPassword, setShowPassword] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -104,6 +107,7 @@ export default function RegisterPage({ searchParams }: { searchParams: Promise<S
 
             // El registro ya deja la sesión iniciada
             const home = data?.role === "ADMIN" ? "/dashboard/admin" : HOME_BY_PATH[path];
+            setEntering(true);
             window.location.assign(redirectTo ?? `/${locale}${home}`);
         } catch {
             setError(t("errors.connection"));
@@ -115,6 +119,7 @@ export default function RegisterPage({ searchParams }: { searchParams: Promise<S
 
     return (
         <main className="theme-field flex min-h-screen items-center justify-center bg-[#0f2733] px-4 py-8 text-white md:py-16">
+            {entering && <RedirectingOverlay label={tStates("entering")} />}
             <LocaleSwitch tone="dark" className="fixed right-2 top-2 z-20" />
             <div className={`w-full ${showChooser ? "max-w-5xl" : "max-w-xl"}`}>
                 <div className="mb-8 text-center">

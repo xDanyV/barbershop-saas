@@ -218,8 +218,8 @@ export default function BusinessProfileForm({ form, saving, onSubmit, onUpdateFi
                 </section>
             </div>
 
-            {/* Siempre a la mano, también en el celular (arriba de la barra de navegación) */}
-            <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 -mx-4 border-t border-gray-200 bg-white/95 px-4 py-3 backdrop-blur md:bottom-0 md:mx-0 md:px-0 lg:col-span-2">
+            {/* Al final del formulario, en su lugar: no tapa contenido al desplazarse */}
+            <div className="border-t border-gray-200 pt-5 lg:col-span-2">
                 <div className="flex items-center justify-between gap-4">
                     <p className="hidden text-sm text-gray-600 sm:block">{t("saveHint")}</p>
                     <button type="submit" disabled={saving || busy} className={`${primaryButton} w-full sm:w-auto`}>

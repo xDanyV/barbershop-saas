@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Bell, CalendarCheck, CalendarClock, CalendarPlus, CalendarX, CircleCheck, CreditCard, Star, UserPlus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 import PageHeader from "@/[locale]/components/PageHeader";
 
 type Item = {
@@ -35,6 +36,7 @@ const ICONS: Record<string, typeof Bell> = {
 // Bandeja: lo mismo que llega como notificación push, para revisarlo cuando quieras
 export default function NotificationsPage() {
     const t = useTranslations("Inbox");
+    const tStates = useTranslations("States");
     const locale = useLocale();
     const [items, setItems] = useState<Item[] | null>(null);
     const [cursor, setCursor] = useState<string | null>(null);
@@ -95,11 +97,7 @@ export default function NotificationsPage() {
             <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
             {items === null ? (
-                <div className="space-y-2" aria-busy="true">
-                    {[0, 1, 2].map((i) => (
-                        <div key={i} className="h-20 animate-pulse bg-gray-200/60" />
-                    ))}
-                </div>
+                <ScissorsLoader label={tStates("loading")} className="min-h-60 text-[#0f2733]" />
             ) : items.length === 0 ? (
                 <div className="border border-dashed border-gray-300 bg-white p-8 text-center">
                     <Bell size={24} className="mx-auto text-gray-400" aria-hidden="true" />

@@ -277,3 +277,47 @@ button:not(:disabled),
 .map-muted .leaflet-tile-pane {
   filter: saturate(0.45) contrast(0.95);
 }
+
+/* Tijeras de carga: las hojas se cierran hacia la horizontal y vuelven a abrirse */
+.scissors-loader {
+  transform: rotate(-90deg);
+}
+.scissors-blade-a,
+.scissors-blade-b {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation: scissors-snip 1s ease-in-out infinite;
+}
+.scissors-blade-a {
+  --snip: -36deg;
+}
+.scissors-blade-b {
+  --snip: 36deg;
+}
+@keyframes scissors-snip {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(var(--snip));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scissors-blade-a,
+  .scissors-blade-b {
+    animation: none;
+  }
+  .scissors-loader {
+    animation: scissors-breathe 1.6s ease-in-out infinite;
+  }
+  @keyframes scissors-breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}

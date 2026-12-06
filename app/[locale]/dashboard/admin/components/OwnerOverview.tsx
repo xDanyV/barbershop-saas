@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { brandFontClasses } from "@/[locale]/brand";
 import { formatPriceFromCents } from "@/lib/billing/pricing";
 import type { RankedItem } from "@/lib/business-metrics";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 type Overview = {
     slug: string;
@@ -60,7 +61,7 @@ export default function OwnerOverview() {
     }
 
     if (!data) {
-        return <p className="py-10 text-center text-gray-500">{t("loading")}</p>;
+        return <ScissorsLoader label={t("loading")} className="min-h-60 text-[#0f2733]" />;
     }
 
     const { checklist, metrics } = data;

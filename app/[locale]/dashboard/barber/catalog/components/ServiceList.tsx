@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Edit2, Trash2, Clock } from "lucide-react";
 import { formatPriceFromCents } from "@/lib/billing/pricing";
 import { useTranslations } from "next-intl";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 import CopyBusinessServices from "./CopyBusinessServices";
 import { notifyBarberSetupChanged } from "../../setup-events";
 
@@ -16,6 +17,7 @@ type Props = {
 
 export default function ServiceList({ onEdit }: Props) {
     const t = useTranslations("ServiceList");
+    const tStates = useTranslations("States");
     const [services, setServices] = useState<Service[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -36,13 +38,7 @@ export default function ServiceList({ onEdit }: Props) {
     }, [fetchServices]);
 
     if (loading) {
-        return (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-24 bg-gray-100 rounded-2xl animate-pulse" />
-                ))}
-            </div>
-        );
+        return <ScissorsLoader label={tStates("loading")} className="min-h-60 text-[#0f2733]" />;
     }
 
     if (!services.length) {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { CalendarClock, MessageCircle, Plus, RotateCcw, Star, X, XCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 import { formatPriceFromCents } from "@/lib/billing/pricing";
 import RescheduleDialog from "@/[locale]/components/RescheduleDialog";
 import BrandDialog, { brandPrimaryButton } from "@/[locale]/components/BrandDialog";
@@ -38,6 +39,7 @@ const isOpen = (a: Appointment) => a.status === "PENDING" || a.status === "CONFI
 // isStaff: un dueño o barbero viendo lo que reservó en otras barberías
 export default function CustomerHome({ isStaff = false }: { isStaff?: boolean }) {
   const t = useTranslations("CustomerHome");
+  const tStates = useTranslations("States");
   const tw = useTranslations("WhatsAppMessages");
   const apiError = useApiError();
   const locale = useLocale();
@@ -248,10 +250,7 @@ export default function CustomerHome({ isStaff = false }: { isStaff?: boolean })
       {upcoming.some(isOpen) && <PushInvite audience="customer" />}
 
       {all === null ? (
-        <div className="space-y-3" aria-busy="true">
-          <div className="h-64 animate-pulse bg-gray-200/70" />
-          <div className="h-20 animate-pulse bg-gray-200/50" />
-        </div>
+        <ScissorsLoader label={tStates("loading")} className="min-h-80 text-[#0f2733]" />
       ) : (
         <>
           {failed && (

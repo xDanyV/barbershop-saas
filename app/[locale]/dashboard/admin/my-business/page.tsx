@@ -19,6 +19,7 @@ import MyBusinessTabs, { type BusinessTab } from "./_components/MyBusinessTabs";
 import BusinessBillingCard from "./_components/BusinessBillingCard";
 import ReviewsManager from "@/[locale]/components/reviews/ReviewsManager";
 import { primaryButton, secondaryButton } from "./_components/ui";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 type Business = {
     id: string;
@@ -160,7 +161,7 @@ export default function MyBusinessPage() {
         return (
             <div className="pb-6">
                 <PageHeader title={t("title")} />
-                <p className="text-gray-600">{failed ? t("errors.load") : t("loading")}</p>
+                {failed ? <p className="text-gray-600">{t("errors.load")}</p> : <ScissorsLoader label={t("loading")} className="min-h-60 text-[#0f2733]" />}
             </div>
         );
     }

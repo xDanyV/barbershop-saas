@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import DashboardNavbar from "@/[locale]/components/DashboardNavbar";
 import TermsPrompt from "@/[locale]/components/legal/TermsPrompt";
 import BillingBanner from "@/[locale]/components/BillingBanner";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
     robots: { index: false, follow: false },
@@ -22,6 +23,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const termsPending = headerList.get("x-terms-pending") === "true";
   const ownerBusinessId = userRole === "OWNER" ? headerList.get("x-business-id") : null;
 
+  // El nombre se lee aquí para que el menú de cuenta llegue completo, sin aparecer después
+  const userId = headerList.get("x-user-id");
+  const user = userId ? await prisma.user.findUnique({ where: { id: userId }, select: { name: true } }) : null;
+
   const t = await getTranslations("States");
   const locale = await getLocale();
 
@@ -34,7 +39,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       >
         {t("skipToContent")}
       </a>
-      <DashboardNavbar role={userRole} />
+      <DashboardNavbar role={userRole} userName={user?.name ?? null} />
       {termsPending && <TermsPrompt />}
       {ownerBusinessId && <BillingBanner businessId={ownerBusinessId} />}
 
