@@ -11,6 +11,7 @@ import {
 } from "@/lib/auth/session";
 import { maintenanceResponse } from "@/lib/maintenance";
 import { safeRedirectPath } from "@/lib/safe-redirect";
+import { matchShortBusinessPath } from "@/lib/slug-text";
 
 // Inicializamos el middleware de idiomas
 const intlMiddleware = createMiddleware(routing);
@@ -45,6 +46,18 @@ export async function proxy(request: NextRequest) {
   // Modo "próximamente" (MAINTENANCE_MODE=true): todo el sitio queda tras la página de espera
   const maintenance = maintenanceResponse(request, localeMatch ? localeMatch[1] : routing.defaultLocale);
   if (maintenance) return maintenance;
+
+  // Enlace corto de una barbería (snipo.mx/mi-barberia): se muestra su página sin cambiar la dirección.
+  // Sin idioma en la ruta se usa el que eligió antes el visitante o el de su teléfono.
+  const short = matchShortBusinessPath(pathname);
+  if (short) {
+    const locale = short.locale ?? preferredLocale(request);
+    const target = request.nextUrl.clone();
+    target.pathname = `/${locale}/business/${short.slug}${short.book ? "/book" : ""}`;
+    // next-intl lee el idioma de esta cabecera (la pone su middleware, que aquí no corre)
+    request.headers.set("X-NEXT-INTL-LOCALE", locale);
+    return NextResponse.rewrite(target, { request: { headers: request.headers } });
+  }
 
   // Determinar qué tipo de ruta es
   const isApiRoute = pathname.startsWith("/api");
@@ -159,6 +172,15 @@ export async function proxy(request: NextRequest) {
   } else {
     return intlMiddleware(request);
   }
+}
+
+// Idioma para un enlace corto sin /es o /en: el guardado por el visitante, luego el del navegador
+function preferredLocale(request: NextRequest) {
+  const saved = request.cookies.get("NEXT_LOCALE")?.value;
+  if (saved === "es" || saved === "en") return saved;
+  const accepted = request.headers.get("accept-language")?.toLowerCase() ?? "";
+  const first = accepted.split(",")[0]?.trim() ?? "";
+  return first.startsWith("en") ? "en" : routing.defaultLocale;
 }
 
 export const config = {

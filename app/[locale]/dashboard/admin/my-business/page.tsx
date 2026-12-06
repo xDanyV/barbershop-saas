@@ -20,6 +20,7 @@ import BusinessBillingCard from "./_components/BusinessBillingCard";
 import ReviewsManager from "@/[locale]/components/reviews/ReviewsManager";
 import { primaryButton, secondaryButton } from "./_components/ui";
 import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
+import { businessPath } from "@/lib/slug-text";
 
 type Business = {
     id: string;
@@ -71,7 +72,7 @@ export default function MyBusinessPage() {
         return requested === "membership" || requested === "reviews" ? requested : "profile";
     });
 
-    const publicUrl = business && typeof window !== "undefined" ? `${window.location.origin}/${locale}/business/${business.slug}` : "";
+    const publicUrl = business && typeof window !== "undefined" ? `${window.location.origin}${businessPath(business.slug)}` : "";
 
     useEffect(() => {
         fetch("/api/protected/businesses/me")

@@ -9,6 +9,7 @@ import { brandFontClasses } from "@/[locale]/brand";
 import { formatPriceFromCents } from "@/lib/billing/pricing";
 import type { RankedItem } from "@/lib/business-metrics";
 import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
+import { businessPath } from "@/lib/slug-text";
 
 type Overview = {
     slug: string;
@@ -70,7 +71,7 @@ export default function OwnerOverview() {
 
     const copyLink = async () => {
         try {
-            await navigator.clipboard.writeText(`${window.location.origin}/${locale}/business/${data.slug}`);
+            await navigator.clipboard.writeText(`${window.location.origin}${businessPath(data.slug)}`);
             toast.success(t("linkCopied"));
         } catch {
             toast.error(t("linkFailed"));
