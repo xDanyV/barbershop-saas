@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Eye, EyeOff } from "lucide-react";
 import BrandMark from "@/[locale]/components/BrandMark";
 import LocaleSwitch from "@/[locale]/components/LocaleSwitch";
+import RedirectingOverlay from "@/[locale]/components/RedirectingOverlay";
 
 export default function LoginPage({ searchParams }: { searchParams: Promise<{ redirectTo?: string }> }) {
   const redirectFromUrl = safeRedirectPath(use(searchParams).redirectTo);
@@ -16,6 +17,9 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<{ re
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  // Sesión iniciada: la pantalla de carga cubre el tiempo hasta que abre el panel
+  const [entering, setEntering] = useState(false);
+  const tStates = useTranslations("States");
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -42,8 +46,11 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<{ re
               ? t("errors.server")
               : t("errors.invalidCredentials")
         );
+        setLoading(false);
         return;
       }
+
+      setEntering(true);
 
       if (redirectFromUrl) {
         window.location.href = redirectFromUrl;
@@ -68,13 +75,14 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<{ re
       window.location.href = `/${locale}/login`;
     } catch {
       setError(t("errors.generic"));
-    } finally {
+      setEntering(false);
       setLoading(false);
     }
   };
 
   return (
     <main className="theme-field min-h-screen bg-[#0f2733] flex items-center justify-center px-4 relative overflow-hidden">
+      {entering && <RedirectingOverlay label={tStates("entering")} />}
       <LocaleSwitch tone="dark" className="fixed right-2 top-2 z-20" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-xl h-75 bg-indigo-600/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-64 h-64 bg-indigo-900/15 blur-[100px] rounded-full pointer-events-none" />

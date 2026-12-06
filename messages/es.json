@@ -1279,7 +1279,9 @@
             "text": "Hay un problema momentáneo de nuestro lado. Tu información está segura.",
             "hint": "Recarga la página en unos minutos."
         },
-        "skipToContent": "Saltar al contenido"
+        "skipToContent": "Saltar al contenido",
+        "loading": "Cargando…",
+        "entering": "Entrando a tu cuenta…"
     },
     "ApiErrors": {
         "EMAIL_TAKEN": "Ya existe una cuenta con este correo. Inicia sesión.",

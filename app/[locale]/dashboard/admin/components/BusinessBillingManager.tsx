@@ -8,6 +8,7 @@ import { brandFontClasses } from "@/[locale]/brand";
 import BrandDialog, { brandInput, brandPrimaryButton } from "@/[locale]/components/BrandDialog";
 import type { BillingAlert } from "@/lib/billing/periods";
 import { formatPriceFromCents, getBillingPlan } from "@/lib/billing/pricing";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 type BusinessItem = {
     id: string;
@@ -128,7 +129,7 @@ export default function BusinessBillingManager() {
             </dl>
 
             {businesses === null ? (
-                <p className="mt-8 text-(--brand-muted)">{t("card.loading")}</p>
+                <ScissorsLoader label={t("card.loading")} className="mt-8 min-h-60" />
             ) : sorted.length === 0 ? (
                 <p className="mt-8 text-(--brand-muted)">{t("admin.empty")}</p>
             ) : (

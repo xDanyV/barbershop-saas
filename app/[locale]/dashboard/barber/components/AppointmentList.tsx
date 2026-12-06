@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 import AppointmentCard from "./AppointmentCard";
 
 type Appointment = {
@@ -75,12 +76,7 @@ export default function AppointmentList({ appointments, loading = false, onConfi
             )}
 
             {loading ? (
-                <div role="status" aria-busy="true" className="mt-4 animate-pulse space-y-3">
-                    <span className="sr-only">{t("loading")}</span>
-                    {[1, 2, 3].map((item) => (
-                        <div key={item} className="h-20 bg-gray-100" />
-                    ))}
-                </div>
+                <ScissorsLoader label={t("loading")} className="mt-4 min-h-60 text-[#0f2733]" />
             ) : appointments.length === 0 ? (
                 !isExceptionDay && <p className="mt-6 py-10 text-center text-gray-500">{t("empty.title")}</p>
             ) : (

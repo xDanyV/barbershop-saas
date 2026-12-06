@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Power, AlertTriangle, Save } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { useTranslations } from "next-intl";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 export default function SystemSettings() {
     const t = useTranslations("SystemSettings");
@@ -71,7 +72,7 @@ export default function SystemSettings() {
         }
     };
 
-    if (loading) return <div className="p-10 text-center font-bold text-gray-400">{t("loading")}</div>;
+    if (loading) return <ScissorsLoader label={t("loading")} className="min-h-60 text-[#0f2733]" />;
 
     return (
         // Agregamos pb-24 para móviles y lo removemos en escritorio

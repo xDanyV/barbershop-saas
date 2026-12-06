@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Heart, Loader2, MapPin, Navigation, Search, Star, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 import toast from "react-hot-toast";
 import { Link } from "../../../../../i18n/routing";
 import PageHeader from "@/[locale]/components/PageHeader";
@@ -45,6 +46,7 @@ function openState(business: Business, now: Date) {
 // Directorio para reservar: buscar por nombre o zona, ver qué está abierto y guardar favoritas
 export default function BusinessesPage() {
     const t = useTranslations("BusinessDirectory");
+    const tStates = useTranslations("States");
     const locale = useLocale();
     // La ubicación del cliente se queda en su navegador: solo se usa para ordenar
     const [here, setHere] = useState<LatLng | null>(null);
@@ -193,11 +195,7 @@ export default function BusinessesPage() {
             </div>
 
             {businesses === null ? (
-                <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
-                    {[0, 1, 2].map((i) => (
-                        <li key={i} className="h-72 animate-pulse bg-gray-100" />
-                    ))}
-                </ul>
+                <ScissorsLoader label={tStates("loading")} className="mt-6 min-h-72 text-[#0f2733]" />
             ) : visible.length === 0 ? (
                 <div className="mt-6 border border-dashed border-gray-300 p-8 text-center">
                     <p className="font-semibold text-gray-900">

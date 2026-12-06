@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Loader2, MapPin, Phone } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 import toast from "react-hot-toast";
 import { useApiError } from "@/[locale]/components/useApiError";
 import { TRIAL_DAYS } from "@/lib/billing/periods";
@@ -62,10 +63,7 @@ export default function CreateBusinessPage() {
         return (
             <div className="pb-6">
                 <PageHeader title={t("title")} />
-                <p className="flex items-center gap-2 text-gray-600">
-                    <Loader2 size={18} className="animate-spin" aria-hidden="true" />
-                    {t("checking")}
-                </p>
+                <ScissorsLoader label={t("checking")} visibleLabel className="min-h-60 text-[#0f2733]" />
             </div>
         );
     }

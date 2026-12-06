@@ -10,6 +10,7 @@ import BrandDialog, { brandPrimaryButton } from "@/[locale]/components/BrandDial
 import { useApiError } from "@/[locale]/components/useApiError";
 import ResetLinkDialog from "@/[locale]/components/ResetLinkDialog";
 import { TEAM_CHANGED } from "../components/PendingBarbersList";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 type Member = {
     id: string;
@@ -121,7 +122,7 @@ export default function TeamList() {
         router.push(`/${locale}${path}`);
     };
 
-    if (members === null) return <p className="py-6 text-gray-500">{t("loading")}</p>;
+    if (members === null) return <ScissorsLoader label={t("loading")} className="min-h-60 text-[#0f2733]" />;
     if (members.length === 0) return <p className="py-6 text-gray-500">{t("empty")}</p>;
 
     return (

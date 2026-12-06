@@ -27,11 +27,12 @@ const stepAction =
     "inline-flex min-h-11 items-center justify-center gap-2 bg-gray-900 px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90";
 
 // Sin servicios o sin horario nadie puede reservar con el barbero: se lo decimos en cuanto entra
-export default function BarberSetupNotice() {
+export default function BarberSetupNotice({ initial }: { initial: Setup }) {
     const t = useTranslations("BarberSetup");
     const locale = useLocale();
     const pathname = usePathname();
-    const [setup, setSetup] = useState<Setup | null>(null);
+    // El estado inicial llega del servidor; después se actualiza cuando el barbero agrega servicios u horario
+    const [setup, setSetup] = useState<Setup>(initial);
 
     useEffect(() => {
         const refresh = () => {
@@ -40,12 +41,11 @@ export default function BarberSetupNotice() {
             });
         };
 
-        refresh();
         window.addEventListener(BARBER_SETUP_CHANGED, refresh);
         return () => window.removeEventListener(BARBER_SETUP_CHANGED, refresh);
     }, []);
 
-    if (!setup || (setup.services > 0 && setup.days > 0)) return null;
+    if (setup.services > 0 && setup.days > 0) return null;
 
     const catalogPath = `/${locale}/dashboard/barber/catalog`;
     const onAgenda = pathname === `/${locale}/dashboard/barber`;

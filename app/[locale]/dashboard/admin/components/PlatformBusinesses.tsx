@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { brandFontClasses } from "@/[locale]/brand";
 import { getWhatsAppUrl } from "@/[locale]/business/[slug]/lib/business-page.utils";
 import BrandDialog, { brandInput, brandPrimaryButton } from "@/[locale]/components/BrandDialog";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 type BusinessRow = {
     id: string;
@@ -101,7 +102,7 @@ export default function PlatformBusinesses() {
             </label>
 
             {data === null ? (
-                <p className="mt-8 text-(--brand-muted)">{tBilling("card.loading")}</p>
+                <ScissorsLoader label={tBilling("card.loading")} className="mt-8 min-h-60" />
             ) : visible.length === 0 ? (
                 <p className="mt-8 text-(--brand-muted)">{query ? t("noResults") : t("empty")}</p>
             ) : (

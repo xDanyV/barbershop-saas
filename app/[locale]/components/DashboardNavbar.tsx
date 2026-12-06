@@ -31,7 +31,8 @@ type NavItem = { label: string; path: string; icon: LucideIcon };
 
 const BRAND_ICON = "h-9 w-9 bg-[#e4dccb] text-[#0f2733]";
 
-export default function DashboardNavbar({ role }: { role: string }) {
+// userName: se muestra en el botón de cuenta para que quede claro con qué cuenta se entró
+export default function DashboardNavbar({ role, userName }: { role: string; userName: string | null }) {
     const t = useTranslations("DashboardNavbar");
     const locale = useLocale();
     const pathname = usePathname();
@@ -86,6 +87,8 @@ export default function DashboardNavbar({ role }: { role: string }) {
     const isActive = (path: string) => pathname === href(path) || pathname === path;
     const moreItems = [...primary.filter((item) => !mobile.includes(item)), ...menu];
     const moreActive = moreItems.some((item) => isActive(item.path));
+    const displayName = userName?.trim() || t("accountMenu");
+    const initial = (userName?.trim()[0] ?? "").toUpperCase();
 
     const handleLogout = async () => {
         await fetch("/api/logout", { method: "POST" }).catch(() => null);
@@ -126,15 +129,21 @@ export default function DashboardNavbar({ role }: { role: string }) {
                     </div>
 
                     <Menu as="div" className="relative hidden md:block">
-                        <MenuButton className="flex min-h-11 items-center gap-2 px-3 text-sm text-[#a9b7bc] transition-colors hover:text-white data-open:text-white">
-                            <UserRound size={18} aria-hidden="true" />
-                            {t("accountMenu")}
-                            <ChevronDown size={16} aria-hidden="true" />
+                        <MenuButton
+                            aria-label={userName ? `${t("accountMenu")}: ${userName}` : undefined}
+                            className="group flex min-h-11 items-center gap-2 px-3 text-sm text-[#a9b7bc] transition-colors hover:text-white data-open:text-white"
+                        >
+                            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#e4dccb] text-sm font-semibold text-[#0f2733]">
+                                {initial || <UserRound size={16} />}
+                            </span>
+                            <span className="max-w-40 truncate font-semibold text-white">{displayName}</span>
+                            <ChevronDown size={16} aria-hidden="true" className="transition-transform group-data-open:rotate-180" />
                         </MenuButton>
 
+                        {/* Posición fija bajo el botón (sin cálculo flotante): se abre en su lugar, sin saltos */}
                         <MenuItems
-                            anchor="bottom end"
-                            className="z-60 mt-1 w-56 border border-gray-200 bg-white py-1 text-sm text-[#0f2733] outline-none"
+                            transition
+                            className="absolute right-0 top-full z-60 mt-1 w-56 origin-top-right border border-gray-200 bg-white py-1 text-sm text-[#0f2733] outline-none transition duration-100 ease-out data-closed:-translate-y-1 data-closed:opacity-0"
                         >
                             {menu.map((item) => (
                                 <MenuItem key={item.path}>
@@ -195,7 +204,7 @@ export default function DashboardNavbar({ role }: { role: string }) {
             </nav>
 
             {moreOpen && (
-                <BrandDialog title={t("more")} closeLabel={t("close")} onClose={() => setMoreOpen(false)}>
+                <BrandDialog title={t("more")} subtitle={userName ?? undefined} closeLabel={t("close")} onClose={() => setMoreOpen(false)}>
                     <ul className="divide-y divide-(--brand-surface)">
                         {moreItems.map((item) => (
                             <li key={item.path}>

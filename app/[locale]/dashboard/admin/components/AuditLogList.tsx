@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import toast from "react-hot-toast";
 import { brandFontClasses } from "@/[locale]/brand";
 import { formatPriceFromCents } from "@/lib/billing/pricing";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
 
 type Entry = {
     id: string;
@@ -83,7 +84,7 @@ export default function AuditLogList() {
             <p className="mt-2 max-w-[60ch] text-(--brand-muted)">{t("subtitle")}</p>
 
             {entries === null ? (
-                <p className="mt-8 text-(--brand-muted)">{tBilling("card.loading")}</p>
+                <ScissorsLoader label={tBilling("card.loading")} className="mt-8 min-h-60" />
             ) : entries.length === 0 ? (
                 <p className="mt-8 text-(--brand-muted)">{t("empty")}</p>
             ) : (

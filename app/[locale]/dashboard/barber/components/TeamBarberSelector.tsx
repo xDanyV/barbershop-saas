@@ -1,37 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Users } from "lucide-react";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
 
+// Barberos aprobados y activos del negocio, leídos por el layout en el servidor
 type TeamBarber = {
     id: string;
-    status: string;
-    active: boolean;
+    name: string | null;
     isSelf: boolean;
-    user: { name: string | null };
 };
 
 type Props = {
     // Barbero que el proxy está usando ahora (x-barber-id)
     currentBarberId: string | null;
+    team: TeamBarber[];
 };
 
 // Solo para OWNER: elige qué barbero del equipo se gestiona en la agenda y el catálogo
-export default function TeamBarberSelector({ currentBarberId }: Props) {
+export default function TeamBarberSelector({ currentBarberId, team }: Props) {
     const t = useTranslations("TeamBarberSelector");
-    const [team, setTeam] = useState<TeamBarber[]>([]);
     const [saving, setSaving] = useState(false);
-
-    useEffect(() => {
-        fetch("/api/admin/barbers/active")
-            .then((res) => (res.ok ? res.json() : []))
-            .then((data: TeamBarber[]) =>
-                setTeam(Array.isArray(data) ? data.filter((b) => b.status === "APPROVED" && b.active) : [])
-            )
-            .catch(() => setTeam([]));
-    }, []);
 
     // Sin más barberos que el propio no hay nada que elegir
     if (team.filter((b) => !b.isSelf).length === 0) return null;
@@ -76,7 +66,7 @@ export default function TeamBarberSelector({ currentBarberId }: Props) {
                 >
                     {team.map((barber) => (
                         <option key={barber.id} value={barber.id}>
-                            {barber.isSelf ? t("self") : barber.user.name ?? barber.id}
+                            {barber.isSelf ? t("self") : barber.name ?? barber.id}
                         </option>
                     ))}
                 </select>

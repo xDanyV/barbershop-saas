@@ -1279,7 +1279,9 @@
             "text": "There is a temporary problem on our side. Your information is safe.",
             "hint": "Reload the page in a few minutes."
         },
-        "skipToContent": "Skip to content"
+        "skipToContent": "Skip to content",
+        "loading": "Loading…",
+        "entering": "Opening your account…"
     },
     "ApiErrors": {
         "EMAIL_TAKEN": "An account with this email already exists. Sign in.",
