@@ -262,4 +262,15 @@ export const updateBillingSchema = z.object({
     billingStatus: z.enum(["TRIALING", "PENDING_PAYMENT", "ACTIVE", "PAST_DUE", "SUSPENDED", "CANCELED"]),
     billingPlan: z.enum(["FOUNDER", "BASIC"]),
     subscriptionEndsAt: z.union([dateKey, z.literal(""), z.null()]).optional(),
+    // Precio especial en centavos; sin él se usa el del plan (o se conserva si el plan no cambió)
+    monthlyPriceCents: z.number().int().min(0).max(100_000_00).optional(),
+    // La barbería paga por fuera: no se le ofrece la tarjeta y se apaga su cobro automático
+    manualOnly: z.boolean().optional(),
+});
+
+// Tarjeta tokenizada por el formulario de Mercado Pago (Snipo nunca recibe el número)
+export const autoBillingSchema = z.object({
+    cardToken: z.string().trim().min(8).max(200),
+    email: z.string().trim().toLowerCase().email().max(200),
+    paymentMethodId: z.string().trim().max(40).nullish(),
 });

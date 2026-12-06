@@ -9,6 +9,7 @@ import { requireAuth } from "@/lib/api/auth";
 import { recordAudit } from "@/lib/services/audit.service";
 import { parseJsonBody } from "@/lib/api/validation";
 import { updateBillingSchema } from "@/lib/validations/schemas";
+import { cancelAutoBilling, syncAutoBillingAmount } from "@/lib/services/subscription.service";
 import {
     Prisma,
     SubscriptionProvider,
@@ -37,6 +38,9 @@ const businessSelect = {
             currentPeriodEnd: true,
             monthlyPriceCents: true,
             currency: true,
+            manualOnly: true,
+            providerStatus: true,
+            cardLastFour: true,
         },
     },
 } satisfies Prisma.BusinessSelect;
@@ -95,7 +99,7 @@ export async function GET(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
     try {
         const { userId } = requireAuth(req, ["ADMIN"]);
-        const { businessId, billingStatus, billingPlan, subscriptionEndsAt } = await parseJsonBody(
+        const { businessId, billingStatus, billingPlan, subscriptionEndsAt, monthlyPriceCents, manualOnly } = await parseJsonBody(
             req,
             updateBillingSchema
         );
@@ -108,6 +112,7 @@ export async function PATCH(req: NextRequest) {
                 id: true,
                 name: true,
                 timezone: true,
+                subscription: { select: { plan: true, monthlyPriceCents: true, provider: true, manualOnly: true } },
             },
         });
 
@@ -116,10 +121,20 @@ export async function PATCH(req: NextRequest) {
         }
 
         const plan = getBillingPlan(billingPlan);
+        const previous = existingBusiness.subscription;
+        // Precio especial si viene; al cambiar de plan, el del plan; si no, se conserva el que tenía
+        const price = monthlyPriceCents
+            ?? (previous && previous.plan === billingPlan ? previous.monthlyPriceCents : plan.monthlyPriceCents);
+        const nextManualOnly = manualOnly ?? previous?.manualOnly ?? false;
         const currentPeriodEnd = subscriptionEndsAt
             ? endOfDayUtc(subscriptionEndsAt, resolveTimezone(existingBusiness.timezone))
             : null;
         const canceledAt = billingStatus === "CANCELED" ? new Date() : null;
+
+        // Solo manual: se apaga primero el cobro automático en Mercado Pago
+        if (nextManualOnly && previous?.provider === "MERCADO_PAGO") {
+            await cancelAutoBilling(businessId, userId);
+        }
 
         await prisma.$transaction(async (tx) => {
             await tx.businessSubscription.upsert({
@@ -129,12 +144,12 @@ export async function PATCH(req: NextRequest) {
                 update: {
                     plan: billingPlan,
                     billingStatus,
-                    provider: SubscriptionProvider.MANUAL,
                     setupFeeCents: plan.setupFeeCents,
-                    monthlyPriceCents: plan.monthlyPriceCents,
+                    monthlyPriceCents: price,
                     currency: plan.currency,
                     currentPeriodEnd,
                     canceledAt,
+                    manualOnly: nextManualOnly,
                 },
                 create: {
                     businessId,
@@ -142,11 +157,12 @@ export async function PATCH(req: NextRequest) {
                     billingStatus,
                     provider: SubscriptionProvider.MANUAL,
                     setupFeeCents: plan.setupFeeCents,
-                    monthlyPriceCents: plan.monthlyPriceCents,
+                    monthlyPriceCents: price,
                     currency: plan.currency,
                     currentPeriodStart: new Date(),
                     currentPeriodEnd,
                     canceledAt,
+                    manualOnly: nextManualOnly,
                 },
             });
 
@@ -156,9 +172,14 @@ export async function PATCH(req: NextRequest) {
                 targetType: "business",
                 targetId: businessId,
                 targetLabel: existingBusiness.name,
-                metadata: { status: billingStatus, plan: billingPlan, ends: subscriptionEndsAt || null },
+                metadata: { status: billingStatus, plan: billingPlan, ends: subscriptionEndsAt || null, priceCents: price, manualOnly: nextManualOnly },
             });
         });
+
+        // Los próximos cobros automáticos usan el precio nuevo
+        if (previous && price !== previous.monthlyPriceCents) {
+            await syncAutoBillingAmount(businessId);
+        }
 
         await revalidateBusinessPages(businessId);
 

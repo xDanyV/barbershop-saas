@@ -19,7 +19,22 @@ type BusinessItem = {
     subscriptionEndKey: string | null;
     alert: BillingAlert | null;
     owner: { name: string | null; email: string };
+    subscription: {
+        provider: "MANUAL" | "STRIPE" | "MERCADO_PAGO";
+        providerStatus: string | null;
+        monthlyPriceCents: number;
+        manualOnly: boolean;
+        cardLastFour: string | null;
+    } | null;
 };
+
+function monthlyPrice(business: BusinessItem) {
+    return business.subscription?.monthlyPriceCents ?? getBillingPlan(business.billingPlan).monthlyPriceCents;
+}
+
+function hasAutoBilling(business: BusinessItem) {
+    return business.subscription?.provider === "MERCADO_PAGO" && business.subscription.providerStatus === "authorized";
+}
 
 type Payment = {
     id: string;
@@ -30,6 +45,7 @@ type Payment = {
     periodEnd: string;
     note: string | null;
     voidedAt: string | null;
+    providerPaymentId: string | null;
 };
 
 type DialogState =
@@ -140,7 +156,15 @@ export default function BusinessBillingManager() {
                                 <div className="min-w-0">
                                     <h3 className="truncate font-semibold">{business.name}</h3>
                                     <p className="truncate text-(length:--step-small) text-(--brand-muted)">
-                                        {business.owner.name || business.owner.email} · {t(`plans.${business.billingPlan}`)}
+                                        {business.owner.name || business.owner.email} · {t(`plans.${business.billingPlan}`)} ·{" "}
+                                        <span className="tabular">{formatPriceFromCents(monthlyPrice(business))}</span>
+                                    </p>
+                                    <p className="mt-1 text-(length:--step-small) text-(--brand-muted)">
+                                        {hasAutoBilling(business)
+                                            ? t("admin.autoBilling", { last4: business.subscription?.cardLastFour ?? "····" })
+                                            : business.subscription?.manualOnly
+                                                ? t("admin.manualOnlyLabel")
+                                                : t("admin.manualBilling")}
                                     </p>
                                     <p className="mt-2 text-(length:--step-small)">
                                         <span className="font-semibold">{t(`status.${business.billingStatus}`)}</span>
@@ -196,7 +220,7 @@ export default function BusinessBillingManager() {
 
 function PaymentDialog({ business, onClose, onDone }: { business: BusinessItem; onClose: () => void; onDone: () => void }) {
     const t = useTranslations("Billing");
-    const monthly = getBillingPlan(business.billingPlan).monthlyPriceCents;
+    const monthly = monthlyPrice(business);
     const [months, setMonths] = useState(1);
     const [amount, setAmount] = useState(String(monthly / 100));
     const [method, setMethod] = useState<PaymentMethod>("TRANSFER");
@@ -362,7 +386,7 @@ function HistoryDialog({ business, onClose, onChanged }: { business: BusinessIte
                                 <span className="text-(length:--step-small) text-(--brand-muted)">{formatDate(payment.paidAt)}</span>
                             </p>
                             <p className="text-(length:--step-small) text-(--brand-muted)">
-                                {t(`methods.${payment.method}`)} · {t("admin.monthsCount", { months: payment.months })} ·{" "}
+                                {payment.providerPaymentId ? t("card.autoMethod") : t(`methods.${payment.method}`)} · {t("admin.monthsCount", { months: payment.months })} ·{" "}
                                 {t("admin.until", { date: formatDate(payment.periodEnd) })}
                                 {payment.voidedAt && ` · ${t("admin.voidedLabel")}`}
                             </p>
@@ -390,17 +414,34 @@ function AdjustDialog({ business, onClose, onDone }: { business: BusinessItem; o
     const [status, setStatus] = useState(business.billingStatus);
     const [plan, setPlan] = useState(business.billingPlan);
     const [ends, setEnds] = useState(business.subscriptionEndKey ?? "");
+    const [price, setPrice] = useState(String(monthlyPrice(business) / 100));
+    const [manualOnly, setManualOnly] = useState(business.subscription?.manualOnly ?? false);
     const [saving, setSaving] = useState(false);
+    const autoBilling = hasAutoBilling(business);
+
+    // Al elegir otro plan se propone su precio; el administrador puede dejar uno especial
+    const changePlan = (value: BusinessPlanType) => {
+        setPlan(value);
+        setPrice(String(getBillingPlan(value).monthlyPriceCents / 100));
+    };
 
     const submit = async (e: FormEvent) => {
         e.preventDefault();
+        if (manualOnly && autoBilling && !window.confirm(t("admin.manualOnlyConfirm"))) return;
         setSaving(true);
 
         try {
             const res = await fetch("/api/admin/businesses/billing", {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ businessId: business.id, billingStatus: status, billingPlan: plan, subscriptionEndsAt: ends || null }),
+                body: JSON.stringify({
+                    businessId: business.id,
+                    billingStatus: status,
+                    billingPlan: plan,
+                    subscriptionEndsAt: ends || null,
+                    monthlyPriceCents: Math.round(Number(price) * 100),
+                    manualOnly,
+                }),
             });
 
             if (!res.ok) {
@@ -422,7 +463,7 @@ function AdjustDialog({ business, onClose, onDone }: { business: BusinessItem; o
             <form onSubmit={submit} className="space-y-5">
                 <label className="block font-semibold">
                     {t("card.plan")}
-                    <select value={plan} onChange={(e) => setPlan(e.target.value as BusinessPlanType)} className={brandInput}>
+                    <select value={plan} onChange={(e) => changePlan(e.target.value as BusinessPlanType)} className={brandInput}>
                         {PLANS.map((value) => (
                             <option key={value} value={value}>
                                 {t(`plans.${value}`)} · {formatPriceFromCents(getBillingPlan(value).monthlyPriceCents)}
@@ -445,6 +486,30 @@ function AdjustDialog({ business, onClose, onDone }: { business: BusinessItem; o
                 <label className="block font-semibold">
                     {t("card.validUntil")}
                     <input type="date" value={ends} onChange={(e) => setEnds(e.target.value)} className={brandInput} />
+                    {autoBilling && <span className="mt-1 block text-(length:--step-small) font-normal text-(--brand-muted)">{t("admin.endsAutoHint")}</span>}
+                </label>
+
+                <label className="block font-semibold">
+                    {t("admin.price")}
+                    <input
+                        required
+                        type="number"
+                        min="0"
+                        step="1"
+                        inputMode="numeric"
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                        className={brandInput}
+                    />
+                    {autoBilling && <span className="mt-1 block text-(length:--step-small) font-normal text-(--brand-muted)">{t("admin.priceAutoHint")}</span>}
+                </label>
+
+                <label className="flex min-h-11 items-start gap-3">
+                    <input type="checkbox" checked={manualOnly} onChange={(e) => setManualOnly(e.target.checked)} className="mt-1 size-5 accent-(--brand-ink)" />
+                    <span>
+                        <span className="block font-semibold">{t("admin.manualOnly")}</span>
+                        <span className="block text-(length:--step-small) text-(--brand-muted)">{t("admin.manualOnlyHint")}</span>
+                    </span>
                 </label>
 
                 <button type="submit" disabled={saving} className={brandPrimaryButton}>

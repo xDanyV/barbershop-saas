@@ -18,8 +18,8 @@ export function maintenanceResponse(request: NextRequest, locale: string): NextR
     const { pathname, searchParams } = request.nextUrl;
     const secret = process.env.MAINTENANCE_BYPASS_SECRET;
 
-    // El cron tiene su propia autenticación y debe seguir corriendo
-    if (pathname.startsWith("/api/cron")) return null;
+    // El cron y los avisos de Mercado Pago tienen su propia autenticación y deben seguir corriendo
+    if (pathname.startsWith("/api/cron") || pathname.startsWith("/api/webhooks")) return null;
 
     if (secret && searchParams.get("preview") === secret) {
         const cleanUrl = request.nextUrl.clone();

@@ -8,14 +8,16 @@ const withNextIntl = createNextIntlPlugin();
 // Content-Security-Policy para aplicarla.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  // Formulario de tarjeta de Mercado Pago (SDK, campos seguros en iframes y su API)
+  "script-src 'self' 'unsafe-inline' https://sdk.mercadopago.com https://http2.mlstatic.com https://www.mercadolibre.com",
   "style-src 'self' 'unsafe-inline'",
   // Fotos de negocios: UploadThing y URLs https que pegue el owner
   "img-src 'self' data: blob: https:",
   "font-src 'self'",
   // Subidas de imágenes con UploadThing
   // Buscar la dirección en el mapa (OpenStreetMap)
-  "connect-src 'self' https://*.uploadthing.com https://*.ufs.sh https://utfs.io https://nominatim.openstreetmap.org",
+  "connect-src 'self' https://*.uploadthing.com https://*.ufs.sh https://utfs.io https://nominatim.openstreetmap.org https://api.mercadopago.com https://*.mercadopago.com https://*.mercadolibre.com https://*.mlstatic.com",
+  "frame-src https://*.mercadopago.com https://*.mercadolibre.com https://*.mlstatic.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
