@@ -1179,7 +1179,14 @@
             "turnOffTitle": "¿Apagar la renovación?",
             "confirmTurnOff": "Sí, apagar",
             "keepOn": "Mantener encendida",
-            "chargePending": "Mercado Pago está procesando tu cobro. Tu barbería sigue funcionando mientras tanto."
+            "chargePending": "Mercado Pago está procesando tu cobro. Tu barbería sigue funcionando mientras tanto.",
+            "confirmTitleNow": "Hoy se cobran {price}",
+            "confirmNow": "Tu membresía ya venció. Al guardar tu tarjeta, Mercado Pago cobra {price} hoy y tu barbería vuelve a estar activa. Después se cobran {price} cada mes; el siguiente cobro es el {date}. Puedes apagar la renovación cuando quieras.",
+            "confirmTitleLater": "Hoy no se cobra nada",
+            "confirmLaterTrial": "Al guardar tu tarjeta no se cobra nada hoy. El primer cobro de {price} es el {date}, cuando termina tu prueba gratis, y después cada mes. Si apagas la renovación antes, no se te cobra.",
+            "confirmLater": "Al guardar tu tarjeta no se cobra nada hoy. El primer cobro de {price} es el {date}, cuando termina tu periodo pagado, y después cada mes. Si apagas la renovación antes, no se te cobra.",
+            "confirmContinue": "Continuar",
+            "payAndTurnOn": "Pagar {price} y activar"
         }
     },
     "Platform": {

@@ -1179,7 +1179,14 @@
             "turnOffTitle": "Turn off renewal?",
             "confirmTurnOff": "Yes, turn off",
             "keepOn": "Keep it on",
-            "chargePending": "Mercado Pago is processing your charge. Your shop keeps working in the meantime."
+            "chargePending": "Mercado Pago is processing your charge. Your shop keeps working in the meantime.",
+            "confirmTitleNow": "{price} is charged today",
+            "confirmNow": "Your membership already ended. When you save your card, Mercado Pago charges {price} today and your shop is active again. After that {price} is charged every month; the next charge is on {date}. You can turn renewal off anytime.",
+            "confirmTitleLater": "Nothing is charged today",
+            "confirmLaterTrial": "Saving your card charges nothing today. The first charge of {price} is on {date}, when your free trial ends, and then every month. If you turn renewal off before then, you are not charged.",
+            "confirmLater": "Saving your card charges nothing today. The first charge of {price} is on {date}, when your paid period ends, and then every month. If you turn renewal off before then, you are not charged.",
+            "confirmContinue": "Continue",
+            "payAndTurnOn": "Pay {price} and turn on"
         }
     },
     "Platform": {

@@ -59,6 +59,8 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
     const [showForm, setShowForm] = useState(false);
     const [turningOff, setTurningOff] = useState(false);
     const [confirmOff, setConfirmOff] = useState(false);
+    const [chargeConfirm, setChargeConfirm] = useState<{ immediate: boolean; date: Date } | null>(null);
+    const [chargeNow, setChargeNow] = useState(false);
 
     const load = useCallback(async () => {
         const result = await fetch("/api/protected/businesses/me/payments")
@@ -85,6 +87,29 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
     const priceCents = auto?.monthlyPriceCents ?? getBillingPlan(billingPlan).monthlyPriceCents;
     const currency = auto?.currency ?? "MXN";
     const canUseCard = Boolean(auto?.available && !auto.manualOnly);
+
+    // Antes del formulario se explica el cobro: igual que el servidor, si la membresía sigue vigente
+    // el primer cobro es al terminar; si ya venció, Mercado Pago cobra hoy
+    const openChargeConfirm = () => {
+        const now = Date.now();
+        const end = subscriptionEndsAt ? new Date(subscriptionEndsAt) : null;
+        const stillValid = (billingStatus === "TRIALING" || billingStatus === "ACTIVE") && end !== null && end.getTime() > now + 60 * 60 * 1000;
+
+        if (stillValid && end) {
+            setChargeConfirm({ immediate: false, date: end });
+            return;
+        }
+
+        const next = new Date(now);
+        next.setMonth(next.getMonth() + 1);
+        setChargeConfirm({ immediate: true, date: next });
+    };
+
+    const confirmCharge = () => {
+        setChargeNow(Boolean(chargeConfirm?.immediate));
+        setChargeConfirm(null);
+        setShowForm(true);
+    };
 
     const saveCard = useCallback(
         async (card: { cardToken: string; email: string; paymentMethodId: string | null }) => {
@@ -213,7 +238,7 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
                             {!showForm && (
                                 <button
                                     type="button"
-                                    onClick={() => setShowForm(true)}
+                                    onClick={openChargeConfirm}
                                     className="mt-4 min-h-11 bg-(--brand-ink) px-5 text-(length:--step-small) font-semibold text-(--brand-paper) transition-opacity hover:opacity-90"
                                 >
                                     {t("auto.addCard")}
@@ -226,7 +251,13 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
                         <div className="mt-4">
                             <CardForm
                                 amountCents={priceCents}
-                                submitLabel={auto.autoRenew ? t("auto.saveNewCard") : t("auto.turnOn")}
+                                submitLabel={
+                                    auto.autoRenew
+                                        ? t("auto.saveNewCard")
+                                        : chargeNow
+                                            ? t("auto.payAndTurnOn", { price: formatPriceFromCents(priceCents) })
+                                            : t("auto.turnOn")
+                                }
                                 onSubmit={saveCard}
                             />
                             <button
@@ -271,6 +302,39 @@ export default function BusinessBillingCard({ billingStatus, billingPlan, subscr
                         </li>
                     ))}
                 </ul>
+            )}
+
+            {chargeConfirm && (
+                <BrandDialog
+                    title={
+                        chargeConfirm.immediate
+                            ? t("auto.confirmTitleNow", { price: formatPriceFromCents(priceCents) })
+                            : t("auto.confirmTitleLater")
+                    }
+                    subtitle={t(
+                        chargeConfirm.immediate
+                            ? "auto.confirmNow"
+                            : billingStatus === "TRIALING"
+                                ? "auto.confirmLaterTrial"
+                                : "auto.confirmLater",
+                        { price: formatPriceFromCents(priceCents), date: formatDate(chargeConfirm.date) }
+                    )}
+                    closeLabel={t("auto.cancel")}
+                    onClose={() => setChargeConfirm(null)}
+                >
+                    <div className="flex flex-col gap-3 sm:flex-row-reverse">
+                        <button type="button" onClick={confirmCharge} className={brandPrimaryButton}>
+                            {t("auto.confirmContinue")}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setChargeConfirm(null)}
+                            className="inline-flex min-h-12 w-full items-center justify-center border border-(--brand-surface) px-6 font-semibold transition-colors hover:border-(--brand-ink)"
+                        >
+                            {t("auto.cancel")}
+                        </button>
+                    </div>
+                </BrandDialog>
             )}
 
             {confirmOff && (
