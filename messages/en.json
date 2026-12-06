@@ -736,12 +736,12 @@
         "reviewCount": "{count, plural, one {# review} other {# reviews}}"
     },
     "Metadata": {
-        "title": "Barbershop appointments in Tijuana",
-        "description": "Book and manage your barbershop appointments in Tijuana."
+        "title": "Online booking for your barbershop",
+        "description": "Book and manage your barbershop appointments from your phone."
     },
     "ComingSoon": {
         "headline": "Opening\nsoon",
-        "lead": "We are getting online booking ready for Tijuana barbershops. Check back in a few days.",
+        "lead": "We are getting online booking ready for barbershops in Mexico. Check back in a few days.",
         "home": "Try again",
         "cardLabel": "Booking confirmed",
         "cardDetail": "Tuesday · Haircut · $150"
@@ -749,7 +749,7 @@
     "Landing": {
         "nav": {
             "how": "How it works",
-            "tijuana": "Tijuana",
+            "features": "Features",
             "pricing": "Pricing",
             "faq": "Questions",
             "login": "Sign in",
@@ -758,46 +758,27 @@
         "hero": {
             "lineA": "Booked for",
             "lineB": "no phone calls.",
-            "slotLabel": "Next free time, Tijuana time: {time}",
-            "lead": "Your clients choose a barber, a service and a time from their phone, and the booking lands in your schedule. From 100 pesos a month.",
+            "slotLabel": "Next free time: {time}",
+            "lead": "Your clients choose a barber, a service and a time from their phone, and the booking lands in your schedule.",
             "primary": "Set up my barbershop",
-            "secondary": "I already have an account"
-        },
-        "how": {
-            "title": "Ten minutes, then done",
-            "stages": {
-                "setup": {
-                    "time": "10 minutes",
-                    "text": "First you add services, prices, opening hours and your break."
-                },
-                "share": {
-                    "time": "One message",
-                    "text": "Then you share your link or QR on WhatsApp, Instagram or at the counter."
-                },
-                "book": {
-                    "time": "Every day",
-                    "text": "After that bookings arrive on their own, and nobody books a taken slot."
-                }
-            }
+            "tickerLabel": "Bookings landing in the schedule",
+            "booked": "Booked"
         },
         "showcase": {
             "title": "Type your barbershop's name",
             "placeholder": "Your barbershop's name",
             "initial": "Barbería Calle Segunda",
-            "fallback": "your-barbershop",
-            "yourLink": "Your link",
-            "text": "This is your page. Print the QR for the counter and try it: pick a time.",
-            "examplesLabel": "More examples",
-            "examples": {
-                "a": "Barbería El Bigote",
-                "b": "La Navaja de Otay",
-                "c": "Fade House Playas"
-            },
-            "qrAlt": "QR code for your booking page"
+            "text": "This is your booking page. Try it: pick a time and confirm.",
+            "stepsTitle": "How it works",
+            "steps": {
+                "setup": "Add services, prices and opening hours in ten minutes.",
+                "share": "Share your link on WhatsApp, Instagram or at the counter.",
+                "book": "Bookings arrive on their own, and nobody books a taken slot."
+            }
         },
         "demo": {
             "label": "Sample",
-            "area": "Zona Centro, Tijuana",
+            "area": "Zona Centro",
             "chooseDay": "Pick a day",
             "chooseTime": "Pick a time",
             "chooseService": "Service",
@@ -822,38 +803,39 @@
             "you": "You",
             "pickFirst": "Pick a time"
         },
-        "tijuana": {
-            "title": "Made for Tijuana",
+        "features": {
+            "title": "Made for Mexico",
+            "lead": "Built for the neighborhood barbershop: pesos, WhatsApp and local time.",
             "rows": {
                 "time": {
                     "title": "Local time",
-                    "text": "Schedules follow Tijuana time, including the daylight saving change.",
-                    "alt": "The Avenida Revolución arch in downtown Tijuana"
+                    "text": "Schedules follow local time, including the daylight saving change.",
+                    "alt": "Colorful buildings among palm trees in a Baja California city"
                 },
                 "pesos": {
                     "title": "Pesos and WhatsApp",
                     "text": "Prices are in pesos and WhatsApp links already include the 52.",
-                    "alt": "Sunset at Playas de Tijuana"
+                    "alt": "Downtown Tecate street with shops and hills behind"
                 },
                 "english": {
                     "title": "Spanish and English",
-                    "text": "Clients from both sides of the border book in their language; you see everything in Spanish.",
-                    "alt": "Panoramic view of Tijuana"
+                    "text": "Clients book in their language; you see everything in Spanish.",
+                    "alt": "A Baja California city lit up at night"
                 },
                 "team": {
                     "title": "Your team, in order",
                     "text": "Approve your barbers, adjust each one's schedule and block days off.",
-                    "alt": "Antique illustration of a barber pole"
+                    "alt": "Ensenada street with shops and palm trees"
                 },
                 "noshow": {
                     "title": "Clients who don't show",
                     "text": "Record every no-show and block anyone who keeps missing.",
-                    "alt": "Straight razor shave"
+                    "alt": "White wall in Mexicali reading Más amor por favor"
                 },
                 "page": {
                     "title": "Your public page",
                     "text": "Gallery, posts, reviews and your location on the map, next to your services.",
-                    "alt": "A 1905 barber chair in a museum"
+                    "alt": "Bridge over the creek in Ensenada"
                 }
             }
         },
@@ -861,7 +843,7 @@
             "title": "Pricing",
             "lineA": "Everything for",
             "lineB": "a month.",
-            "text": "Public page with QR, unlimited bookings, all your barbers and no sign-up fee. The first 30 days are free.",
+            "text": "Public page, unlimited bookings, all your barbers and no sign-up fee. The first 30 days are free.",
             "founder": "Founder plan: {price} a month for the first barbershops to join.",
             "button": "Set up my barbershop"
         },
@@ -913,8 +895,7 @@
                 "privacy": "Privacy",
                 "terms": "Terms"
             },
-            "rights": "© {year} Snipo · Online booking for Tijuana barbershops",
-            "credits": "Photos"
+            "rights": "© {year} Snipo · Online booking for barbershops in Mexico"
         }
     },
     "Legal": {

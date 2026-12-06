@@ -146,6 +146,10 @@ button:not(:disabled),
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -273,7 +277,7 @@ button:not(:disabled),
 }
 
 .landing-type-input {
-  font-size: clamp(2.25rem, 7.4vw, 8rem);
+  font-size: clamp(2rem, 4.6vw, 4.75rem);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.1;
@@ -289,6 +293,8 @@ button:not(:disabled),
   min-width: 2.5em;
   padding-inline: 0.22em;
   border-radius: 0.12em;
+  min-width: 3.1em;
+  overflow: hidden;
   background: var(--brand-accent);
   color: var(--brand-ink);
   vertical-align: -0.04em;
@@ -304,6 +310,7 @@ button:not(:disabled),
 }
 
 .next-slot > span {
+  display: inline-block;
   font-size: 0.4em;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -317,17 +324,41 @@ button:not(:disabled),
   line-height: 0.95;
 }
 
-/* El nombre llena el pie y el borde lo corta por abajo */
+/* El nombre completo llena el ancho del pie, sin cortes */
 .footer-name {
-  margin-top: 2rem;
-  font-size: clamp(8rem, 30vw, 30rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(1.5rem, 3vw, 3rem);
+  font-size: clamp(5rem, 26vw, 27rem);
   font-weight: 600;
   letter-spacing: -0.06em;
-  line-height: 0.8;
+  line-height: 1.15;
   white-space: nowrap;
-  padding-inline: clamp(0.5rem, 2vw, 2rem);
-  transform: translateY(18%);
-  margin-bottom: -0.02em;
+}
+
+/* Tira de citas del inicio: corre sola y se detiene al pasar el cursor */
+.ticker-track {
+  animation: landing-marquee 48s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes landing-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.375rem)); }
+}
+
+/* Enlaces del menú: una raya que crece desde la izquierda */
+.nav-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-size: 100% 1px;
 }
 
 /* Entrada del inicio: cada línea sube desde detrás de su propia base; luego entra el texto */
@@ -358,24 +389,13 @@ button:not(:disabled),
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Las etapas de "Cómo funciona" crecen desde la izquierda al entrar */
-.landing .reveal .stage-bar {
-  transform-origin: left center;
-  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.landing .reveal[data-hidden="true"] .stage-bar {
-  transform: scaleX(0.6);
-}
-
 /* Las fotos del margen se acercan muy despacio al pasar el cursor */
 .landing-photo {
   transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.landing li:hover .landing-photo {
-  transform: scale(1.04);
+.feature-card:hover .landing-photo {
+  transform: scale(1.05);
 }
 
 @media (prefers-reduced-motion: reduce) {

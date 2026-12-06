@@ -18,7 +18,7 @@ export default async function ComingSoonPage({
     return (
         <main className={`brand ${brandFontClasses} relative flex min-h-svh flex-col overflow-hidden`}>
             <header className="flex items-center justify-between px-4 pt-5 sm:px-5">
-                <span className="text-(length:--step-small) font-medium">Tijuana · Baja California</span>
+                <span className="text-(length:--step-small) font-medium">Baja California · México</span>
             </header>
 
             {/* Campo naranja (78–82%) con el grito a la izquierda y la tarjeta de cita pegada como recorte de cartel */}

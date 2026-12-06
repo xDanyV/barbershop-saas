@@ -736,12 +736,12 @@
         "reviewCount": "{count, plural, one {# reseña} other {# reseñas}}"
     },
     "Metadata": {
-        "title": "Citas para tu barbería en Tijuana",
-        "description": "Reserva y administra las citas de tu barbería en Tijuana."
+        "title": "Citas en línea para tu barbería",
+        "description": "Reserva y administra las citas de tu barbería desde el teléfono."
     },
     "ComingSoon": {
         "headline": "Abrimos\npronto",
-        "lead": "Estamos preparando las citas en línea para las barberías de Tijuana. Vuelve en unos días.",
+        "lead": "Estamos preparando las citas en línea para las barberías de México. Vuelve en unos días.",
         "home": "Volver a intentar",
         "cardLabel": "Cita confirmada",
         "cardDetail": "Martes · Corte · $150"
@@ -749,7 +749,7 @@
     "Landing": {
         "nav": {
             "how": "Cómo funciona",
-            "tijuana": "Tijuana",
+            "features": "Funciones",
             "pricing": "Precio",
             "faq": "Preguntas",
             "login": "Entrar",
@@ -758,46 +758,27 @@
         "hero": {
             "lineA": "Cita a las",
             "lineB": "sin llamadas.",
-            "slotLabel": "Siguiente hora libre, hora de Tijuana: {time}",
-            "lead": "Tus clientes eligen barbero, servicio y hora desde el teléfono, y la cita cae sola en tu agenda. Desde 100 pesos al mes.",
+            "slotLabel": "Siguiente hora libre: {time}",
+            "lead": "Tus clientes eligen barbero, servicio y hora desde el teléfono, y la cita cae sola en tu agenda.",
             "primary": "Crear mi barbería",
-            "secondary": "Ya tengo cuenta"
-        },
-        "how": {
-            "title": "Diez minutos y listo",
-            "stages": {
-                "setup": {
-                    "time": "10 minutos",
-                    "text": "Primero registras servicios, precios, horario y descanso."
-                },
-                "share": {
-                    "time": "Un mensaje",
-                    "text": "Luego compartes tu enlace o tu QR por WhatsApp, Instagram o en el mostrador."
-                },
-                "book": {
-                    "time": "Todos los días",
-                    "text": "Después las citas llegan solas, y nadie reserva una hora ocupada."
-                }
-            }
+            "tickerLabel": "Citas que llegan a la agenda",
+            "booked": "Reservada"
         },
         "showcase": {
             "title": "Escribe el nombre de tu barbería",
             "placeholder": "Nombre de tu barbería",
             "initial": "Barbería Calle Segunda",
-            "fallback": "tu-barberia",
-            "yourLink": "Tu enlace",
-            "text": "Así queda tu página. Imprime el QR para el mostrador y pruébala: elige una hora.",
-            "examplesLabel": "Otros ejemplos",
-            "examples": {
-                "a": "Barbería El Bigote",
-                "b": "La Navaja de Otay",
-                "c": "Fade House Playas"
-            },
-            "qrAlt": "Código QR de tu página de reservas"
+            "text": "Así se ve tu página de reservas. Pruébala: elige una hora y confirma.",
+            "stepsTitle": "Cómo funciona",
+            "steps": {
+                "setup": "Registras servicios, precios y horario en diez minutos.",
+                "share": "Compartes tu enlace por WhatsApp, Instagram o en el mostrador.",
+                "book": "Las citas llegan solas y nadie reserva una hora ocupada."
+            }
         },
         "demo": {
             "label": "Ejemplo",
-            "area": "Zona Centro, Tijuana",
+            "area": "Zona Centro",
             "chooseDay": "Elige el día",
             "chooseTime": "Elige la hora",
             "chooseService": "Servicio",
@@ -822,38 +803,39 @@
             "you": "Tú",
             "pickFirst": "Elige una hora"
         },
-        "tijuana": {
-            "title": "Hecho para Tijuana",
+        "features": {
+            "title": "Hecho para México",
+            "lead": "Pensado para la barbería de barrio: pesos, WhatsApp y la hora de aquí.",
             "rows": {
                 "time": {
                     "title": "La hora de aquí",
-                    "text": "Los horarios siguen la hora de Tijuana, también cuando cambia el horario de verano.",
-                    "alt": "El arco de la Avenida Revolución, en la Zona Centro de Tijuana"
+                    "text": "Los horarios siguen la hora local, también cuando cambia el horario de verano.",
+                    "alt": "Edificios de colores entre palmeras en una ciudad de Baja California"
                 },
                 "pesos": {
                     "title": "Pesos y WhatsApp",
                     "text": "Los precios están en pesos y los enlaces de WhatsApp ya llevan el 52.",
-                    "alt": "Atardecer en Playas de Tijuana"
+                    "alt": "Calle del centro de Tecate con negocios y cerros al fondo"
                 },
                 "english": {
                     "title": "Español e inglés",
-                    "text": "Tus clientes de los dos lados de la línea reservan en su idioma; tú ves todo en español.",
-                    "alt": "Vista panorámica de Tijuana"
+                    "text": "Tus clientes reservan en su idioma; tú ves todo en español.",
+                    "alt": "Una ciudad de Baja California iluminada de noche"
                 },
                 "team": {
                     "title": "Tu equipo, en orden",
                     "text": "Aprueba a tus barberos, ajusta la agenda de cada uno y marca días libres.",
-                    "alt": "Ilustración antigua de un poste de barbería"
+                    "alt": "Calle de Ensenada con locales y palmeras"
                 },
                 "noshow": {
                     "title": "Clientes que no llegan",
                     "text": "Registra cada inasistencia y bloquea a quien falte seguido.",
-                    "alt": "Afeitado con navaja"
+                    "alt": "Muro blanco en Mexicali con la frase Más amor por favor"
                 },
                 "page": {
                     "title": "Tu página pública",
                     "text": "Galería, publicaciones, reseñas y tu ubicación en el mapa, junto a tus servicios.",
-                    "alt": "Silla de barbero de 1905 en un museo"
+                    "alt": "Puente sobre el arroyo en Ensenada"
                 }
             }
         },
@@ -861,7 +843,7 @@
             "title": "Precio",
             "lineA": "Todo incluido por",
             "lineB": "al mes.",
-            "text": "Página pública con QR, citas ilimitadas, todos tus barberos y sin costo de alta. Los primeros 30 días son gratis.",
+            "text": "Página pública, citas ilimitadas, todos tus barberos y sin costo de alta. Los primeros 30 días son gratis.",
             "founder": "Plan Fundador: {price} al mes para las primeras barberías que se unan.",
             "button": "Crear mi barbería"
         },
@@ -913,8 +895,7 @@
                 "privacy": "Privacidad",
                 "terms": "Términos"
             },
-            "rights": "© {year} Snipo · Citas en línea para barberías de Tijuana",
-            "credits": "Fotos"
+            "rights": "© {year} Snipo · Citas en línea para barberías de México"
         }
     },
     "Legal": {
