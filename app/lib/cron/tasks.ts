@@ -121,6 +121,8 @@ export async function sendMembershipEndingNotices(now = new Date()) {
             billingStatus: { in: ["ACTIVE", "TRIALING"] },
             currentPeriodEnd: { gt: now, lte: new Date(now.getTime() + MEMBERSHIP_NOTICE_DAYS * DAY_MS) },
             business: { active: true },
+            // Con renovación automática el cobro llega solo: no se avisa que vence
+            NOT: { provider: "MERCADO_PAGO", providerStatus: "authorized" },
         },
         select: { id: true, businessId: true, currentPeriodEnd: true, endingNoticeFor: true },
     });

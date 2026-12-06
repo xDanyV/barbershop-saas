@@ -14,7 +14,9 @@ import {
     getCardTokenLastFour,
     getPreapproval,
     isMercadoPagoConfigured,
+    searchAuthorizedPayments,
     updatePreapproval,
+    type MercadoPagoAuthorizedPayment,
 } from "@/lib/mercadopago";
 
 // Cobro automático de la membresía con Mercado Pago (renovación automática).
@@ -238,9 +240,6 @@ export async function handlePreapprovalNotice(preapprovalId: string) {
 // Aviso de un cobro mensual. Solo un cobro aprobado extiende la membresía, una sola vez por pago.
 export async function handleAuthorizedPaymentNotice(authorizedPaymentId: string) {
     const charge = await getAuthorizedPayment(authorizedPaymentId);
-    const payment = charge.payment;
-
-    if (!payment || payment.status !== "approved") return { recorded: false };
 
     const subscription = await prisma.businessSubscription.findFirst({
         where: { providerSubscriptionId: charge.preapproval_id },
@@ -251,6 +250,65 @@ export async function handleAuthorizedPaymentNotice(authorizedPaymentId: string)
         console.error("Mercado Pago payment for unknown subscription:", charge.preapproval_id);
         return { recorded: false };
     }
+
+    const recorded = await recordApprovedCharge(charge, subscription);
+    if (recorded) await revalidateBusinessPages(subscription.businessId);
+
+    return { recorded };
+}
+
+// Respaldo del aviso: busca en Mercado Pago los cobros aprobados de la suscripción y guarda los que falten.
+// Repetirlo no duplica nada (cada pago se guarda una vez por su id).
+export async function reconcileAutoBilling(businessId: string) {
+    const subscription = await prisma.businessSubscription.findUnique({
+        where: { businessId },
+        select: { businessId: true, provider: true, providerSubscriptionId: true, business: { select: { timezone: true } } },
+    });
+
+    if (subscription?.provider !== "MERCADO_PAGO" || !subscription.providerSubscriptionId) return 0;
+
+    const charges = await searchAuthorizedPayments(subscription.providerSubscriptionId);
+    let recorded = 0;
+
+    // Del más viejo al más nuevo, para que cada cobro extienda el periodo en orden
+    const ordered = [...charges].sort((a, b) => String(a.date_created ?? "").localeCompare(String(b.date_created ?? "")));
+    for (const charge of ordered) {
+        if (await recordApprovedCharge(charge, subscription)) recorded++;
+    }
+
+    if (recorded) await revalidateBusinessPages(businessId);
+    return recorded;
+}
+
+// Membresías con cobro automático cuyo periodo ya terminó o termina en un día: es cuando debe haber un cobro
+export async function reconcileDueAutoBilling(now = new Date()) {
+    const due = await prisma.businessSubscription.findMany({
+        where: {
+            provider: "MERCADO_PAGO",
+            providerSubscriptionId: { not: null },
+            currentPeriodEnd: { lt: new Date(now.getTime() + 24 * 60 * 60 * 1000) },
+        },
+        select: { businessId: true },
+    });
+
+    let recorded = 0;
+    for (const { businessId } of due) {
+        try {
+            recorded += await reconcileAutoBilling(businessId);
+        } catch (error) {
+            console.error("Reconcile auto billing error:", businessId, error);
+        }
+    }
+
+    return { checked: due.length, recorded };
+}
+
+async function recordApprovedCharge(
+    charge: MercadoPagoAuthorizedPayment,
+    subscription: { businessId: string; business: { timezone: string | null } }
+) {
+    const payment = charge.payment;
+    if (!payment || payment.status !== "approved") return false;
 
     const timezone = resolveTimezone(subscription.business.timezone);
     const recorded = await recordPayment({
@@ -263,7 +321,5 @@ export async function handleAuthorizedPaymentNotice(authorizedPaymentId: string)
         providerPaymentId: String(payment.id),
     });
 
-    if (recorded) await revalidateBusinessPages(subscription.businessId);
-
-    return { recorded: Boolean(recorded) };
+    return Boolean(recorded);
 }
