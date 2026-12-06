@@ -6,6 +6,8 @@ import CalendarPicker from "./components/CalendarPicker";
 import AppointmentList from "./components/AppointmentList";
 import WalkInDialog from "./components/WalkInDialog";
 import PushInvite from "@/[locale]/components/push/PushInvite";
+import ScissorsLoader from "@/[locale]/components/ScissorsLoader";
+import { useTranslations } from "next-intl";
 
 
 type RawAppointment = {
@@ -46,6 +48,11 @@ export default function BarberDashboard() {
   const [barberId, setBarberId] = useState<string | null>(null);
   // Nombre del barbero que el dueño está gestionando (null si es su propia agenda)
   const [managedName, setManagedName] = useState<string | null>(null);
+  // Ya se sabe de quién es la agenda (propia o de un barbero del equipo)
+  const [profileReady, setProfileReady] = useState(false);
+  // Horario y días libres cargados: hasta entonces el calendario no puede marcar los días
+  const [calendarReady, setCalendarReady] = useState(false);
+  const tStates = useTranslations("States");
   const [workingDays, setWorkingDays] = useState<number[]>([]);
   const [visibleMonth, setVisibleMonth] = useState(() => {
     const now = new Date();
@@ -61,10 +68,16 @@ export default function BarberDashboard() {
       .then((data) => {
         setBarberId(data.barberId);
         setManagedName(data.managing ? data.name ?? null : null);
-        if (!data.barberId) setLoading(false);
+        setProfileReady(true);
+        if (!data.barberId) {
+          setLoading(false);
+          setCalendarReady(true);
+        }
       })
       .catch(() => {
         console.error("Could not load barber profile");
+        setProfileReady(true);
+        setCalendarReady(true);
         setLoading(false);
       });
   }, []);
@@ -112,12 +125,12 @@ export default function BarberDashboard() {
   useEffect(() => {
     if (!barberId) return;
 
-    fetch(`/api/exceptions/${barberId}`)
+    const exceptionsRequest = fetch(`/api/exceptions/${barberId}`)
       .then((res) => res.json())
       .then((data) => setExceptions(Array.isArray(data) ? data : []))
       .catch(() => console.error("Could not load exceptions"));
 
-    fetch("/api/protected/availability")
+    const availabilityRequest = fetch("/api/protected/availability")
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
@@ -125,6 +138,8 @@ export default function BarberDashboard() {
         }
       })
       .catch(() => console.error("Could not load availability"));
+
+    Promise.allSettled([exceptionsRequest, availabilityRequest]).then(() => setCalendarReady(true));
   }, [barberId]);
 
   const handleConfirm = (id: string) => {
@@ -203,12 +218,18 @@ export default function BarberDashboard() {
 
   return (
     <div className="w-full">
-      <DashboardHeader onExceptionAdded={refreshExceptions} managedName={managedName} />
+      <DashboardHeader onExceptionAdded={refreshExceptions} managedName={managedName} ready={profileReady} />
 
-      {!managedName && <PushInvite audience="team" />}
+      {profileReady && !managedName && <PushInvite audience="team" />}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="w-full lg:col-span-5">
+        <div className="relative w-full lg:col-span-5">
+          {/* Mientras llegan horario, días libres y citas, las tijeras cubren el calendario */}
+          {(!calendarReady || loading) && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/85">
+              <ScissorsLoader label={tStates("loading")} className="text-[#0f2733]" />
+            </div>
+          )}
           <CalendarPicker
             selectedDate={date}
             onChange={setDate}

@@ -9,9 +9,11 @@ import ExceptionModal from "./ExceptionModal";
 type Props = {
     onExceptionAdded: () => void;
     managedName?: string | null;
+    // Hasta saber de quién es la agenda no se muestra un título que luego cambiaría
+    ready?: boolean;
 };
 
-export default function DashboardHeader({ onExceptionAdded, managedName }: Props) {
+export default function DashboardHeader({ onExceptionAdded, managedName, ready = true }: Props) {
     const t = useTranslations("DashboardHeader");
     const locale = useLocale();
     const [exceptionOpen, setExceptionOpen] = useState(false);
@@ -26,7 +28,14 @@ export default function DashboardHeader({ onExceptionAdded, managedName }: Props
         <>
             <header className="flex flex-col gap-4 py-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{managedName ? t("titleOf", { name: managedName }) : t("title")}</h1>
+                    <h1 aria-busy={!ready} className="text-3xl font-semibold tracking-tight md:text-4xl">
+                        {ready ? (
+                            managedName ? t("titleOf", { name: managedName }) : t("title")
+                        ) : (
+                            // Mismo alto que el título, sin texto que luego cambie
+                            <span className="inline-block h-[1em] w-56 max-w-full bg-gray-200/70 align-middle" />
+                        )}
+                    </h1>
                     <p suppressHydrationWarning className="mt-1 text-gray-500 first-letter:uppercase">
                         {today}
                     </p>
