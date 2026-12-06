@@ -23,7 +23,36 @@ export function extractBusinessSlug(value: string) {
     }
 
     const segments = rawValue.split("/").filter(Boolean);
+    // El enlace de reservas termina en /book: el slug es el segmento anterior
+    if (segments.length > 1 && segments[segments.length - 1] === "book") segments.pop();
     const lastSegment = segments[segments.length - 1] ?? rawValue;
 
     return createSlug(lastSegment);
+}
+
+// Primeros segmentos de ruta que ya usa la app: una barbería nunca puede tener uno de estos slugs,
+// porque su enlace corto (snipo.mx/<slug>) chocaría con esa página
+export const RESERVED_SLUGS = new Set([
+    "es", "en", "api", "business", "dashboard", "login", "register", "forgot-password", "reset-password",
+    "privacy", "terms", "maintenance", "coming-soon", "unavailable", "icons", "fonts", "robots", "sitemap",
+    "manifest", "og", "admin", "app", "www", "static", "help", "support", "soporte", "ayuda", "precio", "pricing",
+]);
+
+export function isReservedSlug(slug: string) {
+    return RESERVED_SLUGS.has(slug);
+}
+
+// Ruta corta y pública de una barbería: "/mi-barberia" o "/mi-barberia/book"
+export function businessPath(slug: string, page: "" | "book" = "") {
+    return page ? `/${slug}/${page}` : `/${slug}`;
+}
+
+// Reconoce un enlace corto: "/mi-barberia", "/en/mi-barberia" o "/mi-barberia/book".
+// Devuelve null si la ruta es de otra página de la app.
+export function matchShortBusinessPath(pathname: string) {
+    const match = pathname.match(/^\/(?:(es|en)\/)?([a-z0-9]+(?:-[a-z0-9]+)*)(\/book)?\/?$/);
+    if (!match) return null;
+    const [, locale, slug, book] = match;
+    if (isReservedSlug(slug)) return null;
+    return { locale: (locale ?? null) as "es" | "en" | null, slug, book: Boolean(book) };
 }

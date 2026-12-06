@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import { createSlug } from "@/lib/slug-text";
+import { createSlug, isReservedSlug } from "@/lib/slug-text";
 
-export { createSlug, extractBusinessSlug } from "@/lib/slug-text";
+export { businessPath, createSlug, extractBusinessSlug, isReservedSlug } from "@/lib/slug-text";
 
 // Una sola consulta en lugar de probar slug-1, slug-2... uno por uno
 export async function generateUniqueBusinessSlug(name: string) {
@@ -13,7 +13,8 @@ export async function generateUniqueBusinessSlug(name: string) {
     });
     const takenSlugs = new Set(taken.map((b) => b.slug));
 
-    if (!takenSlugs.has(baseSlug)) return baseSlug;
+    // Un nombre de página de la app cuenta como ocupado: "login" pasa a "login-1"
+    if (!takenSlugs.has(baseSlug) && !isReservedSlug(baseSlug)) return baseSlug;
 
     let counter = 1;
     while (takenSlugs.has(`${baseSlug}-${counter}`)) counter++;

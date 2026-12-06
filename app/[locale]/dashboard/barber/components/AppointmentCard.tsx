@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getWhatsAppUrl } from "@/[locale]/business/[slug]/lib/business-page.utils";
 import BrandDialog, { brandPrimaryButton } from "@/[locale]/components/BrandDialog";
 import RescheduleDialog from "@/[locale]/components/RescheduleDialog";
+import { businessPath } from "@/lib/slug-text";
 
 type AppointmentStatus = "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED" | "NO_SHOW";
 
@@ -133,7 +134,7 @@ export default function AppointmentCard({ appointment, onConfirm, onChanged }: P
   };
   const sendsConfirmation = status === "CONFIRMED" && isUpcoming;
   const message = sendsConfirmation ? tw("confirmed", values) : isOpen && isUpcoming ? tw("about", values) : tw("general", values);
-  const bookAgainLink = typeof window === "undefined" ? "" : `${window.location.origin}/${locale}/business/${appointment.businessSlug}/book`;
+  const bookAgainLink = typeof window === "undefined" ? "" : `${window.location.origin}${businessPath(appointment.businessSlug, "book")}`;
 
   return (
     <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4">
