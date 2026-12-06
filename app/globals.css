@@ -278,46 +278,79 @@ button:not(:disabled),
   filter: saturate(0.45) contrast(0.95);
 }
 
-/* Tijeras de carga: las hojas se cierran hacia la horizontal y vuelven a abrirse */
-.scissors-loader {
-  transform: rotate(-90deg);
+/* Tijeras de carga: cortan una línea punteada que avanza hacia ellas.
+   Cierre rápido, apertura con un pequeño rebote y un empujón del cuerpo en cada corte. */
+.scissors-body {
+  animation: scissors-lunge 0.9s infinite;
 }
 .scissors-blade-a,
 .scissors-blade-b {
   transform-box: view-box;
   transform-origin: 12px 12px;
-  animation: scissors-snip 1s ease-in-out infinite;
+  animation: scissors-snip 0.9s infinite;
 }
 .scissors-blade-a {
-  --snip: -36deg;
+  --open: -24deg;
+  --closed: -1deg;
+  --overshoot: -30deg;
 }
 .scissors-blade-b {
-  --snip: 36deg;
+  --open: 24deg;
+  --closed: 1deg;
+  --overshoot: 30deg;
+}
+.scissors-line {
+  stroke-dasharray: 2.5 2.5;
+  animation: scissors-feed 0.9s linear infinite;
 }
 @keyframes scissors-snip {
-  0%,
-  100% {
-    transform: rotate(0deg);
+  0% {
+    transform: rotate(var(--open));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.4);
   }
-  50% {
-    transform: rotate(var(--snip));
+  42% {
+    transform: rotate(var(--closed));
+    animation-timing-function: linear;
+  }
+  52% {
+    transform: rotate(var(--closed));
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  82% {
+    transform: rotate(var(--overshoot));
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(var(--open));
   }
 }
+@keyframes scissors-lunge {
+  0%,
+  100% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.4);
+  }
+  42% {
+    transform: translateX(1.5px);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
+@keyframes scissors-feed {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 5;
+  }
+}
+/* Movimiento reducido: el corte sigue, más lento y sin empujón ni línea en movimiento */
 @media (prefers-reduced-motion: reduce) {
-  .scissors-blade-a,
-  .scissors-blade-b {
+  .scissors-body,
+  .scissors-line {
     animation: none;
   }
-  .scissors-loader {
-    animation: scissors-breathe 1.6s ease-in-out infinite;
-  }
-  @keyframes scissors-breathe {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.45;
-    }
+  .scissors-blade-a,
+  .scissors-blade-b {
+    animation-duration: 1.8s;
   }
 }

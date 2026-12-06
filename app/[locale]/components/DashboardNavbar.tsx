@@ -31,8 +31,9 @@ type NavItem = { label: string; path: string; icon: LucideIcon };
 
 const BRAND_ICON = "h-9 w-9 bg-[#e4dccb] text-[#0f2733]";
 
-// userName: se muestra en el botón de cuenta para que quede claro con qué cuenta se entró
-export default function DashboardNavbar({ role, userName }: { role: string; userName: string | null }) {
+// userName y userPhoto (la foto de perfil del barbero o dueño): se muestran en el botón de cuenta
+// para que quede claro con qué cuenta se entró
+export default function DashboardNavbar({ role, userName, userPhoto }: { role: string; userName: string | null; userPhoto: string | null }) {
     const t = useTranslations("DashboardNavbar");
     const locale = useLocale();
     const pathname = usePathname();
@@ -89,6 +90,8 @@ export default function DashboardNavbar({ role, userName }: { role: string; user
     const moreActive = moreItems.some((item) => isActive(item.path));
     const displayName = userName?.trim() || t("accountMenu");
     const initial = (userName?.trim()[0] ?? "").toUpperCase();
+    // Si la foto no carga se vuelve a la inicial
+    const [photoFailed, setPhotoFailed] = useState(false);
 
     const handleLogout = async () => {
         await fetch("/api/logout", { method: "POST" }).catch(() => null);
@@ -133,15 +136,22 @@ export default function DashboardNavbar({ role, userName }: { role: string; user
                             aria-label={userName ? `${t("accountMenu")}: ${userName}` : undefined}
                             className="group flex min-h-11 items-center gap-2 px-3 text-sm text-[#a9b7bc] transition-colors hover:text-white data-open:text-white"
                         >
-                            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#e4dccb] text-sm font-semibold text-[#0f2733]">
-                                {initial || <UserRound size={16} />}
+                            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden bg-[#e4dccb] text-sm font-semibold text-[#0f2733]">
+                                {userPhoto && !photoFailed ? (
+                                    <img src={userPhoto} alt="" className="h-full w-full object-cover" onError={() => setPhotoFailed(true)} />
+                                ) : (
+                                    initial || <UserRound size={16} />
+                                )}
                             </span>
                             <span className="max-w-40 truncate font-semibold text-white">{displayName}</span>
                             <ChevronDown size={16} aria-hidden="true" className="transition-transform group-data-open:rotate-180" />
                         </MenuButton>
 
                         {/* Posición fija bajo el botón (sin cálculo flotante): se abre en su lugar, sin saltos */}
+                        {/* modal={false}: abrir el menú no bloquea el desplazamiento de la página. Con el bloqueo,
+                            la barra de desplazamiento desaparecía y toda la vista se movía de lado. */}
                         <MenuItems
+                            modal={false}
                             transition
                             className="absolute right-0 top-full z-60 mt-1 w-56 origin-top-right border border-gray-200 bg-white py-1 text-sm text-[#0f2733] outline-none transition duration-100 ease-out data-closed:-translate-y-1 data-closed:opacity-0"
                         >
